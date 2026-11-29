@@ -3,7 +3,7 @@
 
 # What can you build with FSM_UserIO?
 
-FSM_UserIO is useful when an application needs to preserve **what an interaction means** while allowing the way it is produced or presented to change.
+FSM_UserIO is useful when an application needs to preserve **what a person's interaction means** while allowing the way it is produced or presented to change.
 
 The examples below are integration patterns. They describe where the semantic boundary helps; they do not imply that the core package includes a browser API, a robot SDK, a speech recognizer, a GUI framework, or an authorization engine.
 
@@ -11,7 +11,7 @@ The examples below are integration patterns. They describe where the semantic bo
 
 Imagine an application action named `open-settings`.
 
-A keyboard shortcut, a touch target, a voice interface, a gaze interaction, an accessibility switch, or an AI proposal could each be translated by its owning adapter into the same application-defined intent.
+A keyboard shortcut, touch target, voice interface, gaze interaction, or accessibility switch could each be translated by its owning adapter into the same application-defined intent.
 
 ```text
 keyboard shortcut ─┐
@@ -75,10 +75,10 @@ A service, workflow, or other process can produce semantic interaction without p
 | State-machine application behavior | [FSM_API](https://github.com/TrentBest/FSM_API) |
 | Runtime composition | [FSM_COS](https://github.com/TrentBest/FSM_COS) |
 | Authoritative Hub workflow execution | [FSM_Execution](https://github.com/TrentBest/FSM_Execution) |
-| Device acquisition and native events | Platform/source adapter |
+| Human input acquisition and native events | Platform/source adapter |
 | Domain meaning, policy, authorization, side effects | Host/application |
 
-These are ownership boundaries, not a mandatory dependency chain. FSM_UserIO currently has no runtime package dependencies and must remain usable without the rest of the Workshop stack.
+These are ownership boundaries, not a mandatory dependency chain. FSM_UserIO is the human-facing input/output boundary. It does not become an autonomous-agent messaging API, machine-telemetry contract, or workflow executor. It currently has no runtime package dependencies and must remain usable without the rest of the Workshop stack.
 
 ## Start building
 
