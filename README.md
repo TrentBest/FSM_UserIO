@@ -16,6 +16,8 @@
 
 ![FSM_UserIO semantic interaction domain map: implemented development-source contracts, the published Alpha 1 boundary, and neighboring ownership responsibilities](docs/assets/userio-domain-map.svg)
 
+**[Explore the GitHub Pages site](https://trentbest.github.io/FSM_UserIO/)** — visitor introduction, use cases, interactive demonstrations, and developer learning paths
+
 **[Gallery](docs/GALLERY.md)** — semantic maps, contract examples, and proposed executable traces
 
 **[Start here: onboarding](docs/ONBOARDING.md)** — install the published package, run a working consumer, and distinguish released APIs from development-only contracts
