@@ -5,7 +5,7 @@
 
 FSM_UserIO is useful when an application needs to preserve **what a person's interaction means** while allowing the way it is produced or presented to change.
 
-The examples below are integration patterns. They describe where the semantic boundary helps; they do not imply that the core package includes a browser API, a robot SDK, a speech recognizer, a GUI framework, or an authorization engine.
+The examples below are integration patterns. They describe where the semantic boundary helps; they do not imply that the core package includes a browser API, a native device SDK, a speech recognizer, a GUI framework, or an authorization engine.
 
 ## One meaning, many sources
 
@@ -19,7 +19,7 @@ touch interaction ─┤
 voice interface ───┤
 gaze / switch ─────┼──> "open-settings" ──> host policy
 AI proposal ───────┤
-software message ──┘
+gaze / switch ─────┘
 ```
 
 The host decides whether the intent is valid and permitted. The source does not get to make that decision merely by producing an interaction.
@@ -38,11 +38,11 @@ A controller trigger, hand pose, gaze selection, or contextual interaction can e
 
 **Boundary:** the engine and input adapter own tracking and device events. UserIO does not become a Unity or Unreal input package, and it does not decide whether an in-world action is allowed.
 
-### Robotics and embodied systems
+### Operator consoles and control systems
 
-Sensors produce observations; actuators expose possible actions; a planning system may propose an operation. A shared semantic boundary can keep those signals separate from the robot's hardware interfaces and the application's safety policy.
+A human operator may use a keyboard, touch panel, voice interface, or accessibility device to interact with a control application. UserIO helps keep the operator's semantic input separate from telemetry, hardware state, and machine-control implementation.
 
-**Boundary:** robot middleware owns hardware and real-time control. UserIO does not provide actuator drivers, safety interlocks, or autonomous control.
+**Boundary:** device telemetry and control protocols belong to their owning systems. UserIO carries the human-facing interaction; the host retains validation, authorization, and control decisions.
 
 ### Voice and audio interaction
 
@@ -52,17 +52,17 @@ Audio capture, transcription, interpretation, and application intent are differe
 
 **Boundary:** browser/OS APIs and native adapters acquire audio; a recognizer or host interprets it; UserIO does not ship speech recognition or grant permission to act on a transcript.
 
-### AI-assisted applications
+### AI-assisted interfaces
 
-An AI system can propose a semantic operation in the same broad interaction space as a human or software process. Keeping the proposal separate from authorization prevents model output from becoming an implicit permission token.
+An AI assistant can help a person discover options, explain controls, summarize information, or prepare a suggested action. UserIO remains the human interaction boundary: the person's response is not confused with the assistant's suggestion, and neither is confused with host authorization.
 
-**Boundary:** the model or agent owns proposal generation; the host owns validation, trust, policy, authorization, and execution. A protocol identifier is not authentication.
+**Boundary:** the AI system owns its suggestions; the host owns validation, trust, policy, authorization, and execution. A protocol identifier is not authentication.
 
-### Automated and distributed software
+### Multimodal applications
 
-A service, workflow, or other process can produce semantic interaction without pretending to be a human or simulating a keyboard. The application can preserve a consistent semantic vocabulary while transport and delivery remain the responsibility of their owning systems.
+A person may move between keyboard, touch, voice, gaze, and accessibility modalities during one application session. Keeping the semantic operation stable means the application does not need a different domain action for every input device. Output and feedback can likewise be presented through the surface appropriate to the user and context.
 
-**Boundary:** UserIO does not define network transport, retries, ordering, replay protection, or distributed identity.
+**Boundary:** each presentation surface owns its rendering and delivery behavior. UserIO does not define a GUI, transport protocol, or device SDK.
 
 ## The Workshop stack: who owns what?
 
