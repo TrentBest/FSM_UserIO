@@ -7,9 +7,9 @@
 
 Imagine a person using a voice interface on a phone, then continuing the same task with a keyboard on a desktop. The participant has not changed, but the form through which the interaction is expressed has.
 
-Now consider a robot. Its camera, microphone, wheels, gripper, and network connection are not separate actors merely because they are separate mechanisms. They are different capabilities and manifestations associated with a larger participating system.
+The same person might use gaze, a switch device, a game controller, or a touch surface. These are different manifestations of human interaction, not different users. The application should be able to preserve the meaning of the person's request as the modality changes.
 
-An AI agent may similarly observe a document, propose an edit, and request a tool operation. The agent, its model, the tool connection, and the individual operations should not be collapsed into one undifferentiated “user.”
+An AI assistant may suggest an edit or recommend an operation. That suggestion is not the person's expression, intent, or authorization. It becomes a human interaction only when the person responds through a human-facing form.
 
 The useful questions are:
 
@@ -22,17 +22,19 @@ These are related concepts, not interchangeable names for a device.
 
 ## 2. Theory: actor, form, capability, manifestation
 
-An **actor** is the participant whose interaction matters to the host. It may be a human, animal, robot, AI agent, service, or software process. “Actor” is a role in the interaction model, not a claim about personhood or trust.
+At the UserIO boundary, the **participant** is the person whose interaction the application is receiving or presenting. A **form** is the human-facing modality or interface through which that person participates. One person can use several forms in the same session; a keyboard, voice interface, gaze system, and accessibility switch can all express the same application-owned meaning.
 
-A **form** is the participating representation through which an actor is available to a particular interaction. One actor can participate through multiple forms; a composite system can also expose several distinct forms. The form is contextual: a remote operator's voice channel and a robot's local control interface are not the same interaction surface even if they ultimately affect the same domain.
+A device, AI model, or software service may be a source of data or a provider of suggestions, but it is not the human participant. Those systems retain their own interfaces and contracts.
 
-A **capability** describes a possible interaction direction:
+A **capability** describes what a human-facing form supports:
 
-- **Observe:** receive or sense information.
-- **Express:** communicate or propose information.
-- **Act:** perform an action.
+- **Observe:** present information to the person.
+- **Express:** let the person communicate a value, choice, or request.
+- **Act:** let the person request an application action.
 
-A **manifestation** is the mechanism that realizes a capability: a keyboard, camera, microphone, gripper, browser surface, API connection, accessibility switch, or other physical or software mechanism.
+Here, `Act` describes the interaction the form can express. It does not mean that the form itself executes the operation or that the host must authorize it.
+
+A **manifestation** is the mechanism that realizes a human-facing capability: a keyboard, touch display, microphone, gaze tracker, controller, browser surface, or accessibility switch. A sensor or AI service may provide supporting data, but it is not itself a human interaction form.
 
 Capability is always conditional in practice. A camera may be present but unavailable; a microphone may be disconnected; an API may be reachable only in a particular session; a robot arm may be mechanically capable of movement while the environment makes movement unsafe. A capability description is therefore not a promise of present availability unless the owning system has separately established that fact.
 
@@ -40,7 +42,7 @@ And capability is not authority. “Can perform” does not mean “may perform 
 
 ## 3. Model: the same actor can have several forms
 
-The following is a conceptual model, not a class diagram of public FSM_UserIO types:
+The following is a conceptual model, not a class diagram of public FSM_UserIO types. It shows one person changing interaction forms:
 
 ```mermaid
 flowchart TD
@@ -138,11 +140,11 @@ For the exact constructor rules and non-guarantees, see [API Contracts](../API_C
 
 ## 6. Apply it
 
-A remote operator controls a robot through a browser. The robot also has local sensors and an autonomous software process.
+A person controls a robot through a browser. The robot also has local sensors and an autonomous software process.
 
-1. Is the browser the actor, or is it a manifestation through which the remote operator participates?
-2. Does the robot's gripper being present mean the operator is allowed to use it?
-3. If the browser disconnects, does that prove the operator no longer exists?
+1. Who is the human participant at the UserIO boundary?
+2. Is the browser a form or the participant?
+3. Does the robot's gripper being present mean the person is allowed to use it?
 4. Which system should determine whether a proposed movement is safe and permitted?
 5. Does an `InteractionContext.ParticipantId` prove that the message came from that participant?
 
