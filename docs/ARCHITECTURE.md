@@ -5,7 +5,7 @@
 
 ## Boundary statement
 
-**FSM_UserIO is the platform-neutral semantic interaction boundary between an actor/form's capabilities and application-owned meaning.**
+**FSM_UserIO is the platform-neutral, human-facing semantic input/output boundary between a person's interaction and application-owned meaning.**
 
 It is not a device framework, GUI framework, rendering framework, authorization framework, or execution framework.
 
@@ -101,51 +101,39 @@ That is intentional.
 
 ProtocolAi, GUI, FSM_COS, and Foundry may consume or associate with UserIO concepts without UserIO depending upward on them. Foundry owns Hub workflow execution; GUI is optional.
 
-## Actor/form
+## Human participant and interaction form
 
-An actor/form is the participating entity or computational representation at the interaction boundary.
+The participant at the UserIO boundary is a person. The form is the modality or interface through which that person interacts in a particular context: keyboard, touch, speech, gaze, switch access, controller, or another human-facing surface.
 
-It may be:
+A person may move between forms without changing the application meaning of an interaction. A platform adapter translates the form's native events into source-neutral UserIO values; the host interprets those values in the active application context.
 
-- biological;
-- mechanical;
-- virtual;
-- software-defined;
-- remote;
-- distributed;
-- AI-mediated.
+Devices, services, AI models, and software processes may provide observations, suggestions, or supporting data to the application. They are not thereby the human user. In an AI-assisted experience, an AI suggestion becomes a human interaction only when it is presented and the person responds through a human-facing form. Machine telemetry and agent-to-agent messages belong to their own contracts, not to UserIO.
 
-FSM_UserIO does not define a universal actor hierarchy.
-
-The package is concerned with the interaction semantics that cross the boundary, not with defining every possible actor.
+FSM_UserIO does not define a universal person, identity, account, or device hierarchy.
 
 ## Capability
 
-A capability describes a possible sensing, expression, or action of a form in a given application context.
+A capability describes an interaction a human-facing form can support in a given application context: receiving information, expressing a value or request, or asking the application to perform an action.
 
-Capability is intentionally contextual.
+Capability is intentionally contextual. A touch surface may expose controls that a voice interface does not; an accessibility switch may provide an alternate way to express the same application intent. A form's ability to express an action request does not mean the application is authorized to perform it.
 
-A VR avatar might have a capability that a different experience does not grant.
-
-A robot's available actuator is not automatically an application-authorized action.
-
-An AI agent's available tool is not automatically an authorized execution path.
+Device capabilities and AI tool capabilities belong to the systems that own those devices and tools. They must not be mistaken for UserIO capabilities or for a person's authorization.
 
 Therefore capability must remain distinct from policy.
 
 ## Observation and expression
 
-A source adapter may translate a physical or software manifestation into a source-neutral representation.
+A human-facing source adapter may translate a person's interaction with a physical or software surface into a source-neutral representation. Other systems may supply context or suggestions, but those are not substitutes for the person's interaction.
 
 Examples include:
 
 ```text
-keyboard key       -> observation
-gaze fixation      -> observation
-voice recognition  -> expression/proposal
-robot sensor       -> observation
-AI model proposal  -> semantic proposal
-software message   -> observation/proposal
+keyboard selection       -> human expression
+gaze selection           -> human expression
+spoken request           -> human expression
+AI suggestion displayed  -> presentation to the person
+person confirms          -> human expression
+machine telemetry        -> separate machine-data contract
 ```
 
 These examples illustrate the boundary. The current `development` source now provides source-neutral contracts for capability descriptions, observations, expressions, opaque payloads, intent, correlation context, and feedback. They still do not define actor hierarchies or source-specific APIs.
