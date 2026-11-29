@@ -16,10 +16,9 @@ A keyboard shortcut, touch target, voice interface, gaze interaction, or accessi
 ```text
 keyboard shortcut ─┐
 touch interaction ─┤
-voice interface ───┤
-gaze / switch ─────┼──> "open-settings" ──> host policy
-AI proposal ───────┤
-gaze / switch ─────┘
+voice request ─────┤
+gaze / switch ────┼──> "open-settings" ──> host policy
+person confirms AI suggestion ─┘
 ```
 
 The host decides whether the intent is valid and permitted. The source does not get to make that decision merely by producing an interaction.
