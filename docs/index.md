@@ -3,9 +3,9 @@
 
 # Interaction should outlive the interface.
 
-**FSM_UserIO is the semantic interaction boundary for applications that need to understand more than clicks, keystrokes, and controller buttons.**
+****FSM_UserIO is a platform-neutral human input/output boundary for applications that need to understand more than clicks, keystrokes, and controller buttons.****
 
-A person speaks. An eye tracker observes a gaze. A robot reports a sensor reading. An accessibility switch expresses a selection. An AI agent proposes an operation. These are different sources—and they can all participate in the same application-level interaction.
+A person speaks, uses gaze, taps a screen, presses an accessibility switch, or works with a controller. These are different ways for a human to interact—and they can all express the same application-level meaning.
 
 UserIO helps keep the meaning of that interaction independent from the device, platform, and presentation layer that produced it.
 
@@ -36,7 +36,7 @@ UserIO gives the Workshop a stable semantic boundary:
 
 ![FSM_UserIO semantic interaction domain map](assets/userio-domain-map.svg)
 
-**The goal is not to make every device look alike. It is to let different sources express the same application meaning without forcing the application to care which source was used.**
+**The goal is not to make every device look alike. It is to let different human interaction modalities express the same application meaning without forcing the application to care which source was used.**
 
 ## What can you build?
 
@@ -45,10 +45,10 @@ UserIO gives the Workshop a stable semantic boundary:
 | Desktop, web, or mobile applications | Separate application meaning from framework-specific events |
 | Accessibility-first experiences | Let different interaction modalities reach the same semantic boundary |
 | VR, games, and simulations | Keep interaction meaning separate from controllers, gestures, and engine-specific input |
-| Robotics and embodied systems | Carry source-neutral observations and expressions from sensors and actuators |
+| Operator consoles and control systems | Keep human operator input separate from device telemetry and machine control |
 | Voice and audio experiences | Keep capture-source lifecycle concepts separate from application decisions |
-| AI-assisted applications | Carry a proposal as semantic interaction without treating model output as authorization |
-| Distributed or automated software | Represent interaction values without assuming the source is a human or a physical device |
+| AI-assisted interfaces | Present AI-generated suggestions to a person while keeping the person's interaction and host authorization distinct |
+| Multimodal applications | Preserve application meaning as a person changes between input and output modalities |
 
 These are integration opportunities, not claims that UserIO ships every device adapter or application framework. See [Use cases and integration patterns](USE_CASES.md) for the boundaries and examples.
 
@@ -82,14 +82,14 @@ UserIO is deliberately a small, reusable boundary—not a framework that tries t
 | Technology | What it contributes |
 |---|---|
 | **FSM_UserIO** | Source-neutral semantic interaction values and contracts |
-| [ProtocolAi](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi) | Application vocabulary and deterministic protocol identity |
+| ProtocolAi | Application vocabulary and deterministic protocol identity |
 | [GrammarAi](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi) | Reusable structure and composition of semantic symbols |
 | [GUI](https://github.com/TrentBest/TheSingularityWorkshop.GUI) | Human-facing presentation and interaction with application data |
 | [FSM_API](https://github.com/TrentBest/FSM_API) | Finite-state-machine API for state-driven application behavior |
 | [FSM_COS](https://github.com/TrentBest/FSM_COS) | Runtime composition and compute capabilities |
 | [FSM_Execution](https://github.com/TrentBest/FSM_Execution) | Authoritative workflow execution where that runtime owns it |
 
-The host/application remains responsible for domain meaning, validation, policy, authorization, and side effects. Native adapters own device-specific acquisition and conversion. Presentation is optional. UserIO does not depend upward on these technologies.
+UserIO is for human-facing interaction. It does not turn arbitrary machine telemetry, autonomous-agent proposals, or workflow messages into user input. The host/application remains responsible for domain meaning, validation, policy, authorization, and side effects. Native adapters own device-specific acquisition and conversion. Presentation is optional. UserIO does not depend upward on these technologies.
 
 ![Conceptual semantic boundary](assets/semantic-boundary.svg)
 
