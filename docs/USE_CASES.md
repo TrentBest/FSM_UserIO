@@ -69,7 +69,7 @@ A service, workflow, or other process can produce semantic interaction without p
 | Concern | Owning technology or layer |
 |---|---|
 | Semantic interaction values | FSM_UserIO |
-| Deterministic application vocabulary identity | [ProtocolAi](https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi) |
+| Deterministic application vocabulary identity | ProtocolAi |
 | Structural composition of symbols | [GrammarAi](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi) |
 | Human-facing presentation | [GUI](https://github.com/TrentBest/TheSingularityWorkshop.GUI) |
 | State-machine application behavior | [FSM_API](https://github.com/TrentBest/FSM_API) |
