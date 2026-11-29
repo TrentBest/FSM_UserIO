@@ -28,7 +28,7 @@ UserIO helps keep the meaning of that interaction independent from the device, p
 
 Applications routinely confuse *how something was expressed* with *what it means*.
 
-A button press is not inherently "approve." A microphone stream is not inherently a command. A robot sensor reading is not a decision. A model-generated proposal is not permission to act.
+A button press is not inherently "approve." A microphone stream is not inherently a command. A voice transcript is not a decision. An AI suggestion is not permission to act.
 
 When application logic is coupled directly to a particular input device or UI framework, every new modality risks becoming another special case.
 
@@ -125,7 +125,7 @@ A development build, sample, or diagram is not a published API. A future package
 
 ## Help shape the interaction boundary
 
-The best abstractions come from real consumers. If you're building an adapter, accessibility experience, robot, simulation, AI-assisted application, or another interaction surface, bring the concrete scenario.
+The best abstractions come from real consumers. If you're building an accessible interface, operator console, simulation, voice experience, or AI-assisted interface, bring the concrete human-interaction scenario.
 
 - [Open an issue or propose an integration](https://github.com/TrentBest/FSM_UserIO/issues)
 - [Read the contribution guide](DEVELOPMENT.md)
