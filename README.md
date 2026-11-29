@@ -131,7 +131,7 @@ The upper limit is therefore not "what a human can do with a controller" or "wha
 
 ## Why this package exists
 
-A keyboard key, mouse movement, controller button, paw gesture, gaze event, voice utterance, accessibility action, automation signal, software message, or AI proposal is **not itself application meaning**.
+A keyboard key, mouse movement, controller button, gaze event, voice utterance, or accessibility action is **not itself application meaning**. An AI assistant may suggest an action, but the person's response and the host's authorization remain separate.
 
 It is an observation, expression, or proposal produced through some capability.
 
@@ -169,19 +169,18 @@ A capability can describe what a form can **sense**, **express**, or **perform**
 
 Examples are intentionally illustrative rather than an ontology:
 
-| Form | Possible capabilities |
+| Human interaction context | Possible modalities |
 |---|---|
-| Human | vision, hearing, speech, grasping, locomotion, typing |
-| Dog | vision, hearing, smell, barking, biting, locomotion |
-| Robot | sensors, locomotion, manipulation, speech, network interaction |
-| VR avatar | application-granted perception, locomotion, manipulation, expression |
-| AI agent | semantic observation, proposal, planning, software interaction |
-| Software process | messages, API calls, files, events, service operations |
-| Accessibility system | gaze, switches, speech, specialized controls |
+| Desktop application | keyboard, mouse, speech, gaze |
+| Touch application | taps, gestures, voice, assistive switches |
+| VR experience | controllers, hand tracking, gaze, voice |
+| Accessibility interface | switches, gaze, speech, specialized controls |
+| AI-assisted interface | human input, presented suggestions, human confirmation |
+| Remote operator console | keyboard, touch, voice, accessible controls |
 
 The point is **not** to encode these examples as a giant universal capability enum.
 
-The point is to avoid making the core accidentally assume that every user is a biped holding a controller.
+The point is to avoid making the application assume that every human user interacts through the same device or modality.
 
 ### Capability is not authority
 
