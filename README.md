@@ -104,7 +104,7 @@ The package begins from a more fundamental question:
 
 > **What can the interacting form sense, express, or perform, and what semantic interaction does that capability produce?**
 
-A human is one possible form. A dog is another. A robot, VR avatar, accessibility system, AI agent, remote operator, or software process can also be an interacting form. The common abstraction is not anatomy and it is not a device. It is **capability**.
+The user is the person interacting with the application. That person may use a keyboard, controller, touch surface, gaze system, speech interface, or accessibility technology. The common abstraction is not a particular device; it is the **semantic interaction** that the application receives.
 
 ## The vision
 
@@ -187,7 +187,7 @@ The point is to avoid making the core accidentally assume that every user is a b
 
 A capability does not grant permission.
 
-A dog may be physically capable of biting. A human may be capable of deleting a record. An AI agent may be capable of proposing `DeleteAccount`. A software process may be capable of invoking an API.
+A person may be physically capable of requesting a destructive action. An AI assistant may suggest that action. A device may expose a control that expresses it. None of those facts authorizes the application to perform it.
 
 Whether any of those interactions are meaningful, permitted, authorized, or executable belongs to application policy.
 
