@@ -54,12 +54,11 @@ These are integration opportunities, not claims that UserIO ships every device a
 
 ## Try something real
 
-<box>
-  <h3>Audio Capture Lab</h3>
+<h3>Audio Capture Lab</h3>
   <p>Explore a browser-based microphone and computer/tab-audio capture prototype. Select sources, review the permission path, watch the ready → countdown → recording states, then play or download the locally captured result.</p>
   <p><a href="demos/audio-capture-lab.html"><strong>Open the interactive Audio Capture Lab →</strong></a></p>
   <p><em>Runs in a supported browser over HTTPS or localhost. The prototype keeps captured audio in the browser session; it does not upload it. This is a demonstration adapter, not a device API supplied by the UserIO core.</em></p>
-</box>
+
 
 ### See the host make the decision
 
@@ -96,37 +95,31 @@ The host/application remains responsible for domain meaning, validation, policy,
 
 ## Learn the model, then use the contracts
 
-<box>
-  <h3>01 · Understand the idea</h3>
+<h3>01 · Understand the idea</h3>
   <p>Start with the <a href="THEORY/README.md">textbook-style theory path</a>: semantic interaction, actors and capabilities, observation and expression, then the distinction between capability and authority.</p>
-</box>
-<box>
-  <h3>02 · Install and build</h3>
+
+<h3>02 · Install and build</h3>
   <p>Follow <a href="ONBOARDING.md">Onboarding</a> to install the published package and run a clean consumer. The current quickstart targets .NET 10.</p>
-</box>
-<box>
-  <h3>03 · Understand the boundary</h3>
+
+<h3>03 · Understand the boundary</h3>
   <p>Read the <a href="ARCHITECTURE.md">architecture</a>, <a href="API_CONTRACTS.md">API contracts</a>, and <a href="INTERACTION_LIFECYCLE.md">interaction lifecycle</a>.</p>
-</box>
-<box>
-  <h3>04 · Explore the evidence</h3>
+
+<h3>04 · Explore the evidence</h3>
   <p>Visit the <a href="GALLERY.md">gallery</a> for diagrams and contract evidence. Each visual distinguishes conceptual architecture from implemented and tested behavior.</p>
-</box>
+
 
 ## What is available today?
 
 We keep release facts visible because trust matters more than impressive-looking diagrams.
 
-<box>
-  <h3>Published package</h3>
+<h3>Published package</h3>
   <p><strong>TheSingularityWorkshop.FSM_UserIO 0.1.0-alpha.1</strong> is the current NuGet release. It exposes the original <code>SemanticIntent</code> contract.</p>
   <p><a href="https://www.nuget.org/packages/TheSingularityWorkshop.FSM_UserIO/0.1.0-alpha.1">View the published package →</a></p>
-</box>
-<box>
-  <h3>Development source</h3>
+
+<h3>Development source</h3>
   <p>The <code>development</code> branch contains additional source-neutral contracts for capabilities, observations, expressions, payloads, correlation context, feedback, and audio-capture status. They are not part of the published Alpha 1 package.</p>
   <p><a href="https://github.com/TrentBest/FSM_UserIO/tree/development">Inspect development source →</a></p>
-</box>
+
 
 A development build, sample, or diagram is not a published API. A future package release requires its own review and explicit authorization. NuGet publication remains gated off.
 
