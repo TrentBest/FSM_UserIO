@@ -35,7 +35,7 @@ Don't take our word for it. Try the interaction.
   allow="clipboard-read; clipboard-write">
 </iframe>
 
-<p align="center"><strong>Move BOT-01 across the habitat to reach a stranded navigation beacon. Repair it in person, operate habitat systems through semantic intent, then test a destructive request and see the host refuse it.</strong></p>
+<p align="center"><strong>Move BOT-01 across the habitat to reach a stranded navigation beacon. Meanwhile, MICA-2 patrols independently and the habitat reacts to changing solar conditions. Repair the beacon in person, operate systems through semantic intent, then test a destructive request and see the host refuse it.</strong></p>
 
 Habitat 07 is a small, self-contained browser simulation—not the .NET package running in the browser. It has a small playable objective: navigate the service bot into interaction range and restore the beacon. It also has application state: accepted intent opens a functioning systems panel, controls change the habitat, and a denied purge request leaves the simulation untouched. The voice path is explicitly simulated; it does not request microphone access. The companion console sample below exercises the actual published Alpha 1 API.
 
