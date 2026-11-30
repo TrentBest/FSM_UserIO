@@ -1,11 +1,11 @@
 <!-- The Singularity Workshop moniker -->
 <p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Renderer/development/docs/assets/moniker.svg" alt="The Singularity Workshop — animated workshop moniker" width="720" /></a></p>
 
-# Let people interact. Keep the meaning.
+# Give your creations a way to come alive.
 
-**You've built something. Give people a natural way to bring it to life.**
+**Don't just read about interaction. Step into a world and make something happen.**
 
-FSM_UserIO is The Singularity Workshop's human-facing semantic interaction boundary. It helps applications separate *how a person interacts* from *what that interaction means*—so a keyboard, touch surface, voice interface, or accessibility control can express a shared application intent.
+FSM_UserIO is The Singularity Workshop's human-facing semantic interaction boundary. It helps applications separate *how a person interacts* from *what that interaction means*. The little habitat below is a living sandbox for that idea: move its service bot, operate the systems, and test the boundary between a request and permission.
 
 Don't take our word for it. Try the interaction.
 
@@ -23,21 +23,21 @@ Don't take our word for it. Try the interaction.
 
 ---
 
-## Try it: one intent, different ways to express it
+## Enter Habitat 07
 
 <iframe
   src="demos/interaction-studio.html"
-  title="FSM_UserIO interactive demonstration: different input modalities, shared semantic intent, and independent host authorization"
+  title="Habitat 07 interactive simulation: move a service bot, operate habitat systems, and test host authorization"
   width="100%"
-  height="1040"
+  height="1120"
   loading="eager"
   style="border: 1px solid #34445f; border-radius: 18px; background: #080b17;"
   allow="clipboard-read; clipboard-write">
 </iframe>
 
-<p align="center"><strong>Try the same intent through different modalities. Then try a request the host refuses.</strong></p>
+<p align="center"><strong>Move BOT-01. Change the habitat. Open its controls through a semantic intent. Then request a destructive action and see the host refuse it.</strong></p>
 
-The Interaction Studio is an explanatory browser sandbox. It makes the boundary visible: the human expresses an intent, a semantic value carries that meaning, and the host independently decides what is allowed. The voice path is explicitly simulated; it does not request microphone access. The browser demonstration is not a browser-loaded .NET package. The companion console sample below exercises the actual published Alpha 1 API.
+Habitat 07 is a small, self-contained browser simulation—not the .NET package running in the browser. Unlike a static interaction diagram, it has application state: accepted intent opens a functioning systems panel, controls change the habitat, and a denied purge request leaves the simulation untouched. The voice path is explicitly simulated; it does not request microphone access. The companion console sample below exercises the actual published Alpha 1 API.
 
 ## Why this matters
 
