@@ -110,4 +110,5 @@ A development build or demonstration is not a published API. Package release and
 
 [The Singularity Workshop](https://github.com/TrentBest) · [FSM_UserIO source](https://github.com/TrentBest/FSM_UserIO) · [NuGet](https://www.nuget.org/packages/TheSingularityWorkshop.FSM_UserIO)
 
-<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="180" /></p>
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
