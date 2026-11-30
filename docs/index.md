@@ -35,9 +35,9 @@ Don't take our word for it. Try the interaction.
   allow="clipboard-read; clipboard-write">
 </iframe>
 
-<p align="center"><strong>Move BOT-01 across the habitat to reach a stranded navigation beacon. Meanwhile, MICA-2 patrols independently and the habitat reacts to changing solar conditions. Repair the beacon in person, operate systems through semantic intent, then test a destructive request and see the host refuse it.</strong></p>
+<p align="center"><strong>You arrive at a facility that needs a crew member. Maintain atmosphere, water recovery, and thermal control as their condition drifts; MICA-2 continues its own patrol and the solar array cycles through changing conditions. Repair the navigation beacon, choose maintenance priorities, operate systems through semantic intent, then test a destructive request and see the host refuse it.</strong></p>
 
-Habitat 07 is a small, self-contained browser simulation—not the .NET package running in the browser. It has a small playable objective: navigate the service bot into interaction range and restore the beacon. It also has application state: accepted intent opens a functioning systems panel, controls change the habitat, and a denied purge request leaves the simulation untouched. The voice path is explicitly simulated; it does not request microphone access. The companion console sample below exercises the actual published Alpha 1 API.
+Habitat 07 is a self-contained browser simulation—not the .NET package running in the browser. It is becoming a facility-survival scenario: atmosphere, water recovery, and thermal control drift over time, and the visitor chooses maintenance work to restore capacity. The navigation beacon remains a clear first objective. MICA-2 acts independently within its maintenance role; it does not impersonate the visitor. Accepted intent opens a functioning systems panel or performs a selected maintenance task, while a denied purge request leaves the simulation untouched. The voice path is explicitly simulated; it does not request microphone access. The companion console sample below exercises the actual published Alpha 1 API.
 
 ## Why this matters
 
