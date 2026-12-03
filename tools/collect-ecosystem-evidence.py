@@ -133,6 +133,16 @@ def parse_project(xml_text: str, repo: str, path: str, commit: str, blob: str):
 
 
 def parse_shared_build_file(xml_text: str, repo: str, path: str, commit: str, blob: str):
+    if path.lower().endswith("global.json"):
+        return {
+            "path": path,
+            "format": "json",
+            "globalJson": json.loads(xml_text),
+            "imports": [],
+            "packageVersions": [],
+            "buildProperties": [],
+            "source": source_record(repo, path, commit, blob),
+        }
     root = ET.fromstring(xml_text)
     properties, package_versions, imports = [], [], []
     for element in root.iter():
@@ -156,6 +166,7 @@ def parse_shared_build_file(xml_text: str, repo: str, path: str, commit: str, bl
             })
     return {
         "path": path,
+        "format": "xml",
         "imports": imports,
         "packageVersions": package_versions,
         "buildProperties": properties,
