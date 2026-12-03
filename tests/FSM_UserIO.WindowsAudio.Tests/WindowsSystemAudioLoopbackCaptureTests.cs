@@ -77,17 +77,72 @@ public sealed class WindowsSystemAudioLoopbackCaptureTests
         Assert.Throws<ObjectDisposedException>(() => adapter.Start());
     }
 
+    [Fact]
+    public async Task Concurrent_start_calls_create_only_one_capture_session()
+    {
+        var fake = new FakeCapture();
+        using var adapter = new WindowsSystemAudioLoopbackCapture(null, _ => fake);
+        using var start = new ManualResetEventSlim();
+
+        var first = Task.Run(() => { start.Wait(); return adapter.Start(); });
+        var second = Task.Run(() => { start.Wait(); return adapter.Start(); });
+        start.Set();
+
+        var statuses = await Task.WhenAll(first, second);
+
+        Assert.All(statuses, status => Assert.Equal(AudioCaptureSourceState.Capturing, status.State));
+        Assert.Equal(1, fake.StartCount);
+        adapter.Stop();
+    }
+
+    [Fact]
+    public void Stop_timeout_retains_session_until_callback_confirms_shutdown()
+    {
+        var fake = new FakeCapture { RaiseStoppedOnStop = false };
+        using var adapter = new WindowsSystemAudioLoopbackCapture(null, _ => fake, TimeSpan.FromMilliseconds(20));
+        adapter.Start();
+
+        Assert.Throws<TimeoutException>(() => adapter.Stop());
+        Assert.Equal(0, fake.DisposeCount);
+        Assert.Equal(AudioCaptureSourceState.Failed, adapter.Status.State);
+
+        fake.RaiseStopped();
+        adapter.Stop();
+
+        Assert.Equal(1, fake.DisposeCount);
+        Assert.Equal(AudioCaptureSourceState.Failed, adapter.Status.State);
+    }
+
+    [Fact]
+    public void Data_subscriber_can_stop_capture_reentrantly()
+    {
+        var fake = new FakeCapture();
+        using var adapter = new WindowsSystemAudioLoopbackCapture(null, _ => fake);
+        adapter.AudioDataAvailable += (_, _) => adapter.Stop();
+
+        adapter.Start();
+        fake.RaiseData();
+
+        Assert.Equal(1, fake.DisposeCount);
+        Assert.Equal(AudioCaptureSourceState.Ready, adapter.Status.State);
+    }
+
     private sealed class FakeCapture : IWindowsLoopbackCapture
     {
         public WaveFormat WaveFormat { get; } = new(48_000, 16, 2);
         public int StartCount { get; private set; }
         public int DisposeCount { get; private set; }
+        public bool RaiseStoppedOnStop { get; set; } = true;
         public event EventHandler<WaveInEventArgs>? DataAvailable;
         public event EventHandler<StoppedEventArgs>? RecordingStopped;
 
         public void StartRecording() => StartCount++;
 
-        public void StopRecording() => RaiseStopped();
+        public void StopRecording()
+        {
+            if (RaiseStoppedOnStop)
+                RaiseStopped();
+        }
 
         public void RaiseData()
         {
