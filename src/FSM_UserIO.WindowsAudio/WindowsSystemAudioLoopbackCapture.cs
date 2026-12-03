@@ -262,7 +262,7 @@ public sealed class WindowsSystemAudioLoopbackCapture : IDisposable
 }
 
 /// <summary>A copied native-format audio buffer and its reported format metadata from the loopback source.</summary>
-/// <param name="Buffer">The captured bytes owned by the event consumer.</param>
+/// <param name="Buffer">The copied capture bytes shared among subscribers for this event invocation; handlers should treat the array as read-only during dispatch.</param>
 /// <param name="SampleRate">Samples per second.</param>
 /// <param name="Channels">Number of interleaved channels.</param>
 /// <param name="BitsPerSample">Bits per sample reported by the capture format.</param>
