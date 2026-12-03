@@ -6,6 +6,12 @@ on:
       - development
     paths:
       - "tools/collect-ecosystem-evidence.py"
+      - "tools/evaluate-msbuild.py"
+      - "**/*.csproj"
+      - "**/*.props"
+      - "**/*.targets"
+      - "**/global.json"
+      - "**/NuGet.config"
       - ".github/workflows/ecosystem-evidence.yml"
   workflow_dispatch:
   schedule:
