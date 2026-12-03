@@ -22,7 +22,7 @@ jobs:
   collect:
     name: Inspect development project declarations
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - name: Check out FSM_UserIO development
         uses: actions/checkout@v4
@@ -34,10 +34,23 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           OUTPUT_PATH: artifacts/ecosystem-evidence.json
         run: python3 tools/collect-ecosystem-evidence.py
-      - name: Upload evidence snapshot
+      - name: Set up .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Evaluate FSM_UserIO projects with MSBuild
+        run: python3 tools/evaluate-msbuild.py
+      - name: Upload source declaration snapshot
         uses: actions/upload-artifact@v4
         with:
           name: ecosystem-source-evidence
           path: artifacts/ecosystem-evidence.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload evaluated MSBuild snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: fsm-userio-msbuild-evaluation
+          path: artifacts/fsm-userio-msbuild-evaluation.json
           if-no-files-found: error
           retention-days: 30
