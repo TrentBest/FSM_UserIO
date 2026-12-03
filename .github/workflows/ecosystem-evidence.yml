@@ -1,6 +1,12 @@
 name: Refresh ecosystem source evidence
 
 on:
+  push:
+    branches:
+      - development
+    paths:
+      - "tools/collect-ecosystem-evidence.py"
+      - ".github/workflows/ecosystem-evidence.yml"
   workflow_dispatch:
   schedule:
     - cron: "23 7 * * 1"
