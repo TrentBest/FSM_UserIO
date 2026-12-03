@@ -1,0 +1,37 @@
+name: Refresh ecosystem source evidence
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 7 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ecosystem-source-evidence
+  cancel-in-progress: true
+
+jobs:
+  collect:
+    name: Inspect development project declarations
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out FSM_UserIO development
+        uses: actions/checkout@v4
+        with:
+          ref: development
+      - name: Collect source-linked .NET metadata
+        env:
+          SOURCE_BRANCH: development
+          GITHUB_TOKEN: ${{ github.token }}
+          OUTPUT_PATH: artifacts/ecosystem-evidence.json
+        run: python3 tools/collect-ecosystem-evidence.py
+      - name: Upload evidence snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecosystem-source-evidence
+          path: artifacts/ecosystem-evidence.json
+          if-no-files-found: error
+          retention-days: 30
