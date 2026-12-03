@@ -8,10 +8,12 @@ namespace TheSingularityWorkshop.FSM_UserIO.WindowsAudio;
 /// <remarks>Captures system playback only. The host remains responsible for disclosure and application-level authorization.</remarks>
 public sealed class WindowsSystemAudioLoopbackCapture : IDisposable
 {
+    private static readonly TimeSpan StopTimeout = TimeSpan.FromSeconds(5);
     private readonly string? _endpointId;
-    private IWindowsLoopbackCapture? _capture;
     private readonly Func<string?, IWindowsLoopbackCapture> _captureFactory;
-    private TaskCompletionSource _stopSignal = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    private readonly object _lifecycleGate = new();
+    private readonly object _statusGate = new();
+    private Session? _session;
     private AudioCaptureSourceStatus _status = new(AudioCaptureSourceKind.SystemAudio, AudioCaptureSourceState.NotRequested);
     private bool _disposed;
 
@@ -70,136 +72,198 @@ public sealed class WindowsSystemAudioLoopbackCapture : IDisposable
     /// Exceptions thrown by subscribers to this diagnostic event are isolated and ignored.
     /// </summary>
     public event EventHandler<Exception>? SubscriberFaulted;
+
     /// <summary>Gets the latest source-neutral lifecycle status.</summary>
-    public AudioCaptureSourceStatus Status => _status;
+    public AudioCaptureSourceStatus Status
+    {
+        get { lock (_statusGate) return _status; }
+    }
 
     /// <summary>Starts default-output endpoint loopback capture.</summary>
     /// <exception cref="PlatformNotSupportedException">The current operating system is not Windows.</exception>
     public AudioCaptureSourceStatus Start()
     {
-        ObjectDisposedException.ThrowIf(_disposed, this);
-        if (!OperatingSystem.IsWindows())
+        lock (_lifecycleGate)
         {
-            SetStatus(new AudioCaptureSourceStatus(AudioCaptureSourceKind.SystemAudio,
-                AudioCaptureSourceState.Unsupported, ErrorCode: "platform-unsupported",
-                RecoveryGuidance: "Use a Windows host for native system-audio loopback capture."));
-            throw new PlatformNotSupportedException("WASAPI loopback capture is supported only on Windows.");
-        }
+            ObjectDisposedException.ThrowIf(_disposed, this);
+            if (!OperatingSystem.IsWindows())
+            {
+                SetStatus(new AudioCaptureSourceStatus(AudioCaptureSourceKind.SystemAudio,
+                    AudioCaptureSourceState.Unsupported, ErrorCode: "platform-unsupported",
+                    RecoveryGuidance: "Use a Windows host for native system-audio loopback capture."));
+                throw new PlatformNotSupportedException("WASAPI loopback capture is supported only on Windows.");
+            }
 
-        if (_status.State == AudioCaptureSourceState.Capturing)
-            return _status;
+            if (_session is { } active && Status.State == AudioCaptureSourceState.Capturing)
+                return Status;
 
-        // A capture can stop independently (for example, when its endpoint disappears).
-        // Dispose that completed session before replacing it with a retry.
-        if (_capture is not null)
-            ReleaseCapture();
+            // A naturally completed session is released before a retry. A timed-out
+            // stop remains owned by this adapter and must be resolved before replacement.
+            if (_session is { } previous)
+            {
+                if (!previous.StopSignal.Task.IsCompleted)
+                    throw new InvalidOperationException("The previous capture session has not confirmed that it stopped.");
+                ReleaseSession(previous);
+            }
 
-        SetStatus(_status.TransitionTo(AudioCaptureSourceState.RequestPending));
-        try
-        {
-            _capture = _captureFactory(_endpointId);
-            _capture.DataAvailable += OnDataAvailable;
-            _capture.RecordingStopped += OnRecordingStopped;
-            _stopSignal = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-            SetStatus(_status.TransitionTo(AudioCaptureSourceState.Ready));
-            _capture.StartRecording();
-            SetStatus(_status.TransitionTo(AudioCaptureSourceState.Capturing));
-            return _status;
-        }
-        catch
-        {
-            ReleaseCapture();
-            if (_status.State is AudioCaptureSourceState.RequestPending or AudioCaptureSourceState.Ready)
-                SetStatus(_status.TransitionTo(AudioCaptureSourceState.Failed,
-                    errorCode: "capture-start-failed",
-                    recoveryGuidance: "Check that a Windows playback endpoint is available, then retry."));
-            throw;
+            SetStatus(Status.TransitionTo(AudioCaptureSourceState.RequestPending));
+            Session? session = null;
+            try
+            {
+                var capture = _captureFactory(_endpointId);
+                session = new Session(capture);
+                session.DataHandler = (_, args) => OnDataAvailable(session, args);
+                session.StoppedHandler = (_, args) => OnRecordingStopped(session, args);
+                capture.DataAvailable += session.DataHandler;
+                capture.RecordingStopped += session.StoppedHandler;
+                _session = session;
+
+                SetStatus(Status.TransitionTo(AudioCaptureSourceState.Ready));
+                capture.StartRecording();
+                SetStatus(Status.TransitionTo(AudioCaptureSourceState.Capturing));
+                return Status;
+            }
+            catch
+            {
+                if (session is not null)
+                {
+                    session.StopSignal.TrySetResult();
+                    ReleaseSession(session);
+                }
+                if (Status.State is AudioCaptureSourceState.RequestPending or AudioCaptureSourceState.Ready)
+                    SetStatus(Status.TransitionTo(AudioCaptureSourceState.Failed,
+                        errorCode: "capture-start-failed",
+                        recoveryGuidance: "Check that a Windows playback endpoint is available, then retry."));
+                throw;
+            }
         }
     }
 
-    /// <summary>Stops active capture and releases native resources.</summary>
+    /// <summary>Stops active capture and releases native resources after stop confirmation.</summary>
     public void Stop()
     {
-        if (_capture is null)
-            return;
+        lock (_lifecycleGate)
+        {
+            var session = _session;
+            if (session is null)
+                return;
 
-        try
-        {
-            if (_status.State == AudioCaptureSourceState.Capturing)
+            if (!session.StopSignal.Task.IsCompleted && Status.State == AudioCaptureSourceState.Capturing)
             {
-                _capture.StopRecording();
-                // NAudio signals completion asynchronously; allow its stop callback to settle before disposal.
-                if (!_stopSignal.Task.Wait(TimeSpan.FromSeconds(5)))
-                    throw new TimeoutException("The Windows audio capture stop callback did not arrive within five seconds.");
+                try
+                {
+                    session.Capture.StopRecording();
+                }
+                catch
+                {
+                    SetStopFailureStatus();
+                    throw;
+                }
             }
-        }
-        catch
-        {
-            if (_status.State == AudioCaptureSourceState.Capturing)
-                SetStatus(_status.TransitionTo(AudioCaptureSourceState.Failed,
-                    errorCode: "capture-stop-failed",
-                    recoveryGuidance: "The capture session could not stop cleanly; dispose the adapter and retry."));
-            throw;
-        }
-        finally
-        {
-            ReleaseCapture();
-            if (_status.State == AudioCaptureSourceState.Capturing)
-                SetStatus(_status.TransitionTo(AudioCaptureSourceState.Ready));
+
+            if (!session.StopSignal.Task.Wait(StopTimeout))
+            {
+                SetStopFailureStatus();
+                // Keep ownership of the native object. A later Stop() can observe a
+                // delayed completion callback and safely finish teardown.
+                throw new TimeoutException("The Windows audio capture stop callback did not arrive within five seconds.");
+            }
+
+            ReleaseSession(session);
+            if (Status.State == AudioCaptureSourceState.Capturing)
+                SetStatus(Status.TransitionTo(AudioCaptureSourceState.Ready));
         }
     }
 
     /// <summary>Stops capture and releases native resources.</summary>
     public void Dispose()
     {
-        if (_disposed)
-            return;
-        try
+        lock (_lifecycleGate)
         {
-            Stop();
-        }
-        finally
-        {
-            _disposed = true;
-            GC.SuppressFinalize(this);
+            if (_disposed)
+                return;
+
+            try
+            {
+                Stop();
+            }
+            finally
+            {
+                _disposed = true;
+                GC.SuppressFinalize(this);
+            }
         }
     }
 
-    private void OnDataAvailable(object? sender, WaveInEventArgs args)
+    private void OnDataAvailable(Session session, WaveInEventArgs args)
     {
-        if (args.BytesRecorded <= 0 || _capture is null)
+        if (args.BytesRecorded <= 0)
             return;
-        var format = _capture.WaveFormat;
-        var bytes = new byte[args.BytesRecorded];
-        Buffer.BlockCopy(args.Buffer, 0, bytes, 0, args.BytesRecorded);
-        NotifySubscribers(AudioDataAvailable, new AudioCaptureBufferEventArgs(
-            bytes, format.SampleRate, format.Channels, format.BitsPerSample, format.Encoding.ToString()));
+
+        AudioCaptureBufferEventArgs data;
+        lock (session.CallbackGate)
+        {
+            if (session.Closing)
+                return;
+
+            session.ActiveCopies++;
+            try
+            {
+                var format = session.Capture.WaveFormat;
+                var bytes = new byte[args.BytesRecorded];
+                Buffer.BlockCopy(args.Buffer, 0, bytes, 0, args.BytesRecorded);
+                data = new AudioCaptureBufferEventArgs(
+                    bytes, format.SampleRate, format.Channels, format.BitsPerSample, format.Encoding.ToString());
+            }
+            finally
+            {
+                session.ActiveCopies--;
+                if (session.ActiveCopies == 0)
+                    Monitor.PulseAll(session.CallbackGate);
+            }
+        }
+
+        // Never invoke consumer code while holding a lifecycle or session lock.
+        NotifySubscribers(AudioDataAvailable, data);
     }
 
-    private void OnRecordingStopped(object? sender, StoppedEventArgs args)
+    private void OnRecordingStopped(Session session, StoppedEventArgs args)
     {
-        _stopSignal.TrySetResult();
+        session.StopSignal.TrySetResult();
 
-        if (_status.State is not (AudioCaptureSourceState.Capturing or AudioCaptureSourceState.Ready))
+        if (!ReferenceEquals(Volatile.Read(ref _session), session))
             return;
 
         if (args.Exception is not null)
         {
-            SetStatus(_status.TransitionTo(AudioCaptureSourceState.Failed,
-                errorCode: "capture-failed",
-                recoveryGuidance: "Check the playback endpoint and retry the capture session."));
+            var current = Status;
+            if (current.State is AudioCaptureSourceState.Capturing or AudioCaptureSourceState.Ready)
+                SetStatus(current.TransitionTo(AudioCaptureSourceState.Failed,
+                    errorCode: "capture-failed",
+                    recoveryGuidance: "Check the playback endpoint and retry the capture session."));
             return;
         }
 
-        // RecordingStopped is authoritative even when the stop was initiated outside this adapter.
-        // Keep the session restartable; Start() releases the completed native capture before retrying.
-        if (_status.State == AudioCaptureSourceState.Capturing)
-            SetStatus(_status.TransitionTo(AudioCaptureSourceState.Ready));
+        // A native stop callback can arrive on another thread. It never acquires
+        // the lifecycle lock, because Stop() waits for this exact callback.
+        var status = Status;
+        if (status.State == AudioCaptureSourceState.Capturing)
+            SetStatus(status.TransitionTo(AudioCaptureSourceState.Ready));
+    }
+
+    private void SetStopFailureStatus()
+    {
+        var status = Status;
+        if (status.State == AudioCaptureSourceState.Capturing)
+            SetStatus(status.TransitionTo(AudioCaptureSourceState.Failed,
+                errorCode: "capture-stop-failed",
+                recoveryGuidance: "The stop callback has not confirmed shutdown. Retry Stop() after the callback arrives; the native session remains retained."));
     }
 
     private void SetStatus(AudioCaptureSourceStatus status)
     {
-        _status = status;
+        lock (_statusGate)
+            _status = status;
         NotifySubscribers(StatusChanged, status);
     }
 
@@ -231,33 +295,50 @@ public sealed class WindowsSystemAudioLoopbackCapture : IDisposable
 
         foreach (EventHandler<Exception> handler in handlers.GetInvocationList())
         {
-            try
-            {
-                handler(this, exception);
-            }
-            catch
-            {
-                // Diagnostics must never destabilize native capture or lifecycle cleanup.
-            }
+            try { handler(this, exception); }
+            catch { /* Diagnostics must never destabilize native capture or cleanup. */ }
         }
     }
 
-    private void ReleaseCapture()
+    private void ReleaseSession(Session session)
     {
+        lock (session.CallbackGate)
+            session.Closing = true;
+
+        if (session.DataHandler is not null)
+            session.Capture.DataAvailable -= session.DataHandler;
+        if (session.StoppedHandler is not null)
+            session.Capture.RecordingStopped -= session.StoppedHandler;
+
+        // Wait only for the short native-buffer copy section, never for user
+        // subscribers. A subscriber is therefore free to call Stop() reentrantly.
+        lock (session.CallbackGate)
+        {
+            while (session.ActiveCopies != 0)
+                Monitor.Wait(session.CallbackGate);
+        }
+
         try
         {
-            if (_capture is not null)
-            {
-                _capture.DataAvailable -= OnDataAvailable;
-                _capture.RecordingStopped -= OnRecordingStopped;
-                _capture.Dispose();
-            }
+            session.Capture.Dispose();
         }
         finally
         {
-            _capture = null;
-            // The capture implementation owns and releases any endpoint/device handles it acquires.
+            if (ReferenceEquals(_session, session))
+                _session = null;
         }
+    }
+
+    private sealed class Session(IWindowsLoopbackCapture capture)
+    {
+        public IWindowsLoopbackCapture Capture { get; } = capture;
+        public TaskCompletionSource StopSignal { get; } =
+            new(TaskCreationOptions.RunContinuationsAsynchronously);
+        public object CallbackGate { get; } = new();
+        public EventHandler<WaveInEventArgs>? DataHandler { get; set; }
+        public EventHandler<StoppedEventArgs>? StoppedHandler { get; set; }
+        public bool Closing { get; set; }
+        public int ActiveCopies { get; set; }
     }
 }
 
