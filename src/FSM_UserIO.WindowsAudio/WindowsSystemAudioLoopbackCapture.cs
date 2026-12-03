@@ -8,7 +8,7 @@ namespace TheSingularityWorkshop.FSM_UserIO.WindowsAudio;
 /// <remarks>Captures system playback only. The host remains responsible for disclosure and application-level authorization.</remarks>
 public sealed class WindowsSystemAudioLoopbackCapture : IDisposable
 {
-    private static readonly TimeSpan StopTimeout = TimeSpan.FromSeconds(5);
+    private readonly TimeSpan _stopTimeout;
     private readonly string? _endpointId;
     private readonly Func<string?, IWindowsLoopbackCapture> _captureFactory;
     private readonly object _lifecycleGate = new();
@@ -20,18 +20,22 @@ public sealed class WindowsSystemAudioLoopbackCapture : IDisposable
     /// <summary>Creates a loopback capture for the default endpoint or a selected active output endpoint ID.</summary>
     /// <param name="endpointId">Optional ID returned by <see cref="GetOutputEndpoints"/>. When omitted, the default multimedia output endpoint is used.</param>
     public WindowsSystemAudioLoopbackCapture(string? endpointId = null)
-        : this(endpointId, WindowsLoopbackCaptureFactory.Create)
+        : this(endpointId, WindowsLoopbackCaptureFactory.Create, null)
     {
     }
 
     internal WindowsSystemAudioLoopbackCapture(
         string? endpointId,
-        Func<string?, IWindowsLoopbackCapture> captureFactory)
+        Func<string?, IWindowsLoopbackCapture> captureFactory,
+        TimeSpan? stopTimeout = null)
     {
         if (endpointId is not null && string.IsNullOrWhiteSpace(endpointId))
             throw new ArgumentException("An endpoint ID must be nonblank when supplied.", nameof(endpointId));
         _endpointId = endpointId;
         _captureFactory = captureFactory ?? throw new ArgumentNullException(nameof(captureFactory));
+        _stopTimeout = stopTimeout ?? TimeSpan.FromSeconds(5);
+        if (_stopTimeout <= TimeSpan.Zero)
+            throw new ArgumentOutOfRangeException(nameof(stopTimeout), "The stop timeout must be positive.");
     }
 
     /// <summary>Lists active Windows render endpoints without exposing NAudio types to callers.</summary>
@@ -111,12 +115,13 @@ public sealed class WindowsSystemAudioLoopbackCapture : IDisposable
             try
             {
                 var capture = _captureFactory(_endpointId);
-                session = new Session(capture);
-                session.DataHandler = (_, args) => OnDataAvailable(session, args);
-                session.StoppedHandler = (_, args) => OnRecordingStopped(session, args);
-                capture.DataAvailable += session.DataHandler;
-                capture.RecordingStopped += session.StoppedHandler;
-                _session = session;
+                var createdSession = new Session(capture);
+                session = createdSession;
+                createdSession.DataHandler = (_, args) => OnDataAvailable(createdSession, args);
+                createdSession.StoppedHandler = (_, args) => OnRecordingStopped(createdSession, args);
+                capture.DataAvailable += createdSession.DataHandler;
+                capture.RecordingStopped += createdSession.StoppedHandler;
+                _session = createdSession;
 
                 SetStatus(Status.TransitionTo(AudioCaptureSourceState.Ready));
                 capture.StartRecording();
@@ -161,7 +166,7 @@ public sealed class WindowsSystemAudioLoopbackCapture : IDisposable
                 }
             }
 
-            if (!session.StopSignal.Task.Wait(StopTimeout))
+            if (!session.StopSignal.Task.Wait(_stopTimeout))
             {
                 SetStopFailureStatus();
                 // Keep ownership of the native object. A later Stop() can observe a
@@ -183,15 +188,11 @@ public sealed class WindowsSystemAudioLoopbackCapture : IDisposable
             if (_disposed)
                 return;
 
-            try
-            {
-                Stop();
-            }
-            finally
-            {
-                _disposed = true;
-                GC.SuppressFinalize(this);
-            }
+            // If native stop is not confirmed, retain the live session and leave
+            // the adapter retryable rather than marking a leaked resource disposed.
+            Stop();
+            _disposed = true;
+            GC.SuppressFinalize(this);
         }
     }
 
