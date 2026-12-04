@@ -128,7 +128,15 @@ public sealed class WindowsSystemAudioLoopbackCapture : IDisposable
 
                 SetStatus(Status.TransitionTo(AudioCaptureSourceState.Ready));
                 capture.StartRecording();
-                SetStatus(Status.TransitionTo(AudioCaptureSourceState.Capturing));
+
+                // Coordinate the start-completed transition with the native stop
+                // callback. A very short capture can stop before StartRecording
+                // returns; it must not be overwritten with a stale Capturing state.
+                lock (createdSession.CallbackGate)
+                {
+                    if (!createdSession.StopSignal.Task.IsCompleted)
+                        SetStatus(Status.TransitionTo(AudioCaptureSourceState.Capturing));
+                }
                 return Status;
             }
             catch
@@ -230,7 +238,12 @@ public sealed class WindowsSystemAudioLoopbackCapture : IDisposable
 
     private void OnRecordingStopped(Session session, StoppedEventArgs args)
     {
-        session.StopSignal.TrySetResult();
+        lock (session.CallbackGate)
+        {
+            session.StopSignal.TrySetResult();
+            if (session.Closing)
+                return;
+        }
 
         if (!ReferenceEquals(Volatile.Read(ref _session), session))
             return;
