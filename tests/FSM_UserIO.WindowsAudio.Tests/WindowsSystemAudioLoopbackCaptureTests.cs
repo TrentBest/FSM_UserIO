@@ -96,6 +96,29 @@ public sealed class WindowsSystemAudioLoopbackCaptureTests
     }
 
     [Fact]
+    public void Status_changed_subscriber_can_wait_for_another_thread_to_stop_without_deadlock()
+    {
+        var fake = new FakeCapture();
+        using var adapter = new WindowsSystemAudioLoopbackCapture(null, _ => fake);
+        Task? stopTask = null;
+        adapter.StatusChanged += (_, status) =>
+        {
+            if (status.State == AudioCaptureSourceState.Capturing)
+            {
+                stopTask = Task.Run(adapter.Stop);
+                Assert.True(stopTask.Wait(TimeSpan.FromSeconds(2)),
+                    "A status subscriber must not hold the lifecycle gate while waiting for another thread.");
+            }
+        };
+
+        adapter.Start();
+
+        Assert.NotNull(stopTask);
+        Assert.Equal(AudioCaptureSourceState.Ready, adapter.Status.State);
+        Assert.Equal(1, fake.DisposeCount);
+    }
+
+    [Fact]
     public void Stop_timeout_retains_session_until_callback_confirms_shutdown()
     {
         var fake = new FakeCapture { RaiseStoppedOnStop = false };
