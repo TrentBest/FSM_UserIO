@@ -14,6 +14,7 @@ public sealed class WindowsSystemAudioLoopbackCapture : IDisposable
     private readonly object _lifecycleGate = new();
     private readonly object _statusGate = new();
     private readonly object _statusNotificationGate = new();
+    private bool _isDrainingStatusNotifications;
     private readonly Queue<AudioCaptureSourceStatus> _pendingStatusNotifications = new();
     private Session? _session;
     private AudioCaptureSourceStatus _status = new(AudioCaptureSourceKind.SystemAudio, AudioCaptureSourceState.NotRequested);
@@ -279,19 +280,42 @@ public sealed class WindowsSystemAudioLoopbackCapture : IDisposable
     {
         lock (_statusNotificationGate)
         {
+            if (_isDrainingStatusNotifications)
+                return;
+            _isDrainingStatusNotifications = true;
+        }
+
+        try
+        {
             while (true)
             {
                 AudioCaptureSourceStatus next;
                 lock (_statusGate)
                 {
                     if (_pendingStatusNotifications.Count == 0)
-                        return;
+                        break;
                     next = _pendingStatusNotifications.Dequeue();
                 }
 
+                // Never hold the queue coordination lock while invoking user code.
+                // A subscriber may wait for another thread that also changes status.
                 NotifySubscribers(StatusChanged, next);
             }
         }
+        finally
+        {
+            lock (_statusNotificationGate)
+                _isDrainingStatusNotifications = false;
+        }
+
+        bool hasPending;
+        lock (_statusGate)
+            hasPending = _pendingStatusNotifications.Count != 0;
+
+        // Close the enqueue/drain race: a producer may have queued an item after
+        // the loop observed an empty queue but before the drainer released ownership.
+        if (hasPending && !Monitor.IsEntered(_lifecycleGate))
+            DrainStatusNotifications();
     }
 
     private T ExecuteLifecycle<T>(Func<T> operation)
