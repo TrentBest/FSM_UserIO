@@ -296,20 +296,30 @@ public sealed class WindowsSystemAudioLoopbackCapture : IDisposable
 
     private T ExecuteLifecycle<T>(Func<T> operation)
     {
-        T result;
-        lock (_lifecycleGate)
-            result = operation();
-
-        DrainStatusNotifications();
-        return result;
+        try
+        {
+            lock (_lifecycleGate)
+                return operation();
+        }
+        finally
+        {
+            if (!Monitor.IsEntered(_lifecycleGate))
+                DrainStatusNotifications();
+        }
     }
 
     private void ExecuteLifecycle(Action operation)
     {
-        lock (_lifecycleGate)
-            operation();
-
-        DrainStatusNotifications();
+        try
+        {
+            lock (_lifecycleGate)
+                operation();
+        }
+        finally
+        {
+            if (!Monitor.IsEntered(_lifecycleGate))
+                DrainStatusNotifications();
+        }
     }
 
     // Each consumer is isolated: a faulty handler must not escape a native callback,
