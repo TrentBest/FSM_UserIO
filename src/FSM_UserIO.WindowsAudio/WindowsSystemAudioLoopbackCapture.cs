@@ -13,6 +13,8 @@ public sealed class WindowsSystemAudioLoopbackCapture : IDisposable
     private readonly Func<string?, IWindowsLoopbackCapture> _captureFactory;
     private readonly object _lifecycleGate = new();
     private readonly object _statusGate = new();
+    private readonly object _statusNotificationGate = new();
+    private readonly Queue<AudioCaptureSourceStatus> _pendingStatusNotifications = new();
     private Session? _session;
     private AudioCaptureSourceStatus _status = new(AudioCaptureSourceKind.SystemAudio, AudioCaptureSourceState.NotRequested);
     private bool _disposed;
@@ -85,10 +87,10 @@ public sealed class WindowsSystemAudioLoopbackCapture : IDisposable
 
     /// <summary>Starts default-output endpoint loopback capture.</summary>
     /// <exception cref="PlatformNotSupportedException">The current operating system is not Windows.</exception>
-    public AudioCaptureSourceStatus Start()
+    public AudioCaptureSourceStatus Start() => ExecuteLifecycle(StartCore);
+
+    private AudioCaptureSourceStatus StartCore()
     {
-        lock (_lifecycleGate)
-        {
             ObjectDisposedException.ThrowIf(_disposed, this);
             if (!OperatingSystem.IsWindows())
             {
@@ -141,14 +143,13 @@ public sealed class WindowsSystemAudioLoopbackCapture : IDisposable
                         recoveryGuidance: "Check that a Windows playback endpoint is available, then retry."));
                 throw;
             }
-        }
     }
 
     /// <summary>Stops active capture and releases native resources after stop confirmation.</summary>
-    public void Stop()
+    public void Stop() => ExecuteLifecycle(StopCore);
+
+    private void StopCore()
     {
-        lock (_lifecycleGate)
-        {
             var session = _session;
             if (session is null)
                 return;
@@ -171,29 +172,27 @@ public sealed class WindowsSystemAudioLoopbackCapture : IDisposable
                 SetStopFailureStatus();
                 // Keep ownership of the native object. A later Stop() can observe a
                 // delayed completion callback and safely finish teardown.
-                throw new TimeoutException("The Windows audio capture stop callback did not arrive within five seconds.");
+                throw new TimeoutException($"The Windows audio capture stop callback did not arrive within {_stopTimeout.TotalSeconds:0.###} seconds.");
             }
 
             ReleaseSession(session);
             if (Status.State == AudioCaptureSourceState.Capturing)
                 SetStatus(Status.TransitionTo(AudioCaptureSourceState.Ready));
-        }
     }
 
     /// <summary>Stops capture and releases native resources.</summary>
-    public void Dispose()
+    public void Dispose() => ExecuteLifecycle(DisposeCore);
+
+    private void DisposeCore()
     {
-        lock (_lifecycleGate)
-        {
             if (_disposed)
                 return;
 
             // If native stop is not confirmed, retain the live session and leave
             // the adapter retryable rather than marking a leaked resource disposed.
-            Stop();
+            StopCore();
             _disposed = true;
             GC.SuppressFinalize(this);
-        }
     }
 
     private void OnDataAvailable(Session session, WaveInEventArgs args)
@@ -264,8 +263,53 @@ public sealed class WindowsSystemAudioLoopbackCapture : IDisposable
     private void SetStatus(AudioCaptureSourceStatus status)
     {
         lock (_statusGate)
+        {
             _status = status;
-        NotifySubscribers(StatusChanged, status);
+            _pendingStatusNotifications.Enqueue(status);
+        }
+
+        // Public lifecycle operations defer notifications until after releasing
+        // the lifecycle gate. Native callbacks can drain immediately because
+        // they never acquire that gate.
+        if (!Monitor.IsEntered(_lifecycleGate))
+            DrainStatusNotifications();
+    }
+
+    private void DrainStatusNotifications()
+    {
+        lock (_statusNotificationGate)
+        {
+            while (true)
+            {
+                AudioCaptureSourceStatus next;
+                lock (_statusGate)
+                {
+                    if (_pendingStatusNotifications.Count == 0)
+                        return;
+                    next = _pendingStatusNotifications.Dequeue();
+                }
+
+                NotifySubscribers(StatusChanged, next);
+            }
+        }
+    }
+
+    private T ExecuteLifecycle<T>(Func<T> operation)
+    {
+        T result;
+        lock (_lifecycleGate)
+            result = operation();
+
+        DrainStatusNotifications();
+        return result;
+    }
+
+    private void ExecuteLifecycle(Action operation)
+    {
+        lock (_lifecycleGate)
+            operation();
+
+        DrainStatusNotifications();
     }
 
     // Each consumer is isolated: a faulty handler must not escape a native callback,
