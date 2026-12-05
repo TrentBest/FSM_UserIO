@@ -151,6 +151,42 @@ public sealed class WindowsSystemAudioLoopbackCaptureTests
     }
 
     [Fact]
+    public void Dispose_timeout_retains_session_and_can_be_retried_after_stop_confirmation()
+    {
+        var fake = new FakeCapture { RaiseStoppedOnStop = false };
+        var adapter = new WindowsSystemAudioLoopbackCapture(null, _ => fake, TimeSpan.FromMilliseconds(20));
+        adapter.Start();
+
+        Assert.Throws<TimeoutException>(() => adapter.Dispose());
+        Assert.Equal(0, fake.DisposeCount);
+        Assert.Throws<InvalidOperationException>(() => adapter.Start());
+
+        fake.RaiseStopped();
+        adapter.Dispose();
+
+        Assert.Equal(1, fake.DisposeCount);
+        Assert.Throws<ObjectDisposedException>(() => adapter.Start());
+    }
+
+    [Fact]
+    public async Task Concurrent_stop_and_dispose_release_capture_exactly_once()
+    {
+        var fake = new FakeCapture();
+        var adapter = new WindowsSystemAudioLoopbackCapture(null, _ => fake);
+        using var start = new ManualResetEventSlim();
+        adapter.Start();
+
+        var stop = Task.Run(() => { start.Wait(); adapter.Stop(); });
+        var dispose = Task.Run(() => { start.Wait(); adapter.Dispose(); });
+        start.Set();
+
+        await Task.WhenAll(stop, dispose);
+
+        Assert.Equal(1, fake.DisposeCount);
+        Assert.Throws<ObjectDisposedException>(() => adapter.Start());
+    }
+
+    [Fact]
     public void Data_subscriber_can_stop_capture_reentrantly()
     {
         var fake = new FakeCapture();
