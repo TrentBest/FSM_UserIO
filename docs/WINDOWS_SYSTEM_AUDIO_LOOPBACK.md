@@ -44,7 +44,7 @@ The adapter reports one `AudioCaptureSourceStatus` for `SystemAudio`; it does no
 | Capture requested, endpoint/acquisition pending | `RequestPending` |
 | A usable output endpoint and capture stream are established | `Ready` |
 | Capture actively yields samples | `Capturing` |
-| Caller cancels before or during capture | `Cancelled` |
+| Caller requests cancellation | Not supported by this adapter; `Start()` is synchronous and exposes no cancellation token |
 | Selected endpoint disappears or cannot yield audio | `Unavailable` or `Failed`, with a stable source-neutral error code |
 | Capture stops cleanly but the source remains acquired | `Ready` if restart is supported; otherwise return to `NotRequested` according to the adapter's documented lifecycle |
 | Caller disposes the capture session | Stop callbacks, stop capture, release buffers/streams and native endpoint resources; disposal must be safe to repeat |
@@ -72,17 +72,42 @@ Do not call the adapter complete until a Windows runner or manual Windows sessio
 
 1. Play known audio through a selected output endpoint and verify captured samples are non-empty and plausibly match playback.
 2. Stop and dispose the session, then start a second session; verify no stale stream or duplicate callbacks.
-3. Cancel during startup and during active capture; verify completion and resource cleanup.
-4. Remove/change the selected output endpoint and verify a predictable status/error plus cleanup.
-5. Verify unsupported-platform behavior separately from Windows capture behavior.
-6. Record actual format, sample-rate/channel conversion behavior, and any limitations observed with protected/exclusive-mode content.
+3. Remove/change the selected output endpoint and verify the observed status/error and cleanup behavior.
+4. Verify unsupported-platform behavior separately from Windows capture behavior.
+5. Record the actual format and any limitations observed with protected/exclusive-mode content.
 
 Unit tests can prove state mapping, cancellation orchestration, format conversion and buffer bounds without a physical endpoint. They cannot replace the real Windows playback test.
 
 ## Current evidence
 
-On `development`, the source-neutral status contract, browser lab finalization guard, Windows-targeted adapter, endpoint enumeration/selection, runnable sample, and Windows-specific build workflow are present. The adapter emits copied buffers with the format reported by NAudio and maps basic start/stop/failure events to source-neutral status. An internal injectable capture factory now separates adapter lifecycle orchestration from NAudio resource construction without adding NAudio types to the public adapter API or core. Deterministic Windows tests cover injected start/stop, external stop and retry, subscriber-fault isolation, and idempotent disposal. The sample build and deterministic adapter tests passed on current source commit `7dd82a42c42c338a7c5cee5c1809856295154db7` in [Windows audio adapter CI run #34](https://github.com/TrentBest/FSM_UserIO/actions/runs/47019184036). Exact-head core build/tests, coverage, sample, package, and clean-consumer verification passed in [core CI run #575](https://github.com/TrentBest/FSM_UserIO/actions/runs/47019183942), and [Sith Policy run #164](https://github.com/TrentBest/FSM_UserIO/actions/runs/47019184028) passed. NuGet publication was skipped. These results prove compilation and deterministic fake-based behavior only; they do not prove real-device capture. These results prove compilation and deterministic fake-based behavior only. The sample has not been run against a real output endpoint, and no real-device capture result is claimed. Lifecycle calls are not yet serialized; concurrent Start/Stop/Dispose, startup failure, endpoint-loss recovery, stop-timeout recovery, cancellation during acquisition, and format conversion remain unverified or unimplemented. Capture data is delivered directly through events rather than an adapter-owned queue; consumer handlers should avoid blocking and should not retain unbounded numbers of copied buffers.
+The current implementation on `development` includes:
 
+- A platform-neutral core and a separate `net10.0-windows` adapter using an internal capture-factory seam.
+- Active render-endpoint enumeration, default multimedia endpoint selection, and explicit endpoint-ID selection.
+- Per-session ownership of native capture objects and callback delegates.
+- Serialized public `Start()`, `Stop()`, and `Dispose()` operations. Native stop callbacks do not acquire the lifecycle lock that is held while waiting for stop confirmation.
+- Status notifications queued in order and delivered after public lifecycle operations release the lifecycle lock. Subscriber callbacks do not run while lifecycle or notification-coordination locks are held.
+- Stop-timeout behavior that retains ownership of the native session instead of disposing a resource whose shutdown has not been confirmed. A later stop can complete teardown after the callback arrives.
+- Callback coordination for the immediate-stop-during-start race, bounded native-buffer copy coordination, and isolation of consumer subscriber exceptions.
+- Deterministic fake-based regression tests for concurrent starts, stop timeout and delayed confirmation, external stop and retry, data-subscriber reentrancy, status-subscriber cross-thread stopping, immediate stop during startup, subscriber-fault isolation, and idempotent disposal.
+
+The latest source head is [`7457845d4838a97c8c60d626c3451c383312aa75`](https://github.com/TrentBest/FSM_UserIO/commit/7457845d4838a97c8c60d626c3451c383312aa75). Exact-head CI passed:
+
+- [Core build, tests, coverage, package and clean-consumer verification — run #586](https://github.com/TrentBest/FSM_UserIO/actions/runs/47264679364).
+- [Windows adapter sample build and deterministic tests — run #43](https://github.com/TrentBest/FSM_UserIO/actions/runs/47264679299).
+- [Sith Policy — run #176](https://github.com/TrentBest/FSM_UserIO/actions/runs/47264680158).
+
+NuGet publication was skipped. The Windows workflow runs on a hosted Windows runner, but its adapter tests inject a fake capture implementation. These runs establish build and deterministic lifecycle evidence only; they do **not** establish that WASAPI has captured real playback from a physical Windows endpoint.
+
+### Remaining limitations
+
+- The sample has not yet been run against a real output endpoint. No hardware capture result is claimed.
+- Caller cancellation during endpoint acquisition/startup is not implemented: `StartRecording()` is synchronous and the adapter exposes no cancellation token.
+- Sample-rate/channel conversion is not implemented; native format metadata is forwarded unchanged.
+- Capture buffers are copied and dispatched through events, not an adapter-owned bounded queue. Consumers should keep callbacks short and must manage their own downstream buffering.
+- Real endpoint removal, protected/exclusive-mode content, long-running playback, and endpoint-specific format behavior still require observation on a real Windows machine.
+
+The manual sample procedure in the repository README is the next integration gate. Record the Windows version, selected endpoint name, reported format, whether non-zero buffers arrived during ordinary playback, and the observed stop/restart/device-change behavior before upgrading the decision status to hardware-verified.
 ---
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
