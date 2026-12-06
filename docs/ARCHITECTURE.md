@@ -152,27 +152,28 @@ The optional numeric identity allows an application to associate the intent with
 
 ## Platform adapters
 
-WPF, Blazor, Unity, and other platforms are not UserIO implementations merely because they expose input events.
+Platform adapters are separate from the semantic core. They own native device, browser, operating-system, and framework types, then translate their supported source events into the source-neutral contracts.
 
-A platform adapter may eventually exist where a real consumer needs one:
+**One concrete adapter exists today:** `src/FSM_UserIO.WindowsAudio` is a Windows-targeted system-output loopback adapter using WASAPI through NAudio. It captures system playback; it is not a general microphone, mixing, GUI, or human-input adapter. Its implementation boundary and remaining hardware checks are recorded in [Windows System Audio Loopback](WINDOWS_SYSTEM_AUDIO_LOOPBACK.md).
+
+WPF, Blazor, Unity, and other human-facing UI adapters are not currently implemented merely because those frameworks expose input events.
 
 ```text
-WPF / Blazor / Unity / other platform
-                |
-          native events
-                |
-                v
-       platform adapter
-                |
-                v
-           FSM_UserIO
+Windows WASAPI / NAudio             WPF / Blazor / Unity / other form
+          |                                      |
+   Windows audio adapter                future/local UI adapter
+          |                                      |
+          +------------------+-------------------+
+                             |
+                             v
+                         FSM_UserIO
 ```
 
-The adapter owns platform types.
+The adapter owns platform types and acquisition lifecycle.
 
-FSM_UserIO owns semantic interaction.
+FSM_UserIO core owns semantic interaction.
 
-This keeps the core independent of game engines and desktop/web UI frameworks.
+This keeps the core independent of game engines, desktop/web UI frameworks, and device SDKs.
 
 ### Do we need WPF_IO or Blazor_IO?
 
