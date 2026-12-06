@@ -1,6 +1,4 @@
 <Solution>
   <Project Path="TheSingularityWorkshop.FSM_UserIO.csproj" />
-  <Project Path="src/FSM_UserIO.WindowsAudio/FSM_UserIO.WindowsAudio.csproj" />
   <Project Path="tests/FSM_UserIO.Tests/FSM_UserIO.Tests.csproj" />
-  <Project Path="tests/FSM_UserIO.WindowsAudio.Tests/FSM_UserIO.WindowsAudio.Tests.csproj" />
 </Solution>
