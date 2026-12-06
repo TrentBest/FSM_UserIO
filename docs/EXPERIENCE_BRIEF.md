@@ -78,10 +78,15 @@ The published NuGet `0.1.0-alpha.1` package contains only the original `Semantic
 - Keep repository identity, build/test status, source links, and evidence classification reachable.
 - Do not label a browser simulation as a live .NET package, real audio capture, or production authorization system.
 
-## Existing demonstrations
+## Playable exhibit: The Fourfold Signal
+
+[The Fourfold Signal](demos/fourfold-signal.html) is a self-contained, local Simon-style sequence game wrapped in a small alien origin myth. A four-light toy falls through a micro-wormhole; its first successful imitator becomes a ruler, and the pattern becomes the foundation of an absurdly elaborate civilization. The visitor watches a sequence, repeats it, and receives one additional signal after each successful round. Four named houses—Ember, Tide, Grove, and Sun—give the colors cultural meaning without making color the only cue.
+
+The exhibit demonstrates a simple source-to-semantic mapping: a button press is named as a house signal, while the game owns sequence validation and progression. Keyboard and pointer are supported; optional tones are user-controlled and never autoplay. This is an independent browser game and teaching illustration, not a consumer of the compiled FSM_UserIO assembly. It makes no device-capture, authorization, or package-integration claim.
 
 | Demonstration | What it shows | What it does not prove |
 |---|---|---|
+| [The Fourfold Signal](demos/fourfold-signal.html) | A playable Simon-style sequence game, four culturally named signals, keyboard/pointer input, and user-controlled tones | It is browser-side teaching UI; it does not load the .NET assembly or prove a production adapter |
 | [Interaction Observatory](interaction-observatory.html) | A repository-specific five-beat opening, semantic lifecycle inspector, local request/host-policy trace, and simulated independent audio-source states | It is browser-side teaching UI; it does not load the .NET assembly, access real devices, or authorize real actions |
 | [Habitat 07 / Interaction Studio](demos/interaction-studio.html) | A browser-side facility simulation with human choices, accepted/denied host decisions, and a simulated voice path | It does not load or execute the .NET package |
 | [Audio Capture Lab](demos/audio-capture-lab.html) | Browser-side source selection, permission states, capture, playback, and download behavior | It does not prove Windows WASAPI behavior or universal browser support |
@@ -113,6 +118,7 @@ The destination is a technical instrument in the shared Workshop universe, not a
 - [x] A repository-specific narrative premise and navigation model are proposed.
 - [ ] StoryBuilder records the destination and reviews continuity/placement.
 - [x] A repository-specific opening and interaction instrument are implemented in `docs/interaction-observatory.html`; exact Pages artifact and browser validation remain pending.
+- [x] A playable source-to-semantic sequence exhibit is implemented in `docs/demos/fourfold-signal.html`; exact Pages artifact and browser validation remain pending.
 - [ ] Skip, Replay, sound-off, reduced-motion, keyboard, and touch behavior are verified.
 - [ ] Exact-head core and Windows adapter CI evidence is current.
 - [ ] Pages artifact is rebuilt and validated on the candidate revision.
