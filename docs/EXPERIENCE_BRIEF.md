@@ -108,7 +108,7 @@ The destination is a technical instrument in the shared Workshop universe, not a
 - The public Pages destination has previously been published; the latest confirmed deployment evidence is [Pages run #68](https://github.com/TrentBest/FSM_UserIO/actions/runs/47472947925), built from an earlier documentation revision.
 - The Pages workflow now follows StoryBuilder's publication contract: pushes and pull requests build/validate the artifact; only a manual dispatch on `development` with `deploy=true` can invoke CiAi's reusable deployer.
 - No new deployment is authorized by this brief.
-- The current implementation and docs must be revalidated at the exact revision before the experience is promoted to Verified or Published.
+- Core build/test/package run [#631](https://github.com/TrentBest/FSM_UserIO/actions/runs/47718817557) and Pages artifact run [#107](https://github.com/TrentBest/FSM_UserIO/actions/runs/47718817854) both passed at `d08777db2adba695f6ccdd6e55cfb50a6b3385fa`; the deployment job was skipped. The Pages validator now also checks that the Fourfold Signal file is present, its core cultural/keyboard affordances are in the built artifact, and both exhibits' inline scripts pass Node syntax checks. Browser acceptance and any deployment remain separate gates.
 
 ## Acceptance record
 
