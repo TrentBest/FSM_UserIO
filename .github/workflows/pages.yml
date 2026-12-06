@@ -6,25 +6,38 @@ on:
       - development
     paths:
       - "docs/**"
-      - "docs/_config.yml"
+      - ".github/workflows/pages.yml"
+  pull_request:
+    branches:
+      - development
+    paths:
+      - "docs/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Authorize publication of the validated Pages artifact"
+        required: true
+        default: false
+        type: boolean
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "pages"
-  cancel-in-progress: true
+  group: fsm-userio-pages
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
     steps:
       - name: Checkout development source
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Build documentation site
@@ -36,9 +49,9 @@ jobs:
         uses: actions/upload-pages-artifact@v3
 
   deploy:
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development' && inputs.deploy == true
     needs: build
     permissions:
       pages: write
       id-token: write
-    uses: TrentBest/TheSingularityWorkshop.CiAi/.github/workflows/deploy-pages.yml@5083c452b555d7645dd0c8ab01d76008026da436
+    uses: TrentBest/TheSingularityWorkshop.CiAi/.github/workflows/deploy-pages.yml@1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf
