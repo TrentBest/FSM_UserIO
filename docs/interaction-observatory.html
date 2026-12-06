@@ -123,7 +123,7 @@ select{width:100%;background:#071722;border:1px solid #365466;padding:11px 12px;
 <header>
 <a class="brand" href="./" aria-label="FSM_UserIO home"><span class="sigil"></span> FSM_UserIO / Interaction Observatory</a>
 <nav aria-label="Page navigation">
-<a href="#pipeline">Semantic boundary</a><a href="#console">Try an interaction</a><a href="#audio">Audio lifecycle</a><a href="#evidence">Evidence</a><a href="https://trentbest.github.io/StoryBuilder/">StoryBuilder ↗</a>
+<a href="#pipeline">Semantic boundary</a><a href="#console">Try an interaction</a><a href="#audio">Audio lifecycle</a><a href="#evidence">Evidence</a><a href="https://trentbest.github.io/StoryBuilder/">StoryBuilder ↗</a><button id="replay-opening" type="button">Replay opening ↻</button>
 </nav>
 </header>
 
@@ -256,12 +256,12 @@ select{width:100%;background:#071722;border:1px solid #365466;padding:11px 12px;
 <div class="evidence">
 <a href="API_CONTRACTS.md"><b>API contracts ↗</b><small>Implemented development types, validation, equality, and explicit non-guarantees.</small></a>
 <a href="ARCHITECTURE.md"><b>Architecture ↗</b><small>Core boundary, neighboring ownership, and dependency direction.</small></a>
-<a href="../SemanticInteraction.cs"><b>SemanticInteraction.cs ↗</b><small>Capability, observation, expression, context, payload, feedback, and interaction envelope.</small></a>
-<a href="../AudioCaptureSourceStatus.cs"><b>AudioCaptureSourceStatus.cs ↗</b><small>Source-neutral audio states and validated lifecycle transitions.</small></a>
-<a href="../src/FSM_UserIO.WindowsAudio/WindowsSystemAudioLoopbackCapture.cs"><b>Windows adapter ↗</b><small>Separate WASAPI loopback implementation; NAudio stays outside core.</small></a>
-<a href="../tests/FSM_UserIO.Tests/SemanticInteractionTests.cs"><b>Core tests ↗</b><small>Contract validation, edge cases, value semantics, and defensive payload behavior.</small></a>
-<a href="../tests/FSM_UserIO.WindowsAudio.Tests/WindowsSystemAudioLoopbackCaptureTests.cs"><b>Adapter tests ↗</b><small>Fake-source lifecycle, callback isolation, concurrency, and disposal tests.</small></a>
-<a href="../.github/workflows/windows-audio.yml"><b>Windows CI ↗</b><small>Windows-targeted build and deterministic adapter test workflow.</small></a>
+<a href="https://github.com/TrentBest/FSM_UserIO/blob/development/SemanticInteraction.cs"><b>SemanticInteraction.cs ↗</b><small>Capability, observation, expression, context, payload, feedback, and interaction envelope.</small></a>
+<a href="https://github.com/TrentBest/FSM_UserIO/blob/development/AudioCaptureSourceStatus.cs"><b>AudioCaptureSourceStatus.cs ↗</b><small>Source-neutral audio states and validated lifecycle transitions.</small></a>
+<a href="https://github.com/TrentBest/FSM_UserIO/blob/development/src/FSM_UserIO.WindowsAudio/WindowsSystemAudioLoopbackCapture.cs"><b>Windows adapter ↗</b><small>Separate WASAPI loopback implementation; NAudio stays outside core.</small></a>
+<a href="https://github.com/TrentBest/FSM_UserIO/blob/development/tests/FSM_UserIO.Tests/SemanticInteractionTests.cs"><b>Core tests ↗</b><small>Contract validation, edge cases, value semantics, and defensive payload behavior.</small></a>
+<a href="https://github.com/TrentBest/FSM_UserIO/blob/development/tests/FSM_UserIO.WindowsAudio.Tests/WindowsSystemAudioLoopbackCaptureTests.cs"><b>Adapter tests ↗</b><small>Fake-source lifecycle, callback isolation, concurrency, and disposal tests.</small></a>
+<a href="https://github.com/TrentBest/FSM_UserIO/blob/development/.github/workflows/windows-audio.yml"><b>Windows CI ↗</b><small>Windows-targeted build and deterministic adapter test workflow.</small></a>
 </div>
 </section>
 </main>
@@ -302,6 +302,7 @@ function startBriefing(){
 }
 document.getElementById("skip").addEventListener("click",finishBriefing);
 document.getElementById("replay").addEventListener("click",startBriefing);
+document.getElementById("replay-opening").addEventListener("click",()=>{startBriefing();briefing.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});});
 briefing.addEventListener("pointerenter",stopBeatTimer);
 briefing.addEventListener("focusin",stopBeatTimer);
 if(reduced){briefing.dataset.state="reduced";beatLabel.textContent="OPENING SUMMARY · STATIC";}
