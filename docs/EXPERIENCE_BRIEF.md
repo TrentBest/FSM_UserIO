@@ -108,7 +108,7 @@ The destination is a technical instrument in the shared Workshop universe, not a
 - The public Pages destination has previously been published; the latest confirmed deployment evidence is [Pages run #68](https://github.com/TrentBest/FSM_UserIO/actions/runs/47472947925), built from an earlier documentation revision.
 - The Pages workflow now follows StoryBuilder's publication contract: pushes and pull requests build/validate the artifact; only a manual dispatch on `development` with `deploy=true` can invoke CiAi's reusable deployer.
 - No new deployment is authorized by this brief.
-- Core build/test/package run [#631](https://github.com/TrentBest/FSM_UserIO/actions/runs/47718817557) and Pages artifact run [#107](https://github.com/TrentBest/FSM_UserIO/actions/runs/47718817854) both passed at `d08777db2adba695f6ccdd6e55cfb50a6b3385fa`; the deployment job was skipped. The Pages validator now also checks that the Fourfold Signal file is present, its core cultural/keyboard affordances are in the built artifact, and both exhibits' inline scripts pass Node syntax checks. Browser acceptance and any deployment remain separate gates.
+- Core build/test/package run [#634](https://github.com/TrentBest/FSM_UserIO/actions/runs/47719013419), Pages artifact run [#110](https://github.com/TrentBest/FSM_UserIO/actions/runs/47719013812), and Sith Policy run [#227](https://github.com/TrentBest/FSM_UserIO/actions/runs/47719013409) all passed at `01ff85cfe764d934f00b9ab64e6b853d5aa75c78`; the Pages deployment job was skipped. The artifact validator confirms both exhibits are present, checks the Fourfold Signal's core cultural/keyboard affordances, and runs Node syntax checks on both inline scripts. Windows adapter fake-source workflow [#44](https://github.com/TrentBest/FSM_UserIO/actions/runs/47473013685) passed; its source and tests have not changed since. Browser acceptance and real-device loopback verification remain separate gates.
 
 ## Acceptance record
 
@@ -116,12 +116,13 @@ The destination is a technical instrument in the shared Workshop universe, not a
 - [x] Existing demos and their limitations are distinguished.
 - [x] Semantic domain and neighboring ownership boundaries are stated.
 - [x] A repository-specific narrative premise and navigation model are proposed.
-- [ ] StoryBuilder records the destination and reviews continuity/placement.
-- [x] A repository-specific opening and interaction instrument are implemented in `docs/interaction-observatory.html`; exact Pages artifact and browser validation remain pending.
-- [x] A playable source-to-semantic sequence exhibit is implemented in `docs/demos/fourfold-signal.html`; exact Pages artifact and browser validation remain pending.
+- [x] StoryBuilder's [destination roster](https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_EXPERIENCE_ROSTER.md), [destination register](https://github.com/TrentBest/StoryBuilder/blob/development/site/destinations.json), and [coordination issue #21](https://github.com/TrentBest/StoryBuilder/issues/21) now record the destination and its evidence/limitations; broader continuity review remains ongoing.
+- [x] A repository-specific opening and interaction instrument are implemented in `docs/interaction-observatory.html`; Pages artifact #110 validated the built exhibit at `01ff85cfe764d934f00b9ab64e6b853d5aa75c78`; browser acceptance remains pending.
+- [x] A playable source-to-semantic sequence exhibit is implemented in `docs/demos/fourfold-signal.html`; Pages artifact #110 validated its presence, cultural/keyboard affordances, and inline-script syntax at `01ff85cfe764d934f00b9ab64e6b853d5aa75c78`; browser acceptance remains pending.
 - [ ] Skip, Replay, sound-off, reduced-motion, keyboard, and touch behavior are verified.
-- [ ] Exact-head core and Windows adapter CI evidence is current.
-- [ ] Pages artifact is rebuilt and validated on the candidate revision.
+- [x] Core build/test/package run #634 passed on the exact candidate head; Windows adapter fake-source run #44 passed and adapter source/tests remain unchanged since.
+- [ ] Real-device Windows loopback verification remains open.
+- [x] Pages artifact run #110 passed on the exact candidate head; deployment was skipped.
 - [ ] Owner authorizes any deployment; no deployment is implied by a passing build.
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
