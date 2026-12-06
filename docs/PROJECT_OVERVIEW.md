@@ -75,6 +75,7 @@ The current `development` branch contains additional source-neutral contracts. T
 
 ## More to explore
 
+- **[The Fourfold Signal](demos/fourfold-signal.html)** — play a four-signal sequence game whose alien civilization has built its customs around remembering and repeating patterns.
 - **[Audio Capture Lab](demos/audio-capture-lab.html)** — a separate browser prototype for microphone and computer/tab-audio capture, permission paths, recording states, playback, and download.
 - **[Use cases and integration patterns](USE_CASES.md)** — where the boundary helps and where it deliberately stops.
 - **[Architecture](ARCHITECTURE.md)** and **[API contracts](API_CONTRACTS.md)** — responsibilities, invariants, and non-guarantees.
