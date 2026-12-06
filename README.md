@@ -12,6 +12,15 @@
 
 
 [![Sith Policy](assets/sith-policy.svg)](https://github.com/TrentBest/FSM_UserIO/actions/workflows/sith-policy.yml)
+
+## Branch policy
+
+This repository follows the two-branch Sith policy:
+
+- **`development`** is the active integration branch for current source, dependency integration, builds, tests, and documentation.
+- **`master`** is the release-aligned branch and preserves the last published/released state. It is not the place for ongoing development work.
+
+Keep routine changes on `development`. Promotion to `master`, package publication, and external releases are separate governed actions. Site deployment, where configured, follows this repository's explicit workflow and does not change the roles of the two branches.
 > **Platform-neutral contracts for user-facing input and output capabilities.**
 
 ![FSM_UserIO semantic interaction domain map: implemented development-source contracts, the published Alpha 1 boundary, and neighboring ownership responsibilities](docs/assets/userio-domain-map.svg)
