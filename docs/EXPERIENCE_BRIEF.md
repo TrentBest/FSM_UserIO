@@ -117,3 +117,6 @@ The destination is a technical instrument in the shared Workshop universe, not a
 - [ ] Exact-head core and Windows adapter CI evidence is current.
 - [ ] Pages artifact is rebuilt and validated on the candidate revision.
 - [ ] Owner authorizes any deployment; no deployment is implied by a passing build.
+
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
