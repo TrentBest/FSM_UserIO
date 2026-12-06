@@ -295,7 +295,7 @@ function showBeat(index){
  beatCopy.textContent=beats[index].copy;
 }
 function stopBeatTimer(){if(beatTimer!==null){window.clearInterval(beatTimer);beatTimer=null;}}
-function finishBriefing(){stopBeatTimer();briefing.hidden=true;showView("pipeline");}
+function finishBriefing(){stopBeatTimer();briefing.hidden=true;showView("pipeline");document.querySelector('[data-view="pipeline"]').focus({preventScroll:true});}
 function startBriefing(){
  stopBeatTimer();briefing.hidden=false;briefing.dataset.state=reduced?"reduced":"active";
  if(reduced){
