@@ -14,7 +14,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% -18%,#174054 0,transpare
 a{color:var(--cyan);text-decoration:none}
 a:hover{text-decoration:underline}
 button,select{font:inherit;color:inherit}
-button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button:disabled{opacity:.35;cursor:not-allowed;filter:saturate(.35)}
 .shell{width:min(1420px,calc(100% - 36px));margin:auto}
 header{height:68px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff20;gap:16px}
 .brand{display:flex;align-items:center;gap:12px;color:var(--ink);font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
@@ -105,6 +105,7 @@ select{width:100%;background:#071722;border:1px solid #365466;padding:11px 12px;
 .audio-state b.fail{color:var(--rose)}
 .audio-actions{display:flex;gap:7px;flex-wrap:wrap}
 .audio-actions button{flex:1;min-width:110px}
+.audio-session-actions{margin-top:14px;display:flex;justify-content:flex-end}
 .notice{border-left:2px solid var(--gold);background:#f4d18a0d;padding:11px 13px;color:#c5d2d5;font-size:.7rem;line-height:1.7;margin-top:13px}
 .evidence{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .evidence a{display:block;border:1px solid #2c4b5b;background:#0b1b27;padding:14px;color:#d8ebef;min-height:110px}
@@ -192,6 +193,8 @@ select{width:100%;background:#071722;border:1px solid #365466;padding:11px 12px;
 <option value="gaze">Gaze selection</option>
 <option value="switch">Accessibility switch</option>
 </select>
+<label class="field-label" for="capability">Form capability</label>
+<select id="capability"><option value="Observe">Observe</option><option value="Express" selected>Express</option><option value="Act">Act</option></select>
 <label class="field-label" for="intent">Application-owned intent</label>
 <select id="intent">
 <option value="document.open">document.open — open a document</option>
@@ -203,7 +206,7 @@ select{width:100%;background:#071722;border:1px solid #365466;padding:11px 12px;
 <div class="readout">
 <div class="readout-card"><small>Correlation ID</small><b id="correlation">—</b></div>
 <div class="readout-card"><small>Source label</small><b id="source-label">keyboard</b></div>
-<div class="readout-card"><small>Capability</small><b>Express</b></div>
+<div class="readout-card"><small>Capability</small><b id="capability-mode">Express</b></div>
 <div class="readout-card"><small>Payload</small><b>Opaque / application-owned</b></div>
 </div>
 </div>
@@ -235,14 +238,15 @@ select{width:100%;background:#071722;border:1px solid #365466;padding:11px 12px;
 <div class="audio-card">
 <h3>Microphone</h3><p>Human voice capture, when the host and source adapter support it.</p>
 <div class="audio-state"><span class="field-label">Current status</span><b id="mic-state">NotRequested</b></div>
-<div class="audio-actions"><button type="button" data-audio="mic" data-next="RequestPending">Request</button><button type="button" data-audio="mic" data-next="Ready">Ready</button><button type="button" data-audio="mic" data-next="Denied">Denied</button></div>
+<div class="audio-actions"><button type="button" data-audio="mic" data-next="RequestPending">Request</button><button type="button" data-audio="mic" data-next="Unsupported">Unsupported</button><button type="button" data-audio="mic" data-next="Ready">Ready</button><button type="button" data-audio="mic" data-next="Capturing">Capturing</button><button type="button" data-audio="mic" data-next="Denied">Denied</button><button type="button" data-audio="mic" data-next="Unavailable">Unavailable</button><button type="button" data-audio="mic" data-next="Cancelled">Cancelled</button><button type="button" data-audio="mic" data-next="Failed">Failed</button></div>
 </div>
 <div class="audio-card">
 <h3>System audio</h3><p>Playback/output audio, such as a selected system render endpoint or browser-shared surface.</p>
 <div class="audio-state"><span class="field-label">Current status</span><b id="system-state">NotRequested</b></div>
-<div class="audio-actions"><button type="button" data-audio="system" data-next="RequestPending">Request</button><button type="button" data-audio="system" data-next="Ready">Ready</button><button type="button" data-audio="system" data-next="Unavailable">Unavailable</button></div>
+<div class="audio-actions"><button type="button" data-audio="system" data-next="RequestPending">Request</button><button type="button" data-audio="system" data-next="Unsupported">Unsupported</button><button type="button" data-audio="system" data-next="Ready">Ready</button><button type="button" data-audio="system" data-next="Capturing">Capturing</button><button type="button" data-audio="system" data-next="Denied">Denied</button><button type="button" data-audio="system" data-next="Unavailable">Unavailable</button><button type="button" data-audio="system" data-next="Cancelled">Cancelled</button><button type="button" data-audio="system" data-next="Failed">Failed</button></div>
 </div>
 </div>
+<div class="audio-session-actions"><button id="audio-reset" type="button">Start new session / reset both sources</button></div>
 <div class="notice">These controls simulate source-neutral status values only. They do not request browser permissions, start recording, access a microphone, or capture system playback. The Windows WASAPI adapter is a separate implementation and real-device verification remains open.</div>
 </div>
 </div>
@@ -346,16 +350,20 @@ function sendInteraction(){
  sequence++;
  const source=document.getElementById("source").value;
  const intent=document.getElementById("intent").value;
+ const mode=document.getElementById("capability").value;
  const correlation="demo-"+String(sequence).padStart(4,"0");
- const accepted=intent!=="account.delete";
+ const feedbackKind={"system.status":"Informational","document.open":"Accepted","workflow.pause":"ClarificationRequired","account.delete":"Rejected"}[intent];
+ const policyText=feedbackKind==="Rejected"?"rejected by illustrative policy":feedbackKind==="ClarificationRequired"?"requires clarification":"accepted for further handling";
+ const policyClass=feedbackKind==="Rejected"?"bad":feedbackKind==="ClarificationRequired"?"gold":"good";
  const sourceName=sourceNames[source],observation=sourceActions[source];
  document.getElementById("correlation").textContent=correlation;
  document.getElementById("source-label").textContent=sourceName;
- document.getElementById("trace-state").textContent=accepted?"HOST ACCEPTED (SIMULATED)":"HOST REJECTED (SIMULATED)";
- document.getElementById("feedback").textContent="FEEDBACK: "+(accepted?"ACCEPTED":"REJECTED");
+ document.getElementById("capability-mode").textContent=mode;
+ document.getElementById("trace-state").textContent="HOST "+feedbackKind.toUpperCase()+" (SIMULATED)";
+ document.getElementById("feedback").textContent="FEEDBACK: "+feedbackKind.toUpperCase();
  terminal.replaceChildren();
  line("USERIO OBSERVATORY / LOCAL SIMULATION","dim");
- line("01  FORM CAPABILITY · Express","accent");
+ line("01  FORM CAPABILITY · "+mode,"accent");
  line("    source: "+sourceName);
  line("02  OBSERVATION · "+observation,"accent");
  line("    timestamp: producer supplied (illustrative)");
@@ -365,9 +373,9 @@ function sendInteraction(){
  line("    name: "+intent);
  line("    correlation: "+correlation);
  line("    payload: opaque / host-defined schema");
- line("05  HOST POLICY · "+(accepted?"accepted for further handling":"rejected by illustrative policy"),accepted?"good":"bad");
+ line("05  HOST POLICY · "+policyText,policyClass);
  line("    UserIO did not authorize or execute this request.");
- line("06  FEEDBACK · "+(accepted?"Accepted":"Rejected"),accepted?"good":"bad");
+ line("06  FEEDBACK · "+feedbackKind,policyClass);
  line("    Producer-reported status; not proof of execution.","gold");
  line(" ");
  line("BOUNDARY: CAPABILITY ≠ AUTHORITY · INTENT ≠ EXECUTION","accent");
@@ -378,6 +386,7 @@ document.getElementById("reset").addEventListener("click",()=>{
  document.getElementById("correlation").textContent="—";document.getElementById("trace-state").textContent="AWAITING INPUT";document.getElementById("feedback").textContent="FEEDBACK: NONE";
 });
 document.getElementById("source").addEventListener("change",e=>document.getElementById("source-label").textContent=sourceNames[e.target.value]);
+document.getElementById("capability").addEventListener("change",e=>document.getElementById("capability-mode").textContent=e.target.value);
 
 const audioStates={mic:"NotRequested",system:"NotRequested"};
 const allowed={
@@ -391,6 +400,10 @@ const allowed={
  Cancelled:["RequestPending","NotRequested"],
  Failed:["RequestPending","NotRequested"]
 };
+function refreshAudioButtons(source){
+ const current=audioStates[source];
+ document.querySelectorAll(`[data-audio="${source}"]`).forEach(button=>{button.disabled=!(allowed[current]||[]).includes(button.dataset.next);});
+}
 function updateAudio(source,next){
  const current=audioStates[source];
  if(!(allowed[current]||[]).includes(next)){return;}
@@ -398,8 +411,14 @@ function updateAudio(source,next){
  const el=document.getElementById(source==="mic"?"mic-state":"system-state");
  el.textContent=next;
  el.className=next==="Ready"||next==="Capturing"?"":next==="Denied"||next==="Failed"?"fail":next==="Unavailable"||next==="Unsupported"?"warn":"";
+ refreshAudioButtons(source);
+}
+function resetAudio(){
+ for(const source of ["mic","system"]){audioStates[source]="NotRequested";const el=document.getElementById(source==="mic"?"mic-state":"system-state");el.textContent="NotRequested";el.className="";refreshAudioButtons(source);}
 }
 document.querySelectorAll("[data-audio]").forEach(button=>button.addEventListener("click",()=>updateAudio(button.dataset.audio,button.dataset.next)));
+document.getElementById("audio-reset").addEventListener("click",resetAudio);
+refreshAudioButtons("mic");refreshAudioButtons("system");
 })();
 </script>
 </body>
