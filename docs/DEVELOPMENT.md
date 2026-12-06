@@ -24,6 +24,18 @@ dotnet test TheSingularityWorkshop.FSM_UserIO.slnx --configuration Release --no-
 dotnet pack TheSingularityWorkshop.FSM_UserIO.csproj --configuration Release --no-build --output ./artifacts
 ```
 
+## Windows audio adapter
+
+The core `.slnx` intentionally includes only the platform-neutral core and core tests. The Windows-only adapter and its deterministic tests are verified separately so the core build remains platform-neutral.
+
+```bash
+dotnet restore tests/FSM_UserIO.WindowsAudio.Tests/FSM_UserIO.WindowsAudio.Tests.csproj
+dotnet test tests/FSM_UserIO.WindowsAudio.Tests/FSM_UserIO.WindowsAudio.Tests.csproj --configuration Release --no-restore
+dotnet build samples/WindowsLoopbackSample/WindowsLoopbackSample.csproj --configuration Release
+```
+
+The dedicated [Windows audio workflow](../.github/workflows/windows-audio.yml) runs the adapter build and deterministic tests on `windows-latest`. Those fake-source tests do not prove real-device capture; use the [Windows loopback verification checklist](WINDOWS_SYSTEM_AUDIO_LOOPBACK.md) for the remaining hardware checks.
+
 ## Coverage
 
 Coverage is part of the normal CI verification path.
