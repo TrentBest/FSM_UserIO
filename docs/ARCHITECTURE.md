@@ -95,11 +95,9 @@ platform / source adapters
        execution
 ```
 
-FSM_UserIO currently has **no runtime package dependencies**.
+The platform-neutral core project (`TheSingularityWorkshop.FSM_UserIO.csproj`) has **no runtime package dependencies**. That is intentional: ProtocolAi, GUI, FSM_COS, and Foundry may consume or associate with UserIO concepts without the core depending upward on them. Foundry owns Hub workflow execution; GUI is optional.
 
-That is intentional.
-
-ProtocolAi, GUI, FSM_COS, and Foundry may consume or associate with UserIO concepts without UserIO depending upward on them. Foundry owns Hub workflow execution; GUI is optional.
+The repository also contains an explicitly separate Windows adapter project, `src/FSM_UserIO.WindowsAudio`. It targets `net10.0-windows` and references NAudio 2.2.1 to implement WASAPI system-audio loopback. That dependency belongs to the adapter only; it does not enter the platform-neutral core project or its NuGet dependency graph. The adapter has a dedicated Windows CI workflow and deterministic fake-capture tests.
 
 ## Human participant and interaction form
 
