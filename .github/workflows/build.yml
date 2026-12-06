@@ -113,7 +113,7 @@ jobs:
           grep -Fq "voice-transcript" <<< "$actual"
           grep -Fxq "Verified: keyboard and voice inputs converge on the same intent." <<< "$actual"
           grep -Fxq "Boundary: host feedback reports a decision; no operation was executed." <<< "$actual"
-          printf '%s\\n' "$actual"
+          printf '%s\n' "$actual"
 
       - name: Pack isolated CI package or explicitly versioned release package
         shell: bash
