@@ -308,6 +308,8 @@ if(reduced){briefing.dataset.state="reduced";beatLabel.textContent="OPENING SUMM
 const viewButtons=[...document.querySelectorAll("[data-view]")];
 function showView(id){["pipeline","console","audio","evidence"].forEach(view=>{document.getElementById(view).hidden=view!==id;});viewButtons.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.view===id)));}
 viewButtons.forEach(button=>button.addEventListener("click",()=>showView(button.dataset.view)));
+showView("pipeline");
+startBriefing();
 
 const stages=[
  {kicker:"01 / FORM",title:"Capability describes; it does not permit.",copy:"An interacting form can observe, express, or describe an action it can perform. The capability belongs to the form and its context. It does not grant the application permission to carry out a request.",contract:"InteractionCapability / InteractionMode",owner:"Source system + host",guarantee:"Descriptive value only"},
