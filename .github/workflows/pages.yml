@@ -61,7 +61,7 @@ jobs:
           from pathlib import Path
 
           html = Path("_site/interaction-observatory.html").read_text(encoding="utf-8")
-          scripts = re.findall(r"<script\\b[^>]*>(.*?)</script>", html, flags=re.IGNORECASE | re.DOTALL)
+          scripts = re.findall(r"<script\b[^>]*>(.*?)</script>", html, flags=re.IGNORECASE | re.DOTALL)
           if len(scripts) != 1:
               raise SystemExit(f"Expected one inline script, found {len(scripts)}")
           Path("/tmp/fsm-userio-interaction-observatory.js").write_text(scripts[0], encoding="utf-8")
