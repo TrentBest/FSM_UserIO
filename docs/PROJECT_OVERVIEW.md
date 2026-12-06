@@ -10,7 +10,8 @@ FSM_UserIO is The Singularity Workshop's human-facing semantic interaction bound
 Don't take our word for it. Try the interaction.
 
 <p align="center">
-  <a href="demos/interaction-studio.html"><strong>Open the full-screen Interaction Studio ↗</strong></a> ·
+  <a href="interaction-observatory.html"><strong>Enter the Interaction Observatory ↗</strong></a> ·
+  <a href="demos/interaction-studio.html"><strong>Open Habitat 07 ↗</strong></a> ·
   <a href="ONBOARDING.md"><strong>Build with UserIO</strong></a> ·
   <a href="https://github.com/TrentBest/FSM_UserIO"><strong>Explore the source</strong></a>
 </p>
