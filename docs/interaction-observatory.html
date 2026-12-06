@@ -21,7 +21,7 @@ header{height:68px;display:flex;align-items:center;justify-content:space-between
 .sigil{width:30px;height:30px;border:1px solid var(--cyan);border-radius:50%;display:grid;place-items:center;box-shadow:0 0 25px #72e4ef33}
 .sigil:before{content:"";width:12px;height:12px;border:1px solid var(--mint);border-radius:50%;box-shadow:0 0 12px #9aebc588}
 nav{display:flex;gap:18px;flex-wrap:wrap}
-nav a{font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#a6c2ce}
+nav a,nav button{font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#a6c2ce}nav button{border:0;border-bottom:1px solid transparent;background:transparent;padding:9px 2px}nav button[aria-pressed="true"]{color:var(--mint);border-bottom-color:var(--mint)}[hidden]{display:none!important}
 .kicker{font:9px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--cyan)}
 .hero{padding:54px 0 28px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:28px}
 .hero h1{font-size:clamp(2.6rem,6.4vw,6rem);line-height:.9;letter-spacing:-.075em;font-weight:560;margin:15px 0 18px;max-width:920px}
@@ -122,8 +122,8 @@ select{width:100%;background:#071722;border:1px solid #365466;padding:11px 12px;
 <div class="shell">
 <header>
 <a class="brand" href="./" aria-label="FSM_UserIO home"><span class="sigil"></span> FSM_UserIO / Interaction Observatory</a>
-<nav aria-label="Page navigation">
-<a href="#pipeline">Semantic boundary</a><a href="#console">Try an interaction</a><a href="#audio">Audio lifecycle</a><a href="#evidence">Evidence</a><a href="https://trentbest.github.io/StoryBuilder/">StoryBuilder ↗</a><button id="replay-opening" type="button">Replay opening ↻</button>
+<nav aria-label="Observatory views">
+<button type="button" data-view="pipeline" aria-pressed="true">Boundary</button><button type="button" data-view="console" aria-pressed="false">Interaction console</button><button type="button" data-view="audio" aria-pressed="false">Audio lifecycle</button><button type="button" data-view="evidence" aria-pressed="false">Evidence</button><a href="https://trentbest.github.io/StoryBuilder/">StoryBuilder ↗</a><button id="replay-opening" type="button">Replay opening ↻</button>
 </nav>
 </header>
 
@@ -175,7 +175,7 @@ select{width:100%;background:#071722;border:1px solid #365466;padding:11px 12px;
 </div>
 </section>
 
-<section id="console">
+<section id="console" hidden>
 <div class="section-head">
 <div><div class="kicker">02 / INTERACTION CONSOLE</div><h2>Send a request. Inspect the boundary.</h2></div>
 <p>This is a local browser-side teaching simulation. It does not load the .NET assembly, call a real application, or authorize an operation.</p>
@@ -223,7 +223,7 @@ select{width:100%;background:#071722;border:1px solid #365466;padding:11px 12px;
 </div>
 </section>
 
-<section id="audio">
+<section id="audio" hidden>
 <div class="section-head">
 <div><div class="kicker">03 / SOURCE LIFECYCLE</div><h2>Two sources. Independent outcomes.</h2></div>
 <p>Microphone and system audio are separate source contracts. A usable source does not grant application authority, and one source can fail while another succeeds.</p>
@@ -248,7 +248,7 @@ select{width:100%;background:#071722;border:1px solid #365466;padding:11px 12px;
 </div>
 </section>
 
-<section id="evidence">
+<section id="evidence" hidden>
 <div class="section-head">
 <div><div class="kicker">04 / FOLLOW THE EVIDENCE</div><h2>Inspect the actual contracts.</h2></div>
 <p>The browser instrument is a teaching surface. The owning source, tests, build, package, and adapter workflow remain the technical authority.</p>
@@ -295,7 +295,7 @@ function showBeat(index){
  beatCopy.textContent=beats[index].copy;
 }
 function stopBeatTimer(){if(beatTimer!==null){window.clearInterval(beatTimer);beatTimer=null;}}
-function finishBriefing(){stopBeatTimer();briefing.hidden=true;document.getElementById("pipeline").scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});}
+function finishBriefing(){stopBeatTimer();briefing.hidden=true;showView("pipeline");}
 function startBriefing(){
  stopBeatTimer();briefing.hidden=false;briefing.dataset.state=reduced?"reduced":"active";showBeat(0);
  if(!reduced){beatTimer=window.setInterval(()=>{if(document.activeElement&&briefing.contains(document.activeElement))return;if(beatIndex<beats.length-1)showBeat(beatIndex+1);else finishBriefing();},4200);}
@@ -304,6 +304,10 @@ document.getElementById("skip").addEventListener("click",finishBriefing);
 document.getElementById("replay").addEventListener("click",startBriefing);
 document.getElementById("replay-opening").addEventListener("click",()=>{startBriefing();briefing.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});});
 if(reduced){briefing.dataset.state="reduced";beatLabel.textContent="OPENING SUMMARY · STATIC";}
+
+const viewButtons=[...document.querySelectorAll("[data-view]")];
+function showView(id){["pipeline","console","audio","evidence"].forEach(view=>{document.getElementById(view).hidden=view!==id;});viewButtons.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.view===id)));}
+viewButtons.forEach(button=>button.addEventListener("click",()=>showView(button.dataset.view)));
 
 const stages=[
  {kicker:"01 / FORM",title:"Capability describes; it does not permit.",copy:"An interacting form can observe, express, or describe an action it can perform. The capability belongs to the form and its context. It does not grant the application permission to carry out a request.",contract:"InteractionCapability / InteractionMode",owner:"Source system + host",guarantee:"Descriptive value only"},
