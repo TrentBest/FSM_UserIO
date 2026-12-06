@@ -1,0 +1,118 @@
+<!-- The Singularity Workshop moniker -->
+<p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Renderer/development/docs/assets/moniker.svg" alt="The Singularity Workshop — animated workshop moniker" width="720" /></a></p>
+
+# FSM_UserIO — Repository Experience Brief
+
+**Coordinator:** StoryBuilder  
+**Technical authority:** FSM_UserIO  
+**Status:** Owner-directed coordination candidate; technical domain is implemented in part, cinematic concept is proposed, and publication requires explicit approval.
+
+## Identity
+
+- **Repository:** [TrentBest/FSM_UserIO](https://github.com/TrentBest/FSM_UserIO)
+- **Accountable owner:** Trent Best
+- **Purpose in one sentence:** FSM_UserIO carries source-neutral human-facing semantic interaction—capability, observation, expression, intent, context, payload, and feedback—without taking ownership of application policy, authorization, or execution.
+- **Role in the Workshop:** The Interaction Threshold: the boundary where a person's interaction becomes application-owned meaning, while the host retains authority over what happens next.
+- **Intended visitor:** Developers and system designers building applications, tools, simulations, and experiences across different human-facing forms.
+- **Primary destination:** https://trentbest.github.io/FSM_UserIO/
+- **Source of truth:** This repository's `development` source, tests, API contracts, adapter decisions, and exact Actions evidence.
+- **Return path:** StoryBuilder's shared archive and the Workshop front door; use the repository/source links until the public front-door route is independently verified.
+
+## What the visitor should understand
+
+1. A physical event is not automatically semantic meaning.
+2. Observation, expression/proposal, interpreted intent, and host decision are distinct stages.
+3. A form's capability does not grant application authority.
+4. Correlation context and opaque payload can travel with an interaction without defining identity, trust, serialization, or execution.
+5. Feedback reports what a host says happened; it is not cryptographic proof or an authorization mechanism.
+6. Microphone and system-audio sources have independent acquisition/lifecycle states.
+7. Native adapters own device APIs and resource lifecycle; the platform-neutral core remains free of device and UI frameworks.
+
+## Technical domain and evidence boundary
+
+### Implemented in development source
+
+- `SemanticIntent`: application-owned semantic name and optional numeric protocol association.
+- `InteractionCapability` and `InteractionMode`: descriptive Observe / Express / Act capability.
+- `SemanticObservation` and `SemanticExpression`: source-neutral evidence and proposals.
+- `SemanticInteraction`: intent plus required correlation context and optional evidence/payload.
+- `InteractionContext`: correlation and optional participant/session labels.
+- `SemanticPayload`: opaque application-owned bytes with defensive copies and value equality.
+- `SemanticFeedback` and `FeedbackKind`: non-authoritative host-reported feedback.
+- `AudioCaptureSourceStatus`: source-neutral microphone/system-audio lifecycle values and validated transitions.
+
+### Separate implementation boundary
+
+- `src/FSM_UserIO.WindowsAudio` is a separate `net10.0-windows` adapter using NAudio 2.2.1 for WASAPI system-output loopback.
+- `tests/FSM_UserIO.WindowsAudio.Tests` exercises lifecycle, callbacks, concurrency, disposal, and failure handling through an injected fake capture source.
+- The adapter does not add a Windows or NAudio dependency to the core project.
+- Real-device capture, endpoint-change behavior, and hardware-specific format behavior remain verification work.
+
+### Published-package boundary
+
+The published NuGet `0.1.0-alpha.1` package contains only the original `SemanticIntent` contract. The expanded development API is not available to package consumers until a separately approved release. Do not present a browser simulation as execution of the .NET package.
+
+## Proposed opening: The Interaction Threshold
+
+**Navigation model:** Domain-specific interaction instrument / observatory. This is not an FPS or RPG destination. The visitor operates a semantic control surface and follows an interaction through its boundaries.
+
+**Premise:** A signal enters the observatory. The visitor inspects its source and capability, distinguishes observation from expression, watches the application-owned intent take shape, and reaches a visible policy gate. The host—not the input adapter—decides whether the request proceeds.
+
+**Target duration:** 25–35 seconds, silent by default.
+
+| Beat | Visitor sees | Purpose | Evidence classification |
+|---|---|---|---|
+| Threshold | A pulse arrives from one of several human-facing forms | Establish that the same meaning can have different manifestations | Illustrative |
+| Separation | Observation, expression, and intent resolve into separate instruments | Reveal the actual semantic contract boundary | Source-grounded diagram; not runtime telemetry |
+| Decision | A safe request and a destructive request reach a host-owned policy gate | Demonstrate capability/intent is not authorization | Browser-side simulation |
+| Feedback | Accepted, rejected, clarification, completed, and failed outcomes are distinguished | Show the feedback vocabulary without claiming the host is implemented here | Source-grounded contract illustration |
+| Invitation | Visitor opens the Interaction Studio, Audio Capture Lab, API contract, and tests | Hand control to the technical proof | Existing browser prototypes plus repository source/tests |
+
+### Playback and accessibility requirements
+
+- Skip and Replay must be available.
+- Essential meaning must be visible without audio.
+- No autoplay audio; any optional sound begins only after a deliberate visitor gesture.
+- Respect reduced-motion preferences with a static equivalent.
+- Keep keyboard and touch access to all important controls.
+- Keep repository identity, build/test status, source links, and evidence classification reachable.
+- Do not label a browser simulation as a live .NET package, real audio capture, or production authorization system.
+
+## Existing demonstrations
+
+| Demonstration | What it shows | What it does not prove |
+|---|---|---|
+| [Habitat 07 / Interaction Studio](demos/interaction-studio.html) | A browser-side facility simulation with human choices, accepted/denied host decisions, and a simulated voice path | It does not load or execute the .NET package |
+| [Audio Capture Lab](demos/audio-capture-lab.html) | Browser-side source selection, permission states, capture, playback, and download behavior | It does not prove Windows WASAPI behavior or universal browser support |
+| [Windows loopback sample](../samples/WindowsLoopbackSample/README.md) | Runnable .NET sample for the separate Windows adapter and a real-device checklist | A fake-based CI pass is not real-device verification |
+
+## StoryBuilder coordination
+
+- **StoryBuilder owns:** shared narrative continuity, destination placement, visitor grammar, and the relationship to the Workshop.
+- **FSM_UserIO owns:** semantic contract truth, implementation, tests, technical limitations, and approval of all claims about the library or adapters.
+- **CiAi owns:** the reusable Pages deployment boundary.
+- **GUI / Renderer / Visualize:** may provide future presentation or visualization integrations only when their own source and test evidence establishes them. Visual resemblance is not integration.
+- **Host/application:** owns interpretation policy, validation, authorization, execution, consent UX, and domain effects.
+
+The destination is a technical instrument in the shared Workshop universe, not a fictional authority over application actions. Navigation is not integration.
+
+## Current Pages and publication state
+
+- The repository already has a Workshop-field landing experience and the Habitat 07 browser demonstration.
+- The public Pages destination has previously been published; the latest confirmed deployment evidence is [Pages run #68](https://github.com/TrentBest/FSM_UserIO/actions/runs/47472947925), built from an earlier documentation revision.
+- The Pages workflow now follows StoryBuilder's publication contract: pushes and pull requests build/validate the artifact; only a manual dispatch on `development` with `deploy=true` can invoke CiAi's reusable deployer.
+- No new deployment is authorized by this brief.
+- The current implementation and docs must be revalidated at the exact revision before the experience is promoted to Verified or Published.
+
+## Acceptance record
+
+- [x] Repository identity and technical authority are identified.
+- [x] Existing demos and their limitations are distinguished.
+- [x] Semantic domain and neighboring ownership boundaries are stated.
+- [x] A repository-specific narrative premise and navigation model are proposed.
+- [ ] StoryBuilder records the destination and reviews continuity/placement.
+- [ ] A repository-specific opening and interaction instrument are implemented.
+- [ ] Skip, Replay, sound-off, reduced-motion, keyboard, and touch behavior are verified.
+- [ ] Exact-head core and Windows adapter CI evidence is current.
+- [ ] Pages artifact is rebuilt and validated on the candidate revision.
+- [ ] Owner authorizes any deployment; no deployment is implied by a passing build.
