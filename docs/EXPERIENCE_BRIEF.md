@@ -58,7 +58,7 @@ The published NuGet `0.1.0-alpha.1` package contains only the original `Semantic
 
 **Premise:** A signal enters the observatory. The visitor inspects its source and capability, distinguishes observation from expression, watches the application-owned intent take shape, and reaches a visible policy gate. The host—not the input adapter—decides whether the request proceeds.
 
-**Target duration:** 25–35 seconds, silent by default. The current `docs/interaction-observatory.html` implements a five-beat silent opening with Skip, Replay, and a reduced-motion static summary, followed by an interactive semantic pipeline, local request trace, and independent simulated audio-source states. This is a browser teaching instrument, not the .NET runtime.
+**Target duration:** 25–35 seconds, silent by default. The current `docs/interaction-observatory.html` implements a five-beat silent opening with Skip, Replay, and a reduced-motion static summary, followed by a tabbed control cockpit: Observe/Express/Act capability selection, an inspectable semantic pipeline, a local host-policy/feedback trace, and independent microphone/system-audio state simulators covering the lifecycle vocabulary. This is a browser teaching instrument, not the .NET runtime or a real device capture path.
 
 | Beat | Visitor sees | Purpose | Evidence classification |
 |---|---|---|---|
