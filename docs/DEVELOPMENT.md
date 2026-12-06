@@ -34,7 +34,7 @@ dotnet test tests/FSM_UserIO.WindowsAudio.Tests/FSM_UserIO.WindowsAudio.Tests.cs
 dotnet build samples/WindowsLoopbackSample/WindowsLoopbackSample.csproj --configuration Release
 ```
 
-The dedicated [Windows audio workflow](../.github/workflows/windows-audio.yml) runs the adapter build and deterministic tests on `windows-latest`. Those fake-source tests do not prove real-device capture; use the [Windows loopback verification checklist](WINDOWS_SYSTEM_AUDIO_LOOPBACK.md) for the remaining hardware checks.
+The dedicated [Windows audio workflow](https://github.com/TrentBest/FSM_UserIO/blob/development/.github/workflows/windows-audio.yml) runs the adapter build and deterministic tests on `windows-latest`. Those fake-source tests do not prove real-device capture; use the [Windows loopback verification checklist](WINDOWS_SYSTEM_AUDIO_LOOPBACK.md) for the remaining hardware checks.
 
 ## Coverage
 
