@@ -297,14 +297,19 @@ function showBeat(index){
 function stopBeatTimer(){if(beatTimer!==null){window.clearInterval(beatTimer);beatTimer=null;}}
 function finishBriefing(){stopBeatTimer();briefing.hidden=true;showView("pipeline");}
 function startBriefing(){
- stopBeatTimer();briefing.hidden=false;briefing.dataset.state=reduced?"reduced":"active";showBeat(0);
- if(!reduced){beatTimer=window.setInterval(()=>{if(document.activeElement&&briefing.contains(document.activeElement))return;if(beatIndex<beats.length-1)showBeat(beatIndex+1);else finishBriefing();},4200);}
+ stopBeatTimer();briefing.hidden=false;briefing.dataset.state=reduced?"reduced":"active";
+ if(reduced){
+  beatLabel.textContent="OPENING SUMMARY · STATIC";
+  beatTitle.textContent="Five stages. One authority boundary.";
+  beatCopy.textContent="Capability → observation → expression → intent → host policy → feedback. UserIO carries meaning; the host retains authority. Choose Skip to enter the observatory or Replay to review this summary.";
+  return;
+ }
+ showBeat(0);
+ beatTimer=window.setInterval(()=>{if(beatIndex<beats.length-1)showBeat(beatIndex+1);else finishBriefing();},4200);
 }
 document.getElementById("skip").addEventListener("click",finishBriefing);
 document.getElementById("replay").addEventListener("click",startBriefing);
 document.getElementById("replay-opening").addEventListener("click",()=>{startBriefing();briefing.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});});
-if(reduced){briefing.dataset.state="reduced";beatLabel.textContent="OPENING SUMMARY · STATIC";}
-
 const viewButtons=[...document.querySelectorAll("[data-view]")];
 function showView(id){["pipeline","console","audio","evidence"].forEach(view=>{document.getElementById(view).hidden=view!==id;});viewButtons.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.view===id)));}
 viewButtons.forEach(button=>button.addEventListener("click",()=>showView(button.dataset.view)));
