@@ -46,6 +46,27 @@ jobs:
         with:
           source: ./docs
           destination: ./_site
+      - name: Validate the Interaction Observatory artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s _site/index.html
+          test -s _site/interaction-observatory.html
+          grep -F "Interaction Observatory" _site/interaction-observatory.html
+          grep -F "Replay opening" _site/interaction-observatory.html
+          grep -F "NO NETWORK REQUESTS" _site/interaction-observatory.html
+          grep -F "interaction-observatory.html" _site/index.html
+          python - <<'PY'
+          import re
+          from pathlib import Path
+
+          html = Path("_site/interaction-observatory.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script\\b[^>]*>(.*?)</script>", html, flags=re.IGNORECASE | re.DOTALL)
+          if len(scripts) != 1:
+              raise SystemExit(f"Expected one inline script, found {len(scripts)}")
+          Path("/tmp/fsm-userio-interaction-observatory.js").write_text(scripts[0], encoding="utf-8")
+          PY
+          node --check /tmp/fsm-userio-interaction-observatory.js
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
 
