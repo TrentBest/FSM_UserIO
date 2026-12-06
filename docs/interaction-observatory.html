@@ -303,8 +303,6 @@ function startBriefing(){
 document.getElementById("skip").addEventListener("click",finishBriefing);
 document.getElementById("replay").addEventListener("click",startBriefing);
 document.getElementById("replay-opening").addEventListener("click",()=>{startBriefing();briefing.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});});
-briefing.addEventListener("pointerenter",stopBeatTimer);
-briefing.addEventListener("focusin",stopBeatTimer);
 if(reduced){briefing.dataset.state="reduced";beatLabel.textContent="OPENING SUMMARY · STATIC";}
 
 const stages=[
