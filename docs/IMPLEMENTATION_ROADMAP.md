@@ -16,7 +16,7 @@
 ## Security and supply-chain audit
 
 - [x] Pin all seven workflow action uses to full commit SHAs with upstream version comments; the final previously mutable `actions/upload-artifact@v7` reference was pinned in commit `4cfff96db4fadb2d0fbc7cddafcd7adbdb0b1fc7`. Exact-commit CI verification passed in [run #143](https://github.com/TrentBest/FSM_UserIO/actions/runs/39321870262).
-- [x] Reconcile branch inventory with Sith policy: the live GitHub branch list on 2026-10-27 contains only `master` and `development`. Branch protection/ruleset enforcement is a separate governance question and has not been established by this branch inventory.
+- [x] Reconcile branch inventory with Sith policy: the live GitHub branch list on 2026-12-06 contains only `master` and `development`. Branch protection/ruleset enforcement is a separate governance question and has not been established by this branch inventory.
 - [ ] Inspect the compiled assembly's referenced assemblies independently of the NuGet `.nuspec`; the manifest declares no runtime package dependencies, but that alone does not prove the binary has no unexpected references.
 - [x] Verify the fully action-pinned workflow passes on the exact commit; [run #143](https://github.com/TrentBest/FSM_UserIO/actions/runs/39321870262) passed for commit `4cfff96db4fadb2d0fbc7cddafcd7adbdb0b1fc7`.
 - [x] Keep default workflow permissions read-only at workflow scope and grant `id-token: write` only to the opt-in NuGet publish job.
