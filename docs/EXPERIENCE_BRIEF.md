@@ -5,7 +5,7 @@
 
 **Coordinator:** StoryBuilder  
 **Technical authority:** FSM_UserIO  
-**Status:** Owner-directed coordination candidate; technical domain is implemented in part, cinematic concept is proposed, and publication requires explicit approval.
+**Status:** Owner-directed coordination; the technical domain is implemented in part, a browser-side Interaction Observatory prototype is now implemented on `development`, exact-revision validation remains pending, and publication requires explicit approval.
 
 ## Identity
 
@@ -52,13 +52,13 @@
 
 The published NuGet `0.1.0-alpha.1` package contains only the original `SemanticIntent` contract. The expanded development API is not available to package consumers until a separately approved release. Do not present a browser simulation as execution of the .NET package.
 
-## Proposed opening: The Interaction Threshold
+## Opening: The Interaction Threshold (browser prototype)
 
 **Navigation model:** Domain-specific interaction instrument / observatory. This is not an FPS or RPG destination. The visitor operates a semantic control surface and follows an interaction through its boundaries.
 
 **Premise:** A signal enters the observatory. The visitor inspects its source and capability, distinguishes observation from expression, watches the application-owned intent take shape, and reaches a visible policy gate. The host—not the input adapter—decides whether the request proceeds.
 
-**Target duration:** 25–35 seconds, silent by default.
+**Target duration:** 25–35 seconds, silent by default. The current `docs/interaction-observatory.html` implements a five-beat silent opening with Skip, Replay, and a reduced-motion static summary, followed by an interactive semantic pipeline, local request trace, and independent simulated audio-source states. This is a browser teaching instrument, not the .NET runtime.
 
 | Beat | Visitor sees | Purpose | Evidence classification |
 |---|---|---|---|
@@ -82,6 +82,7 @@ The published NuGet `0.1.0-alpha.1` package contains only the original `Semantic
 
 | Demonstration | What it shows | What it does not prove |
 |---|---|---|
+| [Interaction Observatory](interaction-observatory.html) | A repository-specific five-beat opening, semantic lifecycle inspector, local request/host-policy trace, and simulated independent audio-source states | It is browser-side teaching UI; it does not load the .NET assembly, access real devices, or authorize real actions |
 | [Habitat 07 / Interaction Studio](demos/interaction-studio.html) | A browser-side facility simulation with human choices, accepted/denied host decisions, and a simulated voice path | It does not load or execute the .NET package |
 | [Audio Capture Lab](demos/audio-capture-lab.html) | Browser-side source selection, permission states, capture, playback, and download behavior | It does not prove Windows WASAPI behavior or universal browser support |
 | [Windows loopback sample](../samples/WindowsLoopbackSample/README.md) | Runnable .NET sample for the separate Windows adapter and a real-device checklist | A fake-based CI pass is not real-device verification |
@@ -111,7 +112,7 @@ The destination is a technical instrument in the shared Workshop universe, not a
 - [x] Semantic domain and neighboring ownership boundaries are stated.
 - [x] A repository-specific narrative premise and navigation model are proposed.
 - [ ] StoryBuilder records the destination and reviews continuity/placement.
-- [ ] A repository-specific opening and interaction instrument are implemented.
+- [x] A repository-specific opening and interaction instrument are implemented in `docs/interaction-observatory.html`; exact Pages artifact and browser validation remain pending.
 - [ ] Skip, Replay, sound-off, reduced-motion, keyboard, and touch behavior are verified.
 - [ ] Exact-head core and Windows adapter CI evidence is current.
 - [ ] Pages artifact is rebuilt and validated on the candidate revision.
