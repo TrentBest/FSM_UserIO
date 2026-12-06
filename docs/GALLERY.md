@@ -51,7 +51,7 @@ This visual summarizes deterministic contract cases covered by `SemanticIntentTe
 
 ## Evidence rule
 
-The boundary and proposal diagrams are conceptual responsibility maps. The contract trace summarizes named tests and is not runtime telemetry. Keep those distinctions visible. FSM_UserIO has no runtime package dependencies, and it must stay independent of ProtocolAi, GUI, FSM_COS, WPF, Blazor, Unity, and device SDKs.
+The boundary and proposal diagrams are conceptual responsibility maps. The contract trace summarizes named tests and is not runtime telemetry. Keep those distinctions visible. The platform-neutral core project has no runtime package dependencies and stays independent of ProtocolAi, GUI, FSM_COS, WPF, Blazor, Unity, and device SDKs. The repository's Windows loopback adapter is a separate platform-specific project with its own NAudio dependency and Windows-only verification; it does not make the core platform-specific.
 
 ---
 
