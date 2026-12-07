@@ -198,7 +198,7 @@ jobs:
               print(f"Package metadata verified: {value('id')} {value('version')}; net10.0 assembly/XML docs present; no Windows adapter or test/source leakage.")
           PY
 
-      - name: Verify package in a clean consumer project
+      - name: Build and exercise the semantic sample against the packed NuGet artifact
         shell: bash
         run: |
           set -euo pipefail
@@ -212,7 +212,7 @@ jobs:
           project="samples/SemanticInteractionHostSample/SemanticInteractionHostSample.csproj"
           dotnet restore "$project" --source "$PWD/artifacts" --source "https://api.nuget.org/v3/index.json" -p:UserIOPackageVersion="$package_version"
           dotnet build "$project" --configuration Release --no-restore -p:UserIOPackageVersion="$package_version"
-          actual="$(dotnet run --project "$project" --configuration Release --no-build -p:UserIOPackageVersion="$package_version" -- --self-test)"
+          actual="$(dotnet samples/SemanticInteractionHostSample/bin/Release/net10.0/SemanticInteractionHostSample.dll --self-test)"
           grep -Fq -- "-> confirm-order" <<< "$actual"
           grep -Fq -- "-> delete-order" <<< "$actual"
           grep -Fq "voice-transcript" <<< "$actual"
