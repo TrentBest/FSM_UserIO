@@ -142,7 +142,7 @@ These samples intentionally prove different compatibility boundaries: the first 
 
 ## Verification and release status
 
-Implementation: `SemanticIntent.cs`, `SemanticInteraction.cs` (including the `SemanticInteraction` envelope), and `AudioCaptureSourceStatus.cs`. Tests: `tests/FSM_UserIO.Tests/SemanticIntentTests.cs` and `tests/FSM_UserIO.Tests/SemanticInteractionTests.cs`. The build workflow verifies compilation, tests/coverage, package contents, and a clean consumer build. Only a successful run for the exact commit verifies that commit. Package version remains `0.1.0-alpha.1`; publication requires explicit owner authorization.
+Implementation: `SemanticIntent.cs`, `SemanticInteraction.cs` (including the `SemanticInteraction` envelope), and `AudioCaptureSourceStatus.cs`. Tests: `tests/FSM_UserIO.Tests/SemanticIntentTests.cs` and `tests/FSM_UserIO.Tests/SemanticInteractionTests.cs`. The build workflow verifies compilation, tests/coverage, the published-package consumer, the development-source semantic interaction sample, package contents, and a clean consumer build. Only a successful run for the exact commit verifies that commit. Package version remains `0.1.0-alpha.1`; publication requires explicit owner authorization.
 
 ---
 
