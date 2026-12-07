@@ -131,12 +131,12 @@ jobs:
           grep -F "LOCAL TEACHING MODEL" _site/demos/blackout-protocol.html
           grep -F "Skip / Explore now" _site/demos/blackout-protocol.html
           grep -F "Inspect envelope" _site/demos/blackout-protocol.html
-grep -F "Repository Projection Chamber" _site/demos/blackout-protocol.html
-grep -F "OPEN GREEN DOOR" _site/demos/blackout-protocol.html
-grep -F "function activePackage" _site/demos/blackout-protocol.html
-grep -F "function showProjection" _site/demos/blackout-protocol.html
-grep -F "projection-screen" _site/demos/blackout-protocol.html
-grep -F "drawSphere" _site/demos/blackout-protocol.html
+          grep -F "Repository Projection Chamber" _site/demos/blackout-protocol.html
+          grep -F "OPEN GREEN DOOR" _site/demos/blackout-protocol.html
+          grep -F "function activePackage" _site/demos/blackout-protocol.html
+          grep -F "function showProjection" _site/demos/blackout-protocol.html
+          grep -F "projection-screen" _site/demos/blackout-protocol.html
+          grep -F "drawSphere" _site/demos/blackout-protocol.html
           grep -F "SEMANTIC INTERACTION ENVELOPE" _site/demos/blackout-protocol.html
           grep -F "OBSERVATION" _site/demos/blackout-protocol.html
           grep -F "EXPRESSION" _site/demos/blackout-protocol.html
