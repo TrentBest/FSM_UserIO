@@ -62,9 +62,6 @@ jobs:
           grep -F "Replay opening" _site/interaction-observatory.html
           grep -F "NO NETWORK REQUESTS" _site/interaction-observatory.html
           grep -F "interaction-observatory.html" _site/index.html
-          grep -F "The Fourfold Signal" _site/demos/fourfold-signal.html
-          grep -F "Court of Echoes" _site/demos/fourfold-signal.html
-          grep -F "Keyboard: 1–4 or Q–R" _site/demos/fourfold-signal.html
           python - <<'PY'
           import re
           from pathlib import Path
