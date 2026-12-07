@@ -131,6 +131,12 @@ jobs:
           grep -F "LOCAL TEACHING MODEL" _site/demos/blackout-protocol.html
           grep -F "Skip / Explore now" _site/demos/blackout-protocol.html
           grep -F "Inspect envelope" _site/demos/blackout-protocol.html
+grep -F "Repository Projection Chamber" _site/demos/blackout-protocol.html
+grep -F "OPEN GREEN DOOR" _site/demos/blackout-protocol.html
+grep -F "function activePackage" _site/demos/blackout-protocol.html
+grep -F "function showProjection" _site/demos/blackout-protocol.html
+grep -F "projection-screen" _site/demos/blackout-protocol.html
+grep -F "drawSphere" _site/demos/blackout-protocol.html
           grep -F "SEMANTIC INTERACTION ENVELOPE" _site/demos/blackout-protocol.html
           grep -F "OBSERVATION" _site/demos/blackout-protocol.html
           grep -F "EXPRESSION" _site/demos/blackout-protocol.html
@@ -171,10 +177,13 @@ jobs:
           assert manifest["interactionMode"] == "first-person"
           assert len(manifest["beats"]) == 5
           assert manifest["controls"]["movement"] == "WASD and arrow keys"
+assert manifest["rooms"][1]["id"] == "repository-projection-chamber"
+assert len(manifest["repositoryProjection"]) == 8
+assert all(item["currentRelationship"] and item["potentialUse"] and item["boundary"] for item in manifest["repositoryProjection"])
           assert manifest["audio"]["mode"] == "silent"
           assert any(x["classification"] == "illustrative" for x in manifest["proof"])
           assert any("envelope inspector" in x["claim"] for x in manifest["proof"])
-          assert all(key in manifest["controls"] for key in ("movement", "look", "interact", "primary", "alternateInput", "pause", "reload"))
+          assert all(key in manifest["controls"] for key in ("movement", "look", "interact", "alternateInput", "pause", "touch"))
           provenance = json.loads(Path("_site/build.json").read_text(encoding="utf-8"))
           assert provenance["sourceRevision"]
           assert provenance["htmlPagesValidated"] > 0
