@@ -10,7 +10,8 @@ FSM_UserIO is The Singularity Workshop's human-facing semantic interaction bound
 Don't take our word for it. Try the interaction.
 
 <p align="center">
-  <a href="interaction-observatory.html"><strong>Enter the Interaction Observatory ↗</strong></a> ·
+  <a href="signal-frontier.html"><strong>Enter the Signal Frontier ↗</strong></a> ·
+  <a href="interaction-observatory.html"><strong>Inspect the Observatory ↗</strong></a> ·
   <a href="demos/interaction-studio.html"><strong>Open Habitat 07 ↗</strong></a> ·
   <a href="ONBOARDING.md"><strong>Build with UserIO</strong></a> ·
   <a href="https://github.com/TrentBest/FSM_UserIO"><strong>Explore the source</strong></a>
@@ -75,6 +76,7 @@ The current `development` branch contains additional source-neutral contracts. T
 
 ## More to explore
 
+- **[The Signal Frontier](signal-frontier.html)** — an interactive orbital map of the human-to-host semantic boundary, with evidence classifications and direct links into the technical exhibits.
 - **[The Fourfold Signal](demos/fourfold-signal.html)** — play a four-signal sequence game whose alien civilization has built its customs around remembering and repeating patterns.
 - **[Audio Capture Lab](demos/audio-capture-lab.html)** — a separate browser prototype for microphone and computer/tab-audio capture, permission paths, recording states, playback, and download.
 - **[Use cases and integration patterns](USE_CASES.md)** — where the boundary helps and where it deliberately stops.
