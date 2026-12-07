@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050910">
+<meta name="description" content="BLACKOUT PROTOCOL — a first-person semantic interaction proving ground for FSM_UserIO.">
+<title>BLACKOUT PROTOCOL · FSM_UserIO</title>
+<style>
+:root{color-scheme:dark;--bg:#050910;--panel:#0b1723;--line:#294657;--ink:#edf8ff;--muted:#92aaba;--cyan:#78e8f2;--mint:#9cf0c9;--gold:#f6d18b;--red:#ff8192;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,a{font:inherit;color:inherit}button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}a{color:var(--cyan);text-decoration:none}.world{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 0,#17364b,#050910 65%)}canvas{display:block;width:100%;height:100%;outline:none}.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 42%,#02050bd9 100%);z-index:2}.scanlines{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:.12;background:repeating-linear-gradient(0deg,transparent 0 3px,#8eeeff14 4px)}.topbar{position:fixed;z-index:5;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:16px 22px;background:linear-gradient(180deg,#03070de8,transparent);pointer-events:none}.brand{font:10px var(--mono);letter-spacing:.2em;color:#c9e8f1;text-transform:uppercase}.brand b{color:var(--cyan)}.toplinks{display:flex;gap:18px;pointer-events:auto;font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase}.toplinks a{color:#a9c4d1}.jazz{position:fixed;z-index:12;right:18px;bottom:15px;border:1px solid #e9c67a66;border-radius:999px;background:#0a101bdc;color:#f6d18b;padding:7px 12px;font:9px var(--mono);letter-spacing:.13em;box-shadow:0 0 25px #e9c67a18}.jazz span{font-size:13px;margin-right:5px}.hud{position:fixed;z-index:4;inset:72px 20px 20px;pointer-events:none;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto;gap:12px}.mission{grid-column:1;grid-row:1;max-width:360px;border-left:2px solid var(--cyan);padding:8px 13px;background:linear-gradient(90deg,#07131dd9,transparent)}.eyebrow{font:9px var(--mono);letter-spacing:.18em;color:var(--cyan);text-transform:uppercase}.mission strong{display:block;font-size:1rem;letter-spacing:.02em;margin:3px 0}.mission p{margin:0;color:#a7bdc9;font-size:.72rem}.right-hud{grid-column:2;grid-row:1;display:flex;gap:8px;align-items:flex-start}.chip{border:1px solid #6ca4b555;background:#06111bdc;padding:8px 11px;font:9px var(--mono);color:#b9d2dd;letter-spacing:.08em}.chip b{color:var(--mint)}.crosshair{position:absolute;left:50%;top:50%;width:20px;height:20px;transform:translate(-50%,-50%);opacity:.8}.crosshair:before,.crosshair:after{content:"";position:absolute;background:#c5f8ff;box-shadow:0 0 8px #78e8f2}.crosshair:before{width:1px;height:18px;left:9px;top:1px}.crosshair:after{height:1px;width:18px;left:1px;top:9px}.crosshair i{position:absolute;left:8px;top:8px;width:3px;height:3px;border-radius:50%;background:var(--gold)}.objective{grid-column:1;grid-row:3;align-self:end;width:min(430px,calc(100vw - 40px));border:1px solid #42617499;background:#07131ddd;padding:12px 14px}.objective-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.objective-head b{font:10px var(--mono);letter-spacing:.14em;color:var(--cyan)}.objective-head span{font:9px var(--mono);color:var(--mint)}.progress{height:3px;background:#233c4b;margin:9px 0}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--mint));transition:width .35s}.objective p{font-size:.72rem;color:#a9bdc8;margin:0}.trace{grid-column:2;grid-row:3;align-self:end;width:min(350px,32vw);border:1px solid #42617488;background:#07131de8;padding:11px 13px}.trace-head{display:flex;justify-content:space-between;gap:10px;font:9px var(--mono);letter-spacing:.13em;color:#b7d1dc;text-transform:uppercase}.trace-head small{color:#6d8a9b}.trace-lines{margin-top:7px;display:grid;gap:5px;max-height:125px;overflow:hidden}.trace-line{font:9px/1.5 var(--mono);color:#92aebc;overflow-wrap:anywhere}.trace-line b{color:var(--mint);font-weight:500}.trace-line.deny b{color:var(--red)}.prompt{position:fixed;z-index:6;left:50%;bottom:24%;transform:translateX(-50%);border:1px solid #f6d18b88;background:#101b24e8;padding:10px 15px;text-align:center;min-width:230px;display:none;pointer-events:none}.prompt.show{display:block}.prompt b{color:var(--gold);font:10px var(--mono);letter-spacing:.14em}.prompt small{display:block;color:#b6c9d2;font-size:.7rem;margin-top:3px}.center-message{position:fixed;z-index:8;inset:0;display:none;place-items:center;background:#03070acb;backdrop-filter:blur(8px);padding:20px}.center-message.open{display:grid}.message-card{width:min(560px,100%);border:1px solid #8ce9ee77;background:linear-gradient(145deg,#102333,#08121d);padding:28px;box-shadow:0 30px 120px #000c}.message-card .eyebrow{color:var(--mint)}.message-card h2{font-size:clamp(2rem,6vw,3.5rem);line-height:.95;letter-spacing:-.06em;margin:12px 0}.message-card p{color:#adc2cd;line-height:1.7}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.actions button,.actions a,.control-button{border:1px solid #4c7083;background:#0b1b28;padding:11px 14px;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.actions .primary{background:var(--mint);border-color:var(--mint);color:#071b20;font-weight:900}.opening{position:fixed;z-index:10;inset:0;background:#02060be8;display:grid;place-items:center;padding:24px;opacity:1;transition:opacity .8s}.opening.hidden{opacity:0;pointer-events:none}.opening-inner{width:min(820px,100%);text-align:center}.opening-mark{font:10px var(--mono);letter-spacing:.28em;color:var(--cyan)}.opening h1{font-size:clamp(3rem,10vw,7.5rem);line-height:.84;letter-spacing:-.09em;margin:20px 0 18px;text-shadow:0 0 45px #6fe7f244}.opening h1 span{display:block;color:transparent;-webkit-text-stroke:1px #c2f6ff99}.opening-copy{max-width:620px;margin:0 auto;color:#b3c8d2;font-size:clamp(.9rem,2vw,1.1rem);min-height:58px}.beat{font:9px var(--mono);color:var(--gold);letter-spacing:.18em;text-transform:uppercase;margin-top:20px}.opening-controls{display:flex;justify-content:center;gap:10px;margin-top:25px}.opening-controls button{border:1px solid #52778b;background:#091622;color:#cce4ec;padding:12px 17px;font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}.opening-controls .enter{background:var(--mint);border-color:var(--mint);color:#061a20;font-weight:900}.opening-progress{height:2px;background:#203c4c;margin:24px auto 0;max-width:320px}.opening-progress i{display:block;height:100%;width:0;background:var(--cyan)}.panel{position:fixed;z-index:9;right:18px;top:82px;width:min(330px,calc(100vw - 36px));border:1px solid #4c7184;background:#07131deb;box-shadow:0 18px 60px #000a;padding:14px;display:none}.panel.open{display:block}.panel h3{margin:0 0 5px;font-size:.85rem;letter-spacing:.1em}.panel p{margin:0;color:#9eb5c2;font-size:.72rem;line-height:1.6}.panel .actions{margin-top:12px}.panel .actions button{flex:1}.help{position:fixed;z-index:5;left:20px;top:50%;transform:translateY(-50%);display:grid;gap:5px;opacity:.8;pointer-events:none}.help kbd{display:inline-block;min-width:21px;text-align:center;border:1px solid #6d8c9a66;background:#06111bbb;padding:3px 5px;font:9px var(--mono);color:#bdd4dd}.help small{font:8px var(--mono);color:#809baa;letter-spacing:.1em}.mobile-controls{display:none;position:fixed;z-index:7;left:14px;bottom:18px;gap:5px;pointer-events:auto}.mobile-controls button{width:42px;height:42px;border:1px solid #52788a;background:#071521d9;color:#d6edf5}.mobile-actions{display:none;position:fixed;z-index:7;right:14px;bottom:18px;gap:6px;pointer-events:auto}.mobile-actions button{border:1px solid #52788a;background:#071521d9;color:#d6edf5;padding:12px}.evidence{position:fixed;z-index:6;left:50%;top:16px;transform:translateX(-50%);border:1px solid #5d899e;background:#06121ce8;padding:8px 12px;font:9px var(--mono);color:#b6d1dc;display:none}.evidence.open{display:block}
+@media(max-width:760px){.hud{inset:68px 10px 12px;grid-template-columns:1fr;grid-template-rows:auto 1fr auto auto}.right-hud{grid-column:1;grid-row:2;justify-self:end;align-self:start}.objective{grid-column:1;grid-row:3;width:min(100%,420px)}.trace{grid-column:1;grid-row:4;width:min(100%,420px)}.help{display:none}.toplinks{gap:8px}.toplinks a:nth-child(2){display:none}.jazz{right:10px;bottom:10px}.mobile-controls,.mobile-actions{display:flex}.prompt{bottom:32%}.opening h1{font-size:clamp(2.8rem,16vw,5rem)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="world"><canvas id="scene" aria-label="First-person 3D station environment"></canvas></div>
+<div class="vignette"></div><div class="scanlines"></div>
+<header class="topbar"><div class="brand"><b>FSM_UserIO</b> / FIELD OPERATIONS · 07</div><nav class="toplinks"><a href="../signal-frontier.html">Signal Frontier</a><a href="../interaction-observatory.html">Observatory</a><a href="../index.html">Workshop</a></nav></header>
+<div class="hud" aria-live="off">
+  <section class="mission"><div class="eyebrow">Emergency transmission · habitat 07</div><strong>BLACKOUT PROTOCOL</strong><p>Restore three relays. Reach the extraction gate. The station is listening; it is not in charge.</p></section>
+  <div class="right-hud"><div class="chip">RELAY <b id="relay-count">0 / 3</b></div><div class="chip">PULSE <b id="ammo">06</b></div><div class="chip">HOST <b id="host-state">STANDBY</b></div></div>
+  <div class="crosshair"><i></i></div>
+  <section class="objective"><div class="objective-head"><b>MISSION OBJECTIVE</b><span id="objective-status">SIGNAL LOST</span></div><div class="progress"><i id="progress"></i></div><p id="objective-copy">Find Relay Alpha. Restore the station's semantic channel.</p></section>
+  <section class="trace"><div class="trace-head">Interaction trace <small>LOCAL TEACHING MODEL</small></div><div class="trace-lines" id="trace-lines"><div class="trace-line">Awaiting source observation…</div></div></section>
+</div>
+<div class="help"><small>FIELD CONTROLS</small><div><kbd>W A S D</kbd> <small>MOVE</small></div><div><kbd>↑ ↓ ← →</kbd> <small>MOVE / TURN</small></div><div><kbd>E</kbd> <small>INTERACT</small></div><div><kbd>CLICK</kbd> <small>PULSE / LOOK</small></div><div><kbd>SHIFT</kbd> <small>SPRINT</small></div><div><kbd>ESC</kbd> <small>PAUSE</small></div></div>
+<div class="prompt" id="prompt"><b id="prompt-title">E · INTERACT</b><small id="prompt-copy">Relay interface within reach</small></div>
+<div class="panel" id="pause-panel"><h3>FIELD PAUSED</h3><p>Pointer lock is released. The environment remains local to this browser tab.</p><div class="actions"><button id="resume">Resume field</button><button id="replay">Replay opening</button><button id="help-button">Controls & evidence</button></div></div>
+<div class="panel" id="command-panel"><h3>ALTERNATE INPUT CHANNEL</h3><p>These are authored transcript fixtures, not live microphone recognition. They propose the same semantic intent as keyboard interaction.</p><div class="actions"><button id="voice-relay">“Stabilize nearest relay”</button></div></div>
+<div class="center-message" id="ending"><div class="message-card"><div class="eyebrow">Transmission restored · extraction complete</div><h2>MEANING<br>TRAVELS.</h2><p>You restored the three relays and reached the gate. The keyboard, pointer, and transcript fixture proposed the same application-owned intent. The host model decided what to accept. No source gained execution authority.</p><div class="actions"><button class="primary" id="again">Run the field again</button><a href="../signal-frontier.html">Explore the Signal Frontier ↗</a></div></div></div>
+<div class="opening" id="opening" aria-label="Cinematic opening">
+  <div class="opening-inner"><div class="opening-mark">A SINGULARITY WORKSHOP FIELD EXPERIENCE</div><h1>BLACKOUT<span>PROTOCOL</span></h1><p class="opening-copy" id="opening-copy">Habitat 07 has gone dark. Three relays still answer. Something is trying to speak through the noise.</p><div class="beat" id="beat-label">01 / ARRIVAL · THE SILENT STATION</div><div class="opening-progress"><i id="opening-progress"></i></div><div class="opening-controls"><button id="skip-opening">Skip / Explore now</button><button class="enter" id="enter-field">Enter the field</button></div></div>
+</div>
+<div class="evidence" id="evidence">BROWSER TEACHING MODEL · NOT THE COMPILED .NET ASSEMBLY</div>
+<div class="mobile-controls" aria-label="Touch movement"><button data-move="left">◀</button><button data-move="forward">▲</button><button data-move="back">▼</button><button data-move="right">▶</button></div>
+<div class="mobile-actions"><button id="touch-use">USE</button><button id="touch-fire">PULSE</button><button id="touch-command">VOICE FIXTURE</button></div>
+<a class="jazz" href="https://trentbest.github.io/StoryBuilder/"><span>👐</span> JAZZ HANDS · STORYBUILDER</a>
+<script>
+(()=>{
+"use strict";
+const canvas=document.getElementById("scene"),gl=canvas.getContext("webgl",{antialias:true,alpha:false});
+const $=id=>document.getElementById(id);
+if(!gl){$("opening-copy").textContent="This browser does not expose WebGL. Use the Signal Frontier and Observatory for the accessible non-3D route."; $("enter-field").disabled=true;return;}
+const vertex=`
+attribute vec3 aPosition; attribute vec3 aNormal;
+uniform mat4 uModel; uniform mat4 uView; uniform mat4 uProjection;
+varying vec3 vNormal; varying vec3 vWorld;
+void main(){vec4 world=uModel*vec4(aPosition,1.0);vWorld=world.xyz;vNormal=normalize(mat3(uModel)*aNormal);gl_Position=uProjection*uView*world;}
+`;
+const fragment=`
+precision mediump float; uniform vec3 uColor; uniform vec3 uCamera;
+varying vec3 vNormal; varying vec3 vWorld;
+void main(){vec3 n=normalize(vNormal);vec3 light=normalize(vec3(-0.35,0.85,0.45));float d=max(dot(n,light),0.0);float glow=0.16+0.84*d;float fog=clamp(1.0-distance(vWorld,uCamera)/34.0,0.0,1.0);vec3 base=uColor*glow;vec3 fogColor=vec3(0.018,0.045,0.072);gl_FragColor=vec4(mix(fogColor,base,fog),1.0);}
+`;
+function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;}
+const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vertex));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program));gl.useProgram(program);
+const positions=[],normals=[];
+function face(a,b,c,d,n){for(const p of [a,b,c,a,c,d]){positions.push(...p);normals.push(...n);}}
+const v=[[-.5,-.5,.5],[.5,-.5,.5],[.5,.5,.5],[-.5,.5,.5],[-.5,-.5,-.5],[.5,-.5,-.5],[.5,.5,-.5],[-.5,.5,-.5]];
+face(v[0],v[1],v[2],v[3],[0,0,1]);face(v[5],v[4],v[7],v[6],[0,0,-1]);face(v[4],v[0],v[3],v[7],[-1,0,0]);face(v[1],v[5],v[6],v[2],[1,0,0]);face(v[3],v[2],v[6],v[7],[0,1,0]);face(v[4],v[5],v[1],v[0],[0,-1,0]);
+function buffer(data,loc,size){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);const l=gl.getAttribLocation(program,loc);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,size,gl.FLOAT,false,0,0);}
+buffer(positions,"aPosition",3);buffer(normals,"aNormal",3);
+const uModel=gl.getUniformLocation(program,"uModel"),uView=gl.getUniformLocation(program,"uView"),uProjection=gl.getUniformLocation(program,"uProjection"),uColor=gl.getUniformLocation(program,"uColor"),uCamera=gl.getUniformLocation(program,"uCamera");
+function identity(){return new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]);}
+function model(x,y,z,sx,sy,sz){const m=identity();m[0]=sx;m[5]=sy;m[10]=sz;m[12]=x;m[13]=y;m[14]=z;return m;}
+function perspective(fov,aspect,near,far){const f=1/Math.tan(fov/2),nf=1/(near-far),m=new Float32Array(16);m[0]=f/aspect;m[5]=f;m[10]=(far+near)*nf;m[11]=-1;m[14]=2*far*near*nf;return m;}
+function normalize(v){const l=Math.hypot(...v)||1;return v.map(x=>x/l);}
+function cross(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
+function lookAt(eye,center,up){const z=normalize([eye[0]-center[0],eye[1]-center[1],eye[2]-center[2]]),x=normalize(cross(up,z)),y=cross(z,x);return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-(x[0]*eye[0]+x[1]*eye[1]+x[2]*eye[2]),-(y[0]*eye[0]+y[1]*eye[1]+y[2]*eye[2]),-(z[0]*eye[0]+z[1]*eye[1]+z[2]*eye[2]),1]);}
+const colors={wall:[.08,.18,.25],floor:[.07,.14,.18],trim:[.18,.36,.43],cyan:[.12,.78,.88],mint:[.22,.83,.58],gold:[.92,.62,.25],red:[.82,.17,.22],dark:[.025,.06,.09],white:[.58,.75,.8]};
+const boxes=[];
+function box(x,y,z,sx,sy,sz,color){boxes.push({x,y,z,sx,sy,sz,color});}
+function buildWorld(){
+ boxes.length=0;
+ box(0,-.25,-7,8,.5,34,"floor");box(0,5.1,-7,8,.35,34,"dark");
+ box(-4.1,2.3,-7,.35,5.2,34,"wall");box(4.1,2.3,-7,.35,5.2,34,"wall");
+ box(0,2.3,9,8,5.2,.35,"wall");box(0,2.3,-24,8,5.2,.35,"wall");
+ for(let z=7;z>-23;z-=4){box(-3.88,4.3,z,.12,.08,.7,"cyan");box(3.88,4.3,z,.12,.08,.7,"cyan");box(0,4.92,z,1.1,.06,.06,"trim");}
+ for(let z=5;z>-22;z-=2){box(-3.9,.02,z,.1,.03,.06,"trim");box(3.9,.02,z,.1,.03,.06,"trim");}
+ // Three relay consoles: the game objective is explicit and reachable.
+ relays.forEach((r,i)=>{box(r.x,.48,r.z,1.25,.95,1.0,"dark");box(r.x,.99,r.z,.96,.12,.78,"trim");box(r.x,1.35,r.z,.46,.55,.22,r.done?"mint":"cyan");box(r.x,1.72,r.z,.12,.12,.12,r.done?"mint":"gold");});
+ // Extraction bulkhead.
+ box(0,2.2,-23.65,3.1,4.4,.3,"trim");box(0,2.15,-23.42,2.5,3.9,.12,"red");
+ // Sentry drone.
+ box(sentry.x,sentry.y,sentry.z,.85,.42,.85,sentry.disabled?"mint":"red");box(sentry.x,sentry.y+.27,sentry.z,.3,.12,.3,"white");
+}
+const relays=[{name:"ALPHA",x:-2.2,z:-3.2,done:false},{name:"BETA",x:2.15,z:-10.1,done:false},{name:"GAMMA",x:-2.15,z:-17.2,done:false}];
+const sentry={x:.4,y:2.1,z:-7.2,disabled:false,hits:0};
+const player={x:0,y:1.65,z:7,yaw:0,pitch:0};let ammo=6,cooldown=0,playing=false,paused=false,openingActive=true,openingStart=performance.now(),last=performance.now(),time=0,moveKeys=new Set(),touchMove=new Set(),currentPrompt=null,trace=[];
+const beats=[
+ ["01 / ARRIVAL · THE SILENT STATION","Habitat 07. A place built for many forms of human input. Now every channel is quiet."],
+ ["02 / PURPOSE · MEANING BEFORE MACHINERY","FSM_UserIO carries semantic interaction across forms. It does not own the device, the domain, or the decision."],
+ ["03 / COMPOSITION · ONE INTENT, MANY SOURCES","Keyboard, pointer, and transcript fixtures can propose the same intent. Their source evidence remains distinct."],
+ ["04 / PROOF · THE HOST HOLDS AUTHORITY","A capability is not permission. A proposal is not execution. The host validates, accepts, rejects, and reports."],
+ ["05 / HANDOFF · YOU TAKE THE CONTROLS","Restore the relays, neutralize the sentinel, and reach extraction. Explore now."]
+];
+function cinematicCamera(now){const t=Math.min(1,(now-openingStart)/22500),stage=Math.min(4,Math.floor(t*5)),local=(t*5)%1;const paths=[[0,8,17,0,1.2,-6],[0,5,12,0,1.4,-5],[5,3,5,0,1.4,-8],[-4,2,1,0,1.5,-9],[0,1.7,9,0,1.5,-8]];const a=paths[stage],b=paths[Math.min(4,stage+1)],p=local;const smooth=p*p*(3-2*p);const eye=[a[0]+(b[0]-a[0])*smooth,a[1]+(b[1]-a[1])*smooth,a[2]+(b[2]-a[2])*smooth];const target=[0,1.2,-8];return{eye,target,stage,t};}
+function render(now){
+ const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,1.7);if(canvas.width!==Math.floor(w*dpr)||canvas.height!==Math.floor(h*dpr)){canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);gl.viewport(0,0,canvas.width,canvas.height);}
+ gl.enable(gl.DEPTH_TEST);gl.clearColor(.012,.025,.04,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ let eye,target;
+ if(openingActive){const c=cinematicCamera(now);eye=c.eye;target=c.target;const b=beats[c.stage];$("beat-label").textContent=b[0];$("opening-copy").textContent=b[1];$("opening-progress").style.width=(c.t*100).toFixed(1)+"%";}
+ else{eye=[player.x,player.y,player.z];const cp=Math.cos(player.pitch),sp=Math.sin(player.pitch);target=[player.x+Math.sin(player.yaw)*cp,player.y+sp,player.z-Math.cos(player.yaw)*cp];}
+ gl.uniformMatrix4fv(uProjection,false,perspective(Math.PI/3,canvas.width/canvas.height,.1,80));gl.uniformMatrix4fv(uView,false,lookAt(eye,target,[0,1,0]));gl.uniform3fv(uCamera,new Float32Array(eye));
+ for(const b of boxes){gl.uniformMatrix4fv(uModel,false,model(b.x,b.y,b.z,b.sx,b.sy,b.sz));gl.uniform3fv(uColor,new Float32Array(colors[b.color]));gl.drawArrays(gl.TRIANGLES,0,36);}
+}
+function resize(){const r=canvas.getBoundingClientRect();canvas.width=Math.floor(r.width*Math.min(devicePixelRatio||1,1.7));canvas.height=Math.floor(r.height*Math.min(devicePixelRatio||1,1.7));gl.viewport(0,0,canvas.width,canvas.height);}
+function logTrace(source,intent,outcome,message){const line={source,intent,outcome,message,at:new Date().toLocaleTimeString()};trace.unshift(line);trace=trace.slice(0,4);$("trace-lines").innerHTML=trace.map(t=>'<div class="trace-line '+(t.outcome==="Rejected"?"deny":"")+'"><b>'+t.outcome+'</b> · '+t.source+' → '+t.intent+'<br>'+t.message+'</div>').join("");}
+function emit(source,observation,intent,action){
+ const correlation=crypto.randomUUID?crypto.randomUUID():"local-"+Date.now();
+ const accepted=hostPolicy(action);
+ logTrace(source,intent,accepted?"Accepted":"Rejected",observation+" · "+(accepted?"host policy accepted":"host policy rejected")+" · "+correlation.slice(0,8));
+ $("host-state").textContent=accepted?"ACCEPTED":"REJECTED";
+ return accepted;
+}
+function hostPolicy(action){
+ if(action==="fire"&&ammo<=0)return false;
+ if(action==="fire"&&cooldown>0)return false;
+ if(action==="extract"&&relays.some(r=>!r.done))return false;
+ return true;
+}
+function activeRelay(){let best=null,dist=99;for(const r of relays){const d=Math.hypot(player.x-r.x,player.z-r.z);const dx=r.x-player.x,dz=r.z-player.z,front=(dx*Math.sin(player.yaw)-dz*Math.cos(player.yaw))/(d||1);if(!r.done&&d<2.7&&front>-.1&&d<dist){best=r;dist=d;}}return best;}
+function updatePrompt(){const r=activeRelay();if(r){currentPrompt={type:"relay",relay:r};$("prompt-title").textContent="E · STABILIZE RELAY "+r.name;$("prompt-copy").textContent="A source may propose the action. Host policy decides."; $("prompt").classList.add("show");return;}const d=Math.hypot(player.x,player.z+23);if(d<3){currentPrompt={type:"extract"};$("prompt-title").textContent="E · REQUEST EXTRACTION";$("prompt-copy").textContent=relays.every(x=>x.done)?"All relays restored. Gate ready.":"Gate locked · restore all three relays";$("prompt").classList.add("show");return;}currentPrompt=null;$("prompt").classList.remove("show");}
+function interact(source="keyboard",observation="key E pressed",intent="StabilizeRelay"){
+ updatePrompt();if(!currentPrompt)return;
+ if(currentPrompt.type==="relay"){const r=currentPrompt.relay;if(!emit(source,observation,intent,"relay"))return;r.done=true;buildWorld();updateHud();$("objective-copy").textContent="Relay "+r.name+" synchronized. Continue to the next relay.";logTrace(source,intent,"Completed","Relay "+r.name+" restored in the local mission model.");}
+ else{if(!emit(source,observation,"RequestExtraction","extract")){logTrace(source,"RequestExtraction","Rejected","Host requires all three relay states.");return;}$("ending").classList.add("open");playing=false;document.exitPointerLock?.();}
+}
+function updateHud(){$("relay-count").textContent=relays.filter(r=>r.done).length+" / 3";$("ammo").textContent=String(ammo).padStart(2,"0");$("progress").style.width=(relays.filter(r=>r.done).length/3*100)+"%";$("objective-status").textContent=relays.every(r=>r.done)?"GATE UNLOCKED":"SIGNAL RESTORING";}
+function fire(source="pointer",observation="primary pointer activation"){
+ if(!playing)return;if(!emit(source,observation,"FirePulse","fire")){logTrace(source,"FirePulse","Rejected","Pulse unavailable or cooling down.");return;}
+ ammo--;cooldown=.32;
+ const dx=Math.sin(player.yaw),dz=-Math.cos(player.yaw),tx=sentry.x-player.x,tz=sentry.z-player.z,dist=Math.hypot(tx,tz),aim=(dx*tx+dz*tz)/(dist||1);
+ if(!sentry.disabled&&dist<18&&aim>.985&&Math.abs(player.y+Math.sin(player.pitch)*dist-sentry.y)<2.2){sentry.hits++;if(sentry.hits>=3){sentry.disabled=true;buildWorld();logTrace(source,"FirePulse","Completed","Sentinel safely disabled · host-reported outcome fixture.");}else logTrace(source,"FirePulse","Accepted","Pulse registered on sentinel · "+(3-sentry.hits)+" hits remain.");}
+ else logTrace(source,"FirePulse","Accepted","Pulse emitted · no target intersected.");
+ $("ammo").textContent=String(ammo).padStart(2,"0");
+}
+function reset(){relays.forEach(r=>r.done=false);sentry.disabled=false;sentry.hits=0;player.x=0;player.z=7;player.yaw=0;player.pitch=0;ammo=6;cooldown=0;trace=[];$("trace-lines").innerHTML='<div class="trace-line">Awaiting source observation…</div>';$("ending").classList.remove("open");updateHud();buildWorld();logTrace("system","SessionReady","Informational","New local teaching session initialized.");}
+function startField(){openingActive=false;$("opening").classList.add("hidden");playing=true;$("pause-panel").classList.remove("open");$("evidence").classList.add("open");setTimeout(()=>$("evidence").classList.remove("open"),4200);last=performance.now();}
+function replayOpening(){reset();openingActive=true;openingStart=performance.now();$("opening").classList.remove("hidden");$("pause-panel").classList.remove("open");playing=false;document.exitPointerLock?.();}
+$("skip-opening").addEventListener("click",startField);$("enter-field").addEventListener("click",startField);
+$("replay").addEventListener("click",replayOpening);$("resume").addEventListener("click",()=>{$("pause-panel").classList.remove("open");playing=true;last=performance.now();});
+$("help-button").addEventListener("click",()=>{ $("command-panel").classList.toggle("open");});
+$("again").addEventListener("click",()=>{reset();startField();});
+$("voice-relay").addEventListener("click",()=>{const r=activeRelay();if(!r){logTrace("voice transcript fixture","StabilizeRelay","Rejected","No relay is within interaction range.");return;}interact("voice transcript fixture","transcript: stabilize nearest relay","StabilizeRelay");});
+$("touch-use").addEventListener("click",()=>interact("touch","touch use control"));
+$("touch-fire").addEventListener("click",()=>fire("touch","touch pulse control"));
+$("touch-command").addEventListener("click",()=>{$("command-panel").classList.toggle("open");});
+document.addEventListener("keydown",e=>{if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault();if(e.key==="Escape"){if(playing){playing=false;$("pause-panel").classList.add("open");document.exitPointerLock?.();}return;}if(e.key.toLowerCase()==="e")interact();if(e.key.toLowerCase()==="q")$("command-panel").classList.toggle("open");moveKeys.add(e.key.toLowerCase());});
+document.addEventListener("keyup",e=>moveKeys.delete(e.key.toLowerCase()));
+canvas.addEventListener("click",()=>{if(!openingActive&&!paused){if(document.pointerLockElement!==canvas)canvas.requestPointerLock?.();else fire();}});
+document.addEventListener("pointerlockchange",()=>{if(document.pointerLockElement===canvas)playing=true;});
+document.addEventListener("mousemove",e=>{if(playing&&document.pointerLockElement===canvas){player.yaw+=e.movementX*.0024;player.pitch=Math.max(-.8,Math.min(.8,player.pitch-e.movementY*.002));}});
+canvas.addEventListener("pointerdown",e=>{if(e.pointerType==="touch"){canvas.setPointerCapture(e.pointerId);canvas.dataset.touchX=e.clientX;canvas.dataset.touchY=e.clientY;}});
+canvas.addEventListener("pointermove",e=>{if(playing&&e.pointerType==="touch"&&canvas.hasPointerCapture(e.pointerId)){const dx=e.clientX-Number(canvas.dataset.touchX||e.clientX),dy=e.clientY-Number(canvas.dataset.touchY||e.clientY);player.yaw+=dx*.006;player.pitch=Math.max(-.8,Math.min(.8,player.pitch-dy*.005));canvas.dataset.touchX=e.clientX;canvas.dataset.touchY=e.clientY;}});
+document.querySelectorAll("[data-move]").forEach(b=>{const k=b.dataset.move;b.addEventListener("pointerdown",()=>touchMove.add(k));["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>touchMove.delete(k)));});
+function step(dt){if(!playing)return;cooldown=Math.max(0,cooldown-dt);let f=(moveKeys.has("w")||moveKeys.has("arrowup")||touchMove.has("forward")?1:0)-(moveKeys.has("s")||moveKeys.has("arrowdown")||touchMove.has("back")?1:0),side=(moveKeys.has("d")||touchMove.has("right")?1:0)-(moveKeys.has("a")||touchMove.has("left")?1:0);if(moveKeys.has("arrowleft"))player.yaw-=dt*1.8;if(moveKeys.has("arrowright"))player.yaw+=dt*1.8;const speed=(moveKeys.has("shift")?7:4)*dt;const len=Math.hypot(f,side)||1;player.x+=((Math.cos(player.yaw)*side)+(Math.sin(player.yaw)*f))/len*speed;player.z+=((Math.sin(player.yaw)*side)-(Math.cos(player.yaw)*f))/len*speed;player.x=Math.max(-3.35,Math.min(3.35,player.x));player.z=Math.max(-22.4,Math.min(8.1,player.z));updatePrompt();}
+function frame(now){const dt=Math.min(.04,(now-last)/1000);last=now;if(openingActive&&(now-openingStart)>=22500)startField();step(dt);render(now);requestAnimationFrame(frame);}
+function boot(){buildWorld();resize();window.addEventListener("resize",resize);updateHud();logTrace("system","SessionReady","Informational","Browser teaching model ready · no device access requested.");requestAnimationFrame(frame);}
+boot();
+})();
+</script>
+</body>
+</html>
