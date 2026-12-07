@@ -90,6 +90,8 @@ The exhibit demonstrates a simple source-to-semantic mapping: a button press is 
 | [Interaction Observatory](interaction-observatory.html) | A repository-specific five-beat opening, semantic lifecycle inspector, local request/host-policy trace, and simulated independent audio-source states | It is browser-side teaching UI; it does not load the .NET assembly, access real devices, or authorize real actions |
 | [Habitat 07 / Interaction Studio](demos/interaction-studio.html) | A browser-side facility simulation with human choices, accepted/denied host decisions, and a simulated voice path | It does not load or execute the .NET package |
 | [Audio Capture Lab](demos/audio-capture-lab.html) | Browser-side source selection, permission states, capture, playback, and download behavior | It does not prove Windows WASAPI behavior or universal browser support |
+| [Development-source semantic interaction sample](../samples/SemanticInteractionHostSample/README.md) | Compiled host-side example: keyboard and voice-transcript fixtures converge on one intent; host policy returns feedback | It uses a project reference to development source; voice is a transcript fixture, not microphone capture, and no operation is executed |
+| [Published-package host sample](../samples/SemanticIntentHostSample/README.md) | Runnable consumer of NuGet Alpha 1 with independent host acceptance/rejection | Alpha 1 contains only SemanticIntent |
 | [Windows loopback sample](https://github.com/TrentBest/FSM_UserIO/blob/development/samples/WindowsLoopbackSample/README.md) | Runnable .NET sample for the separate Windows adapter and a real-device checklist | A fake-based CI pass is not real-device verification |
 
 ## StoryBuilder coordination
