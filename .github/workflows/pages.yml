@@ -70,6 +70,7 @@ jobs:
           from pathlib import Path
 
           for name, path in (
+              ("signal-frontier", Path("_site/signal-frontier.html")),
               ("interaction-observatory", Path("_site/interaction-observatory.html")),
               ("fourfold-signal", Path("_site/demos/fourfold-signal.html")),
           ):
