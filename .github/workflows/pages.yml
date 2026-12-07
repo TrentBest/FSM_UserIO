@@ -177,9 +177,9 @@ grep -F "drawSphere" _site/demos/blackout-protocol.html
           assert manifest["interactionMode"] == "first-person"
           assert len(manifest["beats"]) == 5
           assert manifest["controls"]["movement"] == "WASD and arrow keys"
-assert manifest["rooms"][1]["id"] == "repository-projection-chamber"
-assert len(manifest["repositoryProjection"]) == 8
-assert all(item["currentRelationship"] and item["potentialUse"] and item["boundary"] for item in manifest["repositoryProjection"])
+          assert manifest["rooms"][1]["id"] == "repository-projection-chamber"
+          assert len(manifest["repositoryProjection"]) == 8
+          assert all(item["currentRelationship"] and item["potentialUse"] and item["boundary"] for item in manifest["repositoryProjection"])
           assert manifest["audio"]["mode"] == "silent"
           assert any(x["classification"] == "illustrative" for x in manifest["proof"])
           assert any("envelope inspector" in x["claim"] for x in manifest["proof"])
