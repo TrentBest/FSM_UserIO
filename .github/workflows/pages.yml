@@ -58,6 +58,7 @@ jobs:
           SERVER_URL: ${{ github.server_url }}
         run: |
           set -euo pipefail
+          sudo chown -R "$(id -u):$(id -g)" _site
           python - <<'PY'
           import json
           import os
