@@ -52,31 +52,45 @@
 
 The published NuGet `0.1.0-alpha.1` package contains only the original `SemanticIntent` contract. The expanded development API is not available to package consumers until a separately approved release. Do not present a browser simulation as execution of the .NET package.
 
-## Opening: The Interaction Threshold (browser prototype)
+## Primary entrance: BLACKOUT PROTOCOL
 
-**Navigation model:** Domain-specific interaction instrument / observatory. This is not an FPS or RPG destination. The visitor operates a semantic control surface and follows an interaction through its boundaries.
+**Navigation model:** First-person field experience. The visitor enters Habitat 07 through the five-beat cinematic opening, activates three relays, opens the green bulkhead, and physically walks into the Repository Projection Chamber. This is the primary Pages entrance, not a conventional scrolling documentation page.
 
-**Premise:** A signal enters the observatory. The visitor inspects its source and capability, distinguishes observation from expression, watches the application-owned intent take shape, and reaches a visible policy gate. The host—not the input adapter—decides whether the request proceeds.
+**Premise:** FSM_UserIO is the interaction threshold between a person's source-specific action and application-owned meaning. The visitor experiences that boundary through simple, understandable actions: activate the relays, open the door, approach a repository package, and inspect its relationship with the semantic interaction domain.
 
-**Target duration:** 25–35 seconds, silent by default. The current `docs/interaction-observatory.html` implements a five-beat silent opening with Skip, Replay, and a reduced-motion static summary, followed by a tabbed control cockpit: Observe/Express/Act capability selection, an inspectable semantic pipeline, a local host-policy/feedback trace, and independent microphone/system-audio state simulators covering the lifecycle vocabulary. This is a browser teaching instrument, not the .NET runtime or a real device capture path.
+**Target duration:** 25–35 seconds for the silent opening, followed by open-ended first-person exploration. Skip and Replay remain available; reduced-motion users receive the same captions and controls without cinematic camera movement.
 
 | Beat | Visitor sees | Purpose | Evidence classification |
 |---|---|---|---|
-| Threshold | A pulse arrives from one of several human-facing forms | Establish that the same meaning can have different manifestations | Illustrative |
-| Separation | Observation, expression, and intent resolve into separate instruments | Reveal the actual semantic contract boundary | Source-grounded diagram; not runtime telemetry |
-| Decision | A safe request and a destructive request reach a host-owned policy gate | Demonstrate capability/intent is not authorization | Browser-side simulation |
-| Feedback | Accepted, rejected, clarification, completed, and failed outcomes are distinguished | Show the feedback vocabulary without claiming the host is implemented here | Source-grounded contract illustration |
-| Invitation | Visitor opens the Interaction Studio, Audio Capture Lab, API contract, and tests | Hand control to the technical proof | Existing browser prototypes plus repository source/tests |
+| Arrival | Habitat 07 and the silent station | Establish the field and its human-facing interaction problem | Fictional framing |
+| Purpose | FSM_UserIO's role across interaction forms | Explain the semantic boundary without device/framework coupling | Source-grounded |
+| Composition | Keyboard, pointer, and transcript-fixture sources | Show distinct source evidence converging on application-owned intent | Illustrative |
+| Proof | Host policy and feedback states | Distinguish capability, proposal, acceptance, rejection, and completion | Source-grounded contract illustration |
+| Handoff | Three relays and the green-door objective | Give the visitor one simple, embodied task | Browser teaching model |
+
+### Repository Projection Chamber
+
+Beyond the green door, the corridor opens into a larger room with three visual layers:
+
+1. **Ground layer:** a world projection sits close to the floor on a low plinth.
+2. **Orbital layer:** Workshop repositories appear as separate luminous packages moving above the world on a higher orbit.
+3. **Information layer:** approaching a package and pressing E opens a large translucent projection screen with the repository's role, current FSM_UserIO relationship, plausible use, and ownership/evidence boundary.
+
+The initial repository set includes FSM_API, GUI, ProtocolAi, GrammarAi, FSM_COS, FSM_Execution, Renderer, and StoryBuilder. Their descriptions are grounded in the current ownership matrix and coordination records. A neighboring repository is not automatically a dependency or consumer. Every projection distinguishes current implementation from a possible future use.
 
 ### Playback and accessibility requirements
 
-- Skip and Replay must be available.
-- Essential meaning must be visible without audio.
-- No autoplay audio; any optional sound begins only after a deliberate visitor gesture.
+- Skip and Replay remain available.
+- Essential meaning is visible without audio; no autoplay audio is used.
 - Respect reduced-motion preferences with a static equivalent.
-- Keep keyboard and touch access to all important controls.
+- Keep keyboard and touch access to movement, interaction, pause, and projection dismissal.
 - Keep repository identity, build/test status, source links, and evidence classification reachable.
-- Do not label a browser simulation as a live .NET package, real audio capture, or production authorization system.
+- Label the scene, repository orbits, and host decisions as browser teaching models; do not present them as live .NET runtime telemetry.
+- The E interaction is deliberately reused for relays, the door, and repository inspection; the visitor does not need a second gameplay system.
+
+## Secondary guided instrument: Interaction Observatory
+
+The [Interaction Observatory](interaction-observatory.html) remains the deeper inspection instrument: a five-beat silent opening with Skip, Replay, and reduced-motion summary, followed by Observe/Express/Act capability selection, an inspectable semantic pipeline, local host-policy/feedback trace, and independent microphone/system-audio state simulators. It is a browser teaching instrument, not the .NET runtime or a real device-capture path.
 
 ## Playable exhibit: The Fourfold Signal
 
@@ -134,14 +148,16 @@ The destination is a technical instrument in the shared Workshop universe, not a
 
 ## BLACKOUT PROTOCOL — first-person field experience
 
-- **Experience:** [BLACKOUT PROTOCOL](demos/blackout-protocol.html) is a procedural WebGL first-person station mission with a silent five-beat cinematic opening, Skip/Enter, relay recovery, a pulse tool, a sentinel, and an extraction gate.
-- **Controls:** WASD/arrows move and turn; mouse look uses an explicit pointer-lock click; E interacts; click pulses; R reloads; Q opens a transcript-fixture alternate input; Escape pauses. Touch movement, look, and action controls are present.
-- **Semantic envelope:** the inspector separates observation, expression, intent, correlation context, optional payload metadata, and feedback. Keyboard and the labelled transcript fixture converge on the same StabilizeRelay intent. Host policy rejects the transcript proposal when no relay is in range. Accepted, Rejected, and Completed are distinct feedback states.
-- **Truth boundary:** the scene, envelope, and host-policy decisions are browser-side teaching fixtures. They do not load or execute the compiled .NET assembly and are not a production authorization boundary. The transcript fixture is not microphone recognition. The pilot is silent and contains no audio playback.
-- **Declaration:** [machine-readable experience manifest](demos/blackout-protocol.experience.json) records narrative beats, controls, accessibility, proof classifications, and limitations. The source page implementation is pinned at 7652d4a0e587f72f01d6c899a459ed290fe4a353; the repository candidate head is cb10c56c8dfc74e91f9f2804398cee45037c01ae.
-- **Pages / Jazz Hands:** the current artifact validates the FPS page, its inline JavaScript syntax, the manifest, the shared StoryBuilder return marker on every generated HTML page, and exact-run build.json provenance. Build/validation passed in [#47754761030](https://github.com/TrentBest/FSM_UserIO/actions/runs/47754761030); the deploy job is queued.
-- **StoryBuilder coordination:** the destination roster, destination register, Archive source card, and [coordination issue #26](https://github.com/TrentBest/StoryBuilder/issues/26) now include the FPS route and its evidence boundaries. StoryBuilder's own Pages validation is still pending; feature/surps-storybuilder-pages remains an extra branch and was not deleted.
-- **Remaining gates:** browser acceptance for pointer lock, keyboard focus, responsive layout, touch controls, and reduced motion remains open. Real-device Windows loopback verification remains open. NuGet remains 0.1.0-alpha.1; no package release was performed.
+- **Experience:** [BLACKOUT PROTOCOL](demos/blackout-protocol.html) is the primary first-person entrance. Its five-beat silent cinematic opening leads into a deliberately simple three-relay mission.
+- **Mission:** Activate Alpha, Beta, and Gamma. The door becomes green; E opens it; the visitor physically walks into the Repository Projection Chamber. Combat, ammunition, and sentinel objectives are not part of this experience.
+- **Projection chamber:** A grounded world projection sits low in the room. Eight repository packages orbit above it on a separate layer. Approaching a package and pressing E opens a large translucent information screen.
+- **Repository truth:** The screen distinguishes each repository's actual responsibility, the current FSM_UserIO relationship, a plausible future use, and the boundary/evidence caveat. It does not claim that every orbiting repository is a dependency or existing consumer.
+- **Semantic envelope:** Relay, door, and repository inspection interactions preserve observation, expression, intent, correlation context, optional payload metadata, and host-reported feedback as separate teaching fields.
+- **Controls:** WASD/arrows move; click requests pointer lock for mouse look; E activates a relay, opens the unlocked door, or inspects a repository; Q opens a labelled transcript-fixture alternate input; Escape pauses or closes the projection. Touch movement and interaction controls remain available.
+- **Truth boundary:** Scene geometry, orbit positions, host-policy decisions, and repository projections are browser-side teaching fixtures. They do not load or execute the compiled .NET assembly and are not a production authorization boundary. The transcript fixture is not microphone recognition.
+- **Declaration:** [machine-readable experience manifest](demos/blackout-protocol.experience.json) records the five-beat opening, controls, room transition, repository projection claims, accessibility, and limitations. The exact Pages build revision is recorded in `build.json`.
+- **StoryBuilder coordination:** The shared diegetic Pages grammar remains governed by [StoryBuilder issue #26](https://github.com/TrentBest/StoryBuilder/issues/26); this repository retains technical authority over FSM_UserIO claims and implementation.
+- **Remaining gates:** Browser acceptance for pointer lock, keyboard focus, responsive layout, touch controls, reduced motion, and repository selection remains open. Real-device Windows loopback verification remains open. NuGet remains 0.1.0-alpha.1; no package release is performed.
 
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
