@@ -5,11 +5,11 @@
 
 **Make interaction meaning visible without making the core depend on a device, GUI, or game engine.**
 
-For FSM_UserIO, the useful pictures are **semantic maps and contract evidence traces**: show what information crosses the boundary, what stays outside it, and which claims are implemented versus conceptual.
+For FSM_UserIO, the useful pictures are **semantic maps and contract evidence traces**. The [Signal Frontier](signal-frontier.html) is the immersive, selectable overview of the same responsibility boundaries; it is an architectural visualization, not runtime telemetry. The gallery retains the diagrams and contract evidence traces: show what information crosses the boundary, what stays outside it, and which claims are implemented versus conceptual.
 
 The `development` source exposes semantic capability, observation, expression, intent, payload, context, and feedback contracts. The published Alpha 1 package remains `SemanticIntent`-only. These visuals describe contract boundaries and tested invariants; they do not imply runtime behavior that the contracts do not provide.
 
-## 01 — The semantic boundary
+## 00 — The Signal Frontier\n\n[Enter the Signal Frontier](signal-frontier.html) for an orbital map of the person, interaction form, source adapter, semantic middle, host authority, and owning execution runtime. Each node exposes its responsibility, evidence status, and boundary rule. The experience explicitly distinguishes architecture from live telemetry.\n\n## 01 — The semantic boundary
 
 ![Conceptual FSM_UserIO semantic boundary](assets/semantic-boundary.svg)
 
