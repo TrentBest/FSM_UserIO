@@ -2,8 +2,8 @@
   "destinationId": "fsm-userio-interaction-threshold",
   "experienceId": "blackout-protocol",
   "repository": "TrentBest/FSM_UserIO",
-  "sourceRevision": "7652d4a0e587f72f01d6c899a459ed290fe4a353",
-  "purpose": "A first-person browser proving ground that demonstrates how distinct input sources can propose the same semantic intent while host policy retains authority.",
+  "sourceRevision": "development; exact Pages build revision is recorded in build.json",
+  "purpose": "A first-person browser proving ground: activate three relays, open the green door, enter a repository projection chamber, and inspect how Workshop systems relate to or could use FSM_UserIO semantic interaction.",
   "ownership": {
     "owns": [
       "Source-neutral semantic interaction contracts",
@@ -45,7 +45,7 @@
     {
       "id": "handoff",
       "durationSeconds": 4.5,
-      "caption": "Restore the relays, neutralize the sentinel, and reach extraction. Explore now.",
+      "caption": "Activate all three relays, open the green door, and enter the Repository Projection Chamber.",
       "classification": "fictional-framing"
     }
   ],
@@ -74,12 +74,10 @@
   "controls": {
     "movement": "WASD and arrow keys",
     "look": "Mouse after explicit click to request pointer lock; arrow keys also turn",
-    "interact": "E",
-    "primary": "Click to pulse after pointer lock is active",
-    "alternateInput": "Q opens a transcript-fixture command; this is not microphone recognition",
-    "pause": "Escape",
-    "touch": "On-screen movement and action buttons; drag to look",
-    "reload": "R or the touch reload control"
+    "interact": "E activates relays, opens the unlocked door, and inspects the nearest repository node",
+    "alternateInput": "Q opens a labelled transcript fixture; this is not microphone recognition",
+    "pause": "Escape pauses the field or closes the repository projection",
+    "touch": "On-screen movement and interaction buttons; drag to look"
   },
   "audio": {
     "mode": "silent",
@@ -103,8 +101,97 @@
     "https://trentbest.github.io/FSM_UserIO/interaction-observatory.html"
   ],
   "limitations": [
-    "WebGL geometry and mission state are a browser teaching model, not the compiled FSM_UserIO assembly.",
+    "WebGL geometry, repository orbit positions, interaction state, and host-policy responses are local browser teaching models, not the compiled FSM_UserIO assembly.",
+    "Repository relationships are authored from current FSM_UserIO ownership documentation; orbital placement does not imply a runtime dependency.",
     "The host-policy evaluator is local illustrative code, not a security or authorization boundary.",
     "Touch, pointer-lock, browser accessibility, and WebGL compatibility require real-browser acceptance."
+  ],
+  "rooms": [
+    {
+      "id": "habitat-07",
+      "purpose": "A short first-person relay mission.",
+      "objective": "Activate Alpha, Beta, and Gamma; then open the green bulkhead.",
+      "classification": "browser-teaching-model"
+    },
+    {
+      "id": "repository-projection-chamber",
+      "purpose": "Inspect Workshop repository packages orbiting above a grounded world projection.",
+      "interaction": "Approach an orbital package and press E to materialize a translucent information screen.",
+      "classification": "illustrative; relationships are sourced from the FSM_UserIO ownership matrix and experience brief"
+    }
+  ],
+  "repositoryProjection": [
+    {
+      "name": "FSM_API",
+      "status": "NEIGHBOR · NO DIRECT DEPENDENCY",
+      "role": "Finite-state runtime, explicit state transitions, and workflow behavior.",
+      "currentRelationship": "No direct project or package reference is declared.",
+      "potentialUse": "A host could translate accepted semantic intent into a named FSM_API transition.",
+      "boundary": "FSM_UserIO does not own state-machine execution or workflow scheduling.",
+      "source": "https://github.com/TrentBest/FSM_API"
+    },
+    {
+      "name": "GUI",
+      "status": "POTENTIAL CONSUMER · NOT INTEGRATED",
+      "role": "Semantic GUI structure and optional presentation manifestations.",
+      "currentRelationship": "The ownership matrix identifies GUI as a potential consumer or producer; no direct integration is asserted.",
+      "potentialUse": "A GUI host could expose capabilities, translate UI events into semantic expressions, and present host feedback.",
+      "boundary": "GUI owns presentation; FSM_UserIO remains platform-neutral.",
+      "source": "https://github.com/TrentBest/TheSingularityWorkshop.GUI"
+    },
+    {
+      "name": "ProtocolAi",
+      "status": "NEIGHBOR · LIMITED VALUE SLOT",
+      "role": "Deterministic symbol identity and application-owned vocabulary.",
+      "currentRelationship": "SemanticIntent has an optional numeric ProtocolId association; UserIO does not allocate or resolve identities.",
+      "potentialUse": "A host adapter could associate an intent with a ProtocolAi identity.",
+      "boundary": "The optional numeric slot is not a ProtocolAi integration or resolver.",
+      "source": "https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi"
+    },
+    {
+      "name": "GrammarAi",
+      "status": "COORDINATION OPEN · NO DIRECT DEPENDENCY",
+      "role": "Structural relationships between protocol identities and semantic forms.",
+      "currentRelationship": "Coordination is open about the smallest shared envelope; no direct dependency is declared.",
+      "potentialUse": "A deliberate adapter could map stable request/response structures into grammar forms.",
+      "boundary": "GrammarAi owns structure; UserIO owns interaction lifecycle and meaning; hosts own authorization.",
+      "source": "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi"
+    },
+    {
+      "name": "FSM_COS",
+      "status": "COMPOSITION NEIGHBOR · NO UPWARD DEPENDENCY",
+      "role": "Runtime composition and capability coordination.",
+      "currentRelationship": "FSM_COS is a composition boundary, not a dependency of FSM_UserIO.",
+      "potentialUse": "A composed host could include a UserIO adapter as one capability.",
+      "boundary": "FSM_UserIO must not depend upward on FSM_COS or own runtime arbitration.",
+      "source": "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS"
+    },
+    {
+      "name": "FSM_Execution",
+      "status": "HOST OWNERSHIP · USERIO SUPPLIES INPUT",
+      "role": "Authoritative Hub workflow execution, lifecycle, and run state.",
+      "currentRelationship": "FSM_Execution owns workflow execution; UserIO supplies human interaction primitives.",
+      "potentialUse": "A host can use UserIO to collect intent or present feedback around an execution workflow.",
+      "boundary": "UserIO is not a workflow scheduler and does not execute operations.",
+      "source": "https://github.com/TrentBest/FSM_Execution"
+    },
+    {
+      "name": "Renderer",
+      "status": "POTENTIAL PRESENTATION · NOT INTEGRATED",
+      "role": "Rendering and visual presentation infrastructure.",
+      "currentRelationship": "No direct Renderer dependency or runtime integration is declared.",
+      "potentialUse": "A future host could present interaction state, feedback, or spatial controls through Renderer.",
+      "boundary": "The WebGL scene here is a browser teaching model, not a Renderer integration.",
+      "source": "https://github.com/TrentBest/TheSingularityWorkshop.Renderer"
+    },
+    {
+      "name": "StoryBuilder",
+      "status": "NARRATIVE COORDINATION · NOT RUNTIME INTEGRATION",
+      "role": "Narrative continuity, experience records, and shared Workshop story coordination.",
+      "currentRelationship": "StoryBuilder coordinates the shared visitor journey; it is not a runtime dependency.",
+      "potentialUse": "Story records could describe scenes and prompts that a host presents through UserIO-backed adapters.",
+      "boundary": "StoryBuilder owns narrative canon; FSM_UserIO owns technical contract truth.",
+      "source": "https://github.com/TrentBest/StoryBuilder"
+    }
   ]
 }
