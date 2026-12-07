@@ -37,8 +37,8 @@ A development-source consumer sample now exercises the expanded contracts alongs
 
 ### 3. A real consumer path proves usefulness
 
-- [ ] The minimal sample compiles against the published package version, not a private implementation detail.
-- [ ] At least one host-side example demonstrates that an intent can be accepted or rejected without UserIO authorizing or executing it.
+- [x] The published-package sample compiles against NuGet Alpha 1; the expanded semantic interaction sample also compiles against the generated CI package artifact, not only a private project reference.
+- [x] Host-side examples demonstrate accepted/rejected feedback without UserIO authorizing or executing an operation.
 - [x] A concrete source-to-semantic mapping is clearly labeled as adapter/application code, not falsely presented as a UserIO API.
 - [x] The compiled development-source sample demonstrates distinct keyboard and voice-transcript fixtures mapping to the same semantic intent without source-specific types leaking into core. This proves the example mapping only; it does not prove microphone capture or a production voice adapter.
 - [ ] If multiple independent consumers exist, record their shared requirements and test the smallest intersection rather than generalizing from one example.
@@ -55,8 +55,8 @@ A development-source consumer sample now exercises the expanded contracts alongs
 ### 5. Release evidence is complete
 
 - [ ] CI passes on the exact proposed PR head.
-- [ ] Tests and coverage reporting complete successfully.
-- [ ] NuGet package creation succeeds; inspect the produced package for the expected assembly, XML docs, target framework, metadata, and absence of unintended files.
+- [x] Tests and coverage reporting completed successfully in exact-head core workflow [#655](https://github.com/TrentBest/FSM_UserIO/actions/runs/47720177968).
+- [x] CI package [0.1.0-ci.655](https://github.com/TrentBest/FSM_UserIO/actions/runs/47720177968) was created and checked for the net10.0 assembly/XML docs, metadata, required documentation, and absence of Windows adapter/test/source leakage; the same semantic sample compiled and ran against that artifact. This is CI verification, not publication.
 - [ ] README sample, package version, repository metadata, license, and release workflow agree with the published artifact.
 - [ ] Publication remains a separate, explicitly authorized action; a successful pack/upload job is not a NuGet publication.
 - [ ] Draft review confirms no accidental runtime/API changes if the change is intended to be documentation-only.
@@ -88,7 +88,7 @@ If any gate is missing, retain the concept in the domain inventory as an open qu
 
 ## Current assessment
 
-The foundational source-neutral contracts are implemented on `development`, and the API reference records their invariants and non-ownership boundaries. The existing published-package host sample proves the Alpha 1 contract. The development-source sample passed exact-head CI run [#648](https://github.com/TrentBest/FSM_UserIO/actions/runs/47719685902): keyboard and voice-transcript fixtures converge on one intent while host policy returns feedback. This proves the source-neutral mapping example, not microphone capture or a production voice adapter. Remaining work includes verifying that sample, reconciling all docs and diagrams, inspecting the packed artifact, and completing real-device Windows loopback verification. The browser exhibits are teaching instruments, not compiled package execution.
+The foundational source-neutral contracts are implemented on `development`, and the API reference records their invariants and non-ownership boundaries. The existing published-package host sample proves the Alpha 1 contract. The development-source sample passed source-reference and packed-package modes in exact-head CI run [#655](https://github.com/TrentBest/FSM_UserIO/actions/runs/47720177968). The generated CI package was checked for its net10.0 assembly/XML docs, metadata, required documentation, and absence of Windows adapter/test/source leakage; the same sample then compiled and ran against the package. This is not a NuGet publication. Remaining work includes reconciling all docs and diagrams, browser acceptance, real-device Windows loopback verification, and explicit release review. The browser exhibits are teaching instruments, not compiled package execution.
 
 The domain is not “unfinished” merely because deferred concepts have no types. It is unfinished only where the boundary, its evidence, or its release gates remain unresolved.
 
