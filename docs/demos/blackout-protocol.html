@@ -66,7 +66,7 @@ const positions=[],normals=[];
 function face(a,b,c,d,n){for(const p of [a,b,c,a,c,d]){positions.push(...p);normals.push(...n);}}
 const v=[[-.5,-.5,.5],[.5,-.5,.5],[.5,.5,.5],[-.5,.5,.5],[-.5,-.5,-.5],[.5,-.5,-.5],[.5,.5,-.5],[-.5,.5,-.5]];
 face(v[0],v[1],v[2],v[3],[0,0,1]);face(v[5],v[4],v[7],v[6],[0,0,-1]);face(v[4],v[0],v[3],v[7],[-1,0,0]);face(v[1],v[5],v[6],v[2],[1,0,0]);face(v[3],v[2],v[6],v[7],[0,1,0]);face(v[4],v[5],v[1],v[0],[0,-1,0]);
-function buffer(data,loc,size){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);const l=gl.getAttribLocation(program,loc);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,size,gl.FLOAT,false,0,0);}
+function buffer(data,loc,size){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);const l=gl.getAttribLocation(program,loc);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,size,gl.FLOAT,false,0,0);return b;}
 const cubePositionBuffer=buffer(positions,"aPosition",3);const cubeNormalBuffer=buffer(normals,"aNormal",3);
 function makeSphere(latitudes=14,longitudes=20){const p=[],n=[];const point=(lat,lon)=>{const phi=Math.PI*lat/latitudes,theta=2*Math.PI*lon/longitudes;return[Math.sin(phi)*Math.cos(theta),Math.cos(phi),Math.sin(phi)*Math.sin(theta)];};for(let y=0;y<latitudes;y++)for(let x=0;x<longitudes;x++){const a=point(y,x),b=point(y,x+1),c=point(y+1,x),d=point(y+1,x+1);for(const v of [a,c,b,b,c,d]){p.push(...v);n.push(...v);}}return{positions:p,normals:n,count:p.length/3};}
 const sphereMesh=makeSphere(),spherePositionBuffer=gl.createBuffer(),sphereNormalBuffer=gl.createBuffer();
@@ -88,7 +88,7 @@ function buildWorld(){
  boxes.length=0;
  box(0,-.25,-7,8,.5,34,"floor");box(0,5.1,-7,8,.35,34,"dark");
  box(-4.1,2.3,-7,.35,5.2,34,"wall");box(4.1,2.3,-7,.35,5.2,34,"wall");
- box(0,2.3,9,8,5.2,.35,"wall");box(0,2.3,-24,8,5.2,.35,"wall");
+ box(0,2.3,9,8,5.2,.35,"wall");box(-3.5,2.3,-24,1,5.2,.35,"wall");box(3.5,2.3,-24,1,5.2,.35,"wall");box(0,4.8,-24,6,.35,.35,"wall");
  for(let z=7;z>-23;z-=4){box(-3.88,4.3,z,.12,.08,.7,"cyan");box(3.88,4.3,z,.12,.08,.7,"cyan");box(0,4.92,z,1.1,.06,.06,"trim");}
  for(let z=5;z>-22;z-=2){box(-3.9,.02,z,.1,.03,.06,"trim");box(3.9,.02,z,.1,.03,.06,"trim");}
  // Three relay consoles: the game objective is explicit and reachable.
@@ -175,7 +175,7 @@ function packagePosition(repo){const i=repositories.indexOf(repo),angle=time*.28
 function activePackage(){if(!enteredChamber)return null;let best=null,dist=99;for(const repo of repositories){const p=packagePosition(repo),dx=p.x-player.x,dz=p.z-player.z,d=Math.hypot(dx,dz),front=(dx*Math.sin(player.yaw)-dz*Math.cos(player.yaw))/(d||1);if(d<7.2&&front>-.2&&d<dist){best=repo;dist=d;}}return best;}
 function updatePrompt(){
  if(!enteredChamber){const r=activeRelay();if(r){currentPrompt={type:"relay",relay:r};$("prompt-title").textContent="E · ACTIVATE RELAY "+r.name;$("prompt-copy").textContent="Restore the station's semantic channel.";$("prompt").classList.add("show");return;}
- const d=Math.hypot(player.x,player.z+23);if(d<3){currentPrompt={type:"door"};$("prompt-title").textContent=relays.every(x=>x.done)?"E · OPEN GREEN DOOR":"DOOR LOCKED";$("prompt-copy").textContent=relays.every(x=>x.done)?"All three relays are active. Open the chamber.":"Restore all three relays to unlock this door.";$("prompt").classList.add("show");return;}}
+ const d=Math.hypot(player.x,player.z+23);if(d<3&&!doorOpen){currentPrompt={type:"door"};$("prompt-title").textContent=relays.every(x=>x.done)?"E · OPEN GREEN DOOR":"DOOR LOCKED";$("prompt-copy").textContent=relays.every(x=>x.done)?"All three relays are active. Open the chamber.":"Restore all three relays to unlock this door.";$("prompt").classList.add("show");return;}}
  else{const repo=activePackage();if(repo){currentPrompt={type:"package",package:repo};$("prompt-title").textContent="E · INSPECT "+repo.name;$("prompt-copy").textContent="Select this orbiting repository to project its FSM_UserIO relationship.";$("prompt").classList.add("show");return;}}
  currentPrompt=null;$("prompt").classList.remove("show");
 }
