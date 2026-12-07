@@ -2,7 +2,7 @@
   "destinationId": "fsm-userio-interaction-threshold",
   "experienceId": "blackout-protocol",
   "repository": "TrentBest/FSM_UserIO",
-  "sourceRevision": "1aa3660ef81b97a2050126994dd3426d724e0f9c",
+  "sourceRevision": "0fbc24c9ac857ba48704a2a213247564b377853b",
   "purpose": "A first-person browser proving ground that demonstrates how distinct input sources can propose the same semantic intent while host policy retains authority.",
   "ownership": {
     "owns": [
