@@ -102,7 +102,7 @@ jobs:
               "signature": "👐 JAZZ HANDS",
               "storyBuilderReturn": "https://trentbest.github.io/StoryBuilder/"
           }
-          (site / "build.json").write_text(json.dumps(provenance, indent=2) + "\\n", encoding="utf-8")
+          (site / "build.json").write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
           print(f"Stamped and validated {len(pages)} HTML pages.")
           PY
       - name: Validate the Pages exhibits
@@ -112,7 +112,10 @@ jobs:
           test -s _site/index.html
           test -s _site/signal-frontier.html
           test -s _site/interaction-observatory.html
-          test -s _site/demos/fourfold-signal.html\n          test -s _site/demos/blackout-protocol.html\n          test -s _site/demos/blackout-protocol.experience.json\n          test -s _site/build.json
+          test -s _site/demos/fourfold-signal.html
+          test -s _site/demos/blackout-protocol.html
+          test -s _site/demos/blackout-protocol.experience.json
+          test -s _site/build.json
           grep -F "THE SIGNAL" _site/signal-frontier.html
           grep -F "Meaning travels." _site/signal-frontier.html
           grep -F "NOT A LIVE SYSTEM TRACE" _site/signal-frontier.html
@@ -120,7 +123,12 @@ jobs:
           grep -F "Interaction Observatory" _site/interaction-observatory.html
           grep -F "Replay opening" _site/interaction-observatory.html
           grep -F "NO NETWORK REQUESTS" _site/interaction-observatory.html
-          grep -F "interaction-observatory.html" _site/index.html\n          grep -F "demos/blackout-protocol.html" _site/index.html\n          grep -F "BLACKOUT PROTOCOL" _site/demos/blackout-protocol.html\n          grep -F "WASD" _site/demos/blackout-protocol.html\n          grep -F "LOCAL TEACHING MODEL" _site/demos/blackout-protocol.html\n          grep -F "Skip / Explore now" _site/demos/blackout-protocol.html
+          grep -F "interaction-observatory.html" _site/index.html
+          grep -F "demos/blackout-protocol.html" _site/index.html
+          grep -F "BLACKOUT PROTOCOL" _site/demos/blackout-protocol.html
+          grep -F "WASD" _site/demos/blackout-protocol.html
+          grep -F "LOCAL TEACHING MODEL" _site/demos/blackout-protocol.html
+          grep -F "Skip / Explore now" _site/demos/blackout-protocol.html
           python - <<'PY'
           import re
           from pathlib import Path
@@ -128,7 +136,8 @@ jobs:
           for name, path in (
               ("signal-frontier", Path("_site/signal-frontier.html")),
               ("interaction-observatory", Path("_site/interaction-observatory.html")),
-              ("fourfold-signal", Path("_site/demos/fourfold-signal.html")),\n              ("blackout-protocol", Path("_site/demos/blackout-protocol.html")),
+              ("fourfold-signal", Path("_site/demos/fourfold-signal.html")),
+              ("blackout-protocol", Path("_site/demos/blackout-protocol.html")),
           ):
               html = path.read_text(encoding="utf-8")
               scripts = re.findall(r"<script\b[^>]*>(.*?)</script>", html, flags=re.IGNORECASE | re.DOTALL)
