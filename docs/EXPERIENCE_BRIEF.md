@@ -5,7 +5,7 @@
 
 **Coordinator:** StoryBuilder  
 **Technical authority:** FSM_UserIO  
-**Status:** Owner-directed coordination; the foundational contracts, Interaction Observatory, Fourfold Signal game, and development-source consumer sample are implemented on `development`; exact-head core and Pages artifact checks pass, while browser acceptance, real-device verification, and publication remain separate gates.
+**Status:** Owner-directed coordination; the foundational contracts, Signal Frontier, Interaction Observatory, Fourfold Signal game, and development-source consumer sample are implemented on `development`; exact-head core CI and the Pages deployment pass, while browser acceptance and real-device verification remain separate gates.
 
 ## Identity
 
@@ -122,13 +122,13 @@ The destination is a technical instrument in the shared Workshop universe, not a
 - [x] Semantic domain and neighboring ownership boundaries are stated.
 - [x] A repository-specific narrative premise and navigation model are proposed.
 - [x] StoryBuilder's [destination roster](https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_EXPERIENCE_ROSTER.md), [destination register](https://github.com/TrentBest/StoryBuilder/blob/development/site/destinations.json), and [coordination issue #21](https://github.com/TrentBest/StoryBuilder/issues/21) now record the destination and its evidence/limitations; broader continuity review remains ongoing.
-- [x] The Signal Frontier is implemented as a dedicated orbital interaction map with six selectable responsibility nodes, evidence classifications, and direct technical-exhibit links.\n- [x] A repository-specific opening and interaction instrument are implemented in `docs/interaction-observatory.html`; Pages artifact #115 validated the built exhibit; browser acceptance remains pending.
-- [x] A playable source-to-semantic sequence exhibit is implemented in `docs/demos/fourfold-signal.html`; Pages artifact #115 validated its presence, cultural/keyboard affordances, and inline-script syntax; browser acceptance remains pending.
-- [x] The development-source consumer sample is compiled and exercised against both the source project and generated CI package by core run #655; keyboard and voice-transcript fixtures converge on the same intent, and host feedback is produced without executing an operation.
+- [x] The Signal Frontier is implemented as a dedicated orbital interaction map with six selectable responsibility nodes, evidence classifications, and direct technical-exhibit links.\n- [x] A repository-specific opening and interaction instrument are implemented in `docs/interaction-observatory.html`; Pages artifact #134 validated and deployed the current exhibit; browser acceptance remains pending.
+- [x] A playable source-to-semantic sequence exhibit is implemented in `docs/demos/fourfold-signal.html`; Pages artifact #134 validated the exhibit presence and all three inline scripts; browser acceptance remains pending.
+- [x] The development-source consumer sample is compiled and exercised against both the source project and generated CI package by core run #672; keyboard and voice-transcript fixtures converge on the same intent, and host feedback is produced without executing an operation.
 - [ ] Skip, Replay, sound-off, reduced-motion, keyboard, and touch behavior are verified.
-- [x] Core build/test/package run #655 passed on the exact candidate head; Windows adapter fake-source run #44 passed and adapter source/tests remain unchanged since.
+- [x] Core build/test/package run [#672](https://github.com/TrentBest/FSM_UserIO/actions/runs/47744667601) passed on the exact candidate head `52168088f62897d3d3f8e032648caf1ddcae5f86`; Windows adapter fake-source run #44 passed and adapter source/tests remain unchanged since.
 - [ ] Real-device Windows loopback verification remains open.
-- [x] Pages artifact run #118 passed for the current docs content; deployment was skipped.
+- [x] Pages build and deployment run [#134](https://github.com/TrentBest/FSM_UserIO/actions/runs/47744668016) passed on the exact candidate head; the Signal Frontier is now published to the development Pages site.
 - [x] Owner authorized iterative development-branch Pages publication after successful artifact validation; NuGet publication remains separately gated.
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
