@@ -137,6 +137,10 @@ jobs:
           grep -F "CONTEXT" _site/demos/blackout-protocol.html
           grep -F "PAYLOAD" _site/demos/blackout-protocol.html
           grep -F "FEEDBACK" _site/demos/blackout-protocol.html
+          grep -F "function renderEnvelope" _site/demos/blackout-protocol.html
+          grep -F "function completeFeedback" _site/demos/blackout-protocol.html
+          grep -F 'action==="relay"&&(!currentPrompt' _site/demos/blackout-protocol.html
+          grep -F "local-tab" _site/demos/blackout-protocol.html
           python - <<'PY'
           import re
           from pathlib import Path
