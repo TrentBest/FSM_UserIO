@@ -24,6 +24,18 @@ dotnet test TheSingularityWorkshop.FSM_UserIO.slnx --configuration Release --no-
 dotnet pack TheSingularityWorkshop.FSM_UserIO.csproj --configuration Release --no-build --output ./artifacts
 ```
 
+## Consumer samples
+
+The published-package sample and development-source sample prove separate compatibility boundaries:
+
+```bash
+dotnet run --project samples/SemanticIntentHostSample/SemanticIntentHostSample.csproj
+
+dotnet run --project samples/SemanticInteractionHostSample/SemanticInteractionHostSample.csproj -- --self-test
+```
+
+The first references NuGet Alpha 1. The second references the current repository core project and demonstrates source mapping, semantic interaction values, and host feedback; its voice path is a transcript fixture, not device capture. Both are built by CI outside the core solution.
+
 ## Windows audio adapter
 
 The core `.slnx` intentionally includes only the platform-neutral core and core tests. The Windows-only adapter and its deterministic tests are verified separately so the core build remains platform-neutral.
