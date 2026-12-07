@@ -1,3 +1,10 @@
+if (args.Length > 1 || (args.Length == 1 && args[0] != "--self-test"))
+{
+    Console.Error.WriteLine("Usage: SemanticInteractionHostSample [--self-test]");
+    Environment.ExitCode = 64;
+    return;
+}
+
 using System.Text;
 using TheSingularityWorkshop.FSM_UserIO;
 
