@@ -6,7 +6,10 @@
     <Nullable>enable</Nullable>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
-  <ItemGroup>
+  <ItemGroup Condition="'$(UserIOPackageVersion)' == ''">
     <ProjectReference Include="../../TheSingularityWorkshop.FSM_UserIO.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(UserIOPackageVersion)' != ''">
+    <PackageReference Include="TheSingularityWorkshop.FSM_UserIO" Version="$(UserIOPackageVersion)" />
   </ItemGroup>
 </Project>
