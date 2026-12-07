@@ -34,7 +34,7 @@ dotnet run --project samples/SemanticIntentHostSample/SemanticIntentHostSample.c
 dotnet run --project samples/SemanticInteractionHostSample/SemanticInteractionHostSample.csproj -- --self-test
 ```
 
-The first references NuGet Alpha 1. The second references the current repository core project and demonstrates source mapping, semantic interaction values, and host feedback; its voice path is a transcript fixture, not device capture. Both are built by CI outside the core solution.
+The first references NuGet Alpha 1. The second references the current repository core project and demonstrates source mapping, semantic interaction values, and host feedback; its voice path is a transcript fixture, not device capture. CI builds it once against the source project and again against the generated CI NuGet package by setting `UserIOPackageVersion`. Both samples are built by CI outside the core solution.
 
 ## Windows audio adapter
 
