@@ -133,6 +133,13 @@ UserIO carries descriptive semantic values. The host/application still owns inte
 
 The core remains dependency-free and platform-neutral. It does not define transport, serialization, persistence, retries, ordering, replay, deduplication, cancellation, capability negotiation, or adapter lifecycle management.
 
+## Runnable consumer examples
+
+- [Published-package host sample](../samples/SemanticIntentHostSample/README.md) compiles against NuGet `0.1.0-alpha.1` and demonstrates a keyboard adapter plus independent host acceptance/rejection using the published `SemanticIntent` contract.
+- [Development-source semantic interaction sample](../samples/SemanticInteractionHostSample/README.md) references the current core project and demonstrates keyboard and voice-transcript fixtures converging on the same intent, carrying observation/expression/context/payload values, and receiving host-owned `SemanticFeedback`. The voice path is a transcript fixture, not microphone capture; the sample performs no domain operation.
+
+These samples intentionally prove different compatibility boundaries: the first proves the published Alpha 1 package, while the second exercises the expanded development-source contracts. Neither makes UserIO the owner of native input acquisition, authorization, or execution.
+
 ## Verification and release status
 
 Implementation: `SemanticIntent.cs`, `SemanticInteraction.cs` (including the `SemanticInteraction` envelope), and `AudioCaptureSourceStatus.cs`. Tests: `tests/FSM_UserIO.Tests/SemanticIntentTests.cs` and `tests/FSM_UserIO.Tests/SemanticInteractionTests.cs`. The build workflow verifies compilation, tests/coverage, package contents, and a clean consumer build. Only a successful run for the exact commit verifies that commit. Package version remains `0.1.0-alpha.1`; publication requires explicit owner authorization.
