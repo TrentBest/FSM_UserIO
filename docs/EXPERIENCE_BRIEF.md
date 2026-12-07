@@ -106,11 +106,14 @@ The destination is a technical instrument in the shared Workshop universe, not a
 
 ## Current Pages and publication state
 
-- The repository already has a Workshop-field landing experience and the Habitat 07 browser demonstration.
-- The public Pages destination has previously been published; the latest confirmed deployment evidence is [Pages run #68](https://github.com/TrentBest/FSM_UserIO/actions/runs/47472947925), built from an earlier documentation revision.
-- The Pages workflow now follows StoryBuilder's publication contract: pushes and pull requests build/validate the artifact; only a manual dispatch on `development` with `deploy=true` can invoke CiAi's reusable deployer.
-- No new deployment is authorized by this brief.
-- Core build/test/package run [#655](https://github.com/TrentBest/FSM_UserIO/actions/runs/47720177968) and Sith Policy run [#248](https://github.com/TrentBest/FSM_UserIO/actions/runs/47720178080) passed at `a2996678007748cdb64ec26cd7b8c3ce5565bfdd`. Core CI built the expanded sample against both source and generated CI package `0.1.0-ci.655`, verified package metadata/assembly/XML/docs, and executed the packaged consumer. Pages artifact run [#118](https://github.com/TrentBest/FSM_UserIO/actions/runs/47719878365) passed for docs revision `5cac8a9fcdacc9d68846050ef46609b9e28bdccf`; its deployment job was skipped. The artifact validator confirms both browser exhibits are present, checks the Fourfold Signal's cultural/keyboard affordances, and runs Node syntax checks on both inline scripts. Windows adapter fake-source workflow [#44](https://github.com/TrentBest/FSM_UserIO/actions/runs/47473013685) passed; its source and tests have not changed since. Browser acceptance and real-device loopback verification remain separate gates. The artifact validator confirms both browser exhibits are present, checks the Fourfold Signal's cultural/keyboard affordances, and runs Node syntax checks on both inline scripts. Windows adapter fake-source workflow [#44](https://github.com/TrentBest/FSM_UserIO/actions/runs/47473013685) passed; its source and tests have not changed since. Browser acceptance and real-device loopback verification remain separate gates. The artifact validator confirms both exhibits are present, checks the Fourfold Signal's core cultural/keyboard affordances, and runs Node syntax checks on both inline scripts. Windows adapter fake-source workflow [#44](https://github.com/TrentBest/FSM_UserIO/actions/runs/47473013685) passed; its source and tests have not changed since. Browser acceptance and real-device loopback verification remain separate gates.
+- The Workshop field is the repository's spatial landing experience; the new [Signal Frontier](signal-frontier.html) is its larger, dedicated semantic-boundary expedition.
+- The [Interaction Observatory](interaction-observatory.html) remains the guided inspection room; [The Fourfold Signal](demos/fourfold-signal.html) remains the playable cultural exhibit.
+- Pages artifact validation now requires all three experiences and checks the Signal Frontier's boundary language and inline JavaScript syntax.
+- The Pages workflow now publishes automatically after a successful build when documentation changes land on `development`. Pull requests remain build-only. A manual dispatch can still request a deployment explicitly.
+- This automatic development-branch Pages publication is authorized for iterative owner review. It is not a NuGet release, and it does not authorize production package publication or branch deletion.
+- Core build/test/package evidence is recorded in [core CI](https://github.com/TrentBest/FSM_UserIO/actions/workflows/build.yml); Pages build/deployment evidence is recorded in [Pages Actions](https://github.com/TrentBest/FSM_UserIO/actions/workflows/pages.yml). Always inspect the exact commit and the deploy job before claiming the public site is updated.
+- Browser acceptance (Skip, Replay, sound-off, reduced-motion, keyboard, and touch) and real-device Windows loopback verification remain separate gates. A successful static Pages artifact does not close either gate.
+- The current published NuGet version remains `0.1.0-alpha.1`; development contracts and browser exhibits are not represented as published package features.
 
 ## Acceptance record
 
@@ -119,14 +122,14 @@ The destination is a technical instrument in the shared Workshop universe, not a
 - [x] Semantic domain and neighboring ownership boundaries are stated.
 - [x] A repository-specific narrative premise and navigation model are proposed.
 - [x] StoryBuilder's [destination roster](https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_EXPERIENCE_ROSTER.md), [destination register](https://github.com/TrentBest/StoryBuilder/blob/development/site/destinations.json), and [coordination issue #21](https://github.com/TrentBest/StoryBuilder/issues/21) now record the destination and its evidence/limitations; broader continuity review remains ongoing.
-- [x] A repository-specific opening and interaction instrument are implemented in `docs/interaction-observatory.html`; Pages artifact #115 validated the built exhibit; browser acceptance remains pending.
+- [x] The Signal Frontier is implemented as a dedicated orbital interaction map with six selectable responsibility nodes, evidence classifications, and direct technical-exhibit links.\n- [x] A repository-specific opening and interaction instrument are implemented in `docs/interaction-observatory.html`; Pages artifact #115 validated the built exhibit; browser acceptance remains pending.
 - [x] A playable source-to-semantic sequence exhibit is implemented in `docs/demos/fourfold-signal.html`; Pages artifact #115 validated its presence, cultural/keyboard affordances, and inline-script syntax; browser acceptance remains pending.
 - [x] The development-source consumer sample is compiled and exercised against both the source project and generated CI package by core run #655; keyboard and voice-transcript fixtures converge on the same intent, and host feedback is produced without executing an operation.
 - [ ] Skip, Replay, sound-off, reduced-motion, keyboard, and touch behavior are verified.
 - [x] Core build/test/package run #655 passed on the exact candidate head; Windows adapter fake-source run #44 passed and adapter source/tests remain unchanged since.
 - [ ] Real-device Windows loopback verification remains open.
 - [x] Pages artifact run #118 passed for the current docs content; deployment was skipped.
-- [ ] Owner authorizes any deployment; no deployment is implied by a passing build.
+- [x] Owner authorized iterative development-branch Pages publication after successful artifact validation; NuGet publication remains separately gated.
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
