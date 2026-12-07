@@ -143,7 +143,7 @@ jobs:
           echo "Packing source as package version: $package_version"
           dotnet pack TheSingularityWorkshop.FSM_UserIO.csproj --configuration Release --no-build --output ./artifacts -p:PackageVersion="$package_version"
 
-      - name: Verify packaged documentation paths
+      - name: Verify package contents and metadata
         shell: bash
         run: |
           set -euo pipefail
@@ -153,13 +153,50 @@ jobs:
             exit 1
           fi
           entries="$(unzip -Z1 "$package")"
-          for required_path in "README.md" "LICENSE.txt" "docs/API_CONTRACTS.md" "docs/assets/userio-domain-map.svg" "docs/assets/semantic-boundary.svg" "docs/assets/semantic-intent-contract.svg" "docs/assets/proposal-is-not-permission.svg" "docs/assets/semantic-intent-evidence-trace.svg" "docs/demos/audio-capture-lab.html" "docs/demos/interaction-studio.html" "docs/demos/fourfold-signal.html"; do
+          for required_path in "README.md" "LICENSE.txt" "TheSingularityWorkshop.FSM_UserIO.nuspec" "lib/net10.0/TheSingularityWorkshop.FSM_UserIO.dll" "lib/net10.0/TheSingularityWorkshop.FSM_UserIO.xml" "docs/API_CONTRACTS.md" "docs/assets/userio-domain-map.svg" "docs/assets/semantic-boundary.svg" "docs/assets/semantic-intent-contract.svg" "docs/assets/proposal-is-not-permission.svg" "docs/assets/semantic-intent-evidence-trace.svg" "docs/demos/audio-capture-lab.html" "docs/demos/interaction-studio.html" "docs/demos/fourfold-signal.html"; do
             if ! grep -Fxq "$required_path" <<< "$entries"; then
               echo "Expected package entry is missing: $required_path"
               printf '%s\n' "$entries"
               exit 1
             fi
           done
+          python - "$package" <<'PY'
+          import sys
+          import zipfile
+          import xml.etree.ElementTree as ET
+
+          package = sys.argv[1]
+          with zipfile.ZipFile(package) as archive:
+              names = archive.namelist()
+              nuspec_name = next((name for name in names if name.endswith(".nuspec")), None)
+              if nuspec_name is None:
+                  raise SystemExit("Package has no nuspec metadata.")
+              root = ET.fromstring(archive.read(nuspec_name))
+              metadata = root.find(".//{*}metadata")
+              if metadata is None:
+                  raise SystemExit("Package nuspec has no metadata element.")
+              def value(name):
+                  node = metadata.find(f"{{*}}{name}")
+                  return node.text.strip() if node is not None and node.text else ""
+              expected = {
+                  "id": "TheSingularityWorkshop.FSM_UserIO",
+                  "authors": "Trent Best",
+                  "description": "Platform-neutral semantic interaction contracts for capabilities, observations, expressions, intent, context, and feedback without owning application policy or execution.",
+              }
+              for key, expected_value in expected.items():
+                  actual = value(key)
+                  if actual != expected_value:
+                      raise SystemExit(f"Unexpected package {key}: {actual!r}")
+              forbidden = [
+                  name for name in names
+                  if name.startswith(("src/", "tests/"))
+                  or "FSM_UserIO.WindowsAudio" in name
+                  or "NAudio" in name
+              ]
+              if forbidden:
+                  raise SystemExit("Unexpected implementation or Windows adapter files: " + ", ".join(forbidden))
+              print(f"Package metadata verified: {value('id')} {value('version')}; net10.0 assembly/XML docs present; no Windows adapter or test/source leakage.")
+          PY
 
       - name: Verify package in a clean consumer project
         shell: bash
@@ -172,23 +209,16 @@ jobs:
             echo "Could not read package ID/version from the generated NuGet package."
             exit 1
           fi
-          consumer_dir="$(mktemp -d)"
-          trap 'rm -rf "$consumer_dir"' EXIT
-          dotnet new console --framework net10.0 --output "$consumer_dir" --no-restore
-          dotnet add "$consumer_dir" package "$package_id" --version "$package_version" --source "$PWD/artifacts"
-          dotnet build "$consumer_dir" --configuration Release
-
-      - name: Upload NuGet package artifact
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        with:
-          name: fsm-userio-nuget-package
-          path: ./artifacts/*.nupkg
-
-      - name: Upload test and coverage artifacts
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        with:
-          name: fsm-userio-test-results
-          path: ./TestResults/*
+          project="samples/SemanticInteractionHostSample/SemanticInteractionHostSample.csproj"
+          dotnet restore "$project" --source "$PWD/artifacts" --source "https://api.nuget.org/v3/index.json" -p:UserIOPackageVersion="$package_version"
+          dotnet build "$project" --configuration Release --no-restore -p:UserIOPackageVersion="$package_version"
+          actual="$(dotnet run --project "$project" --configuration Release --no-build -p:UserIOPackageVersion="$package_version" -- --self-test)"
+          grep -Fq -- "-> confirm-order" <<< "$actual"
+          grep -Fq -- "-> delete-order" <<< "$actual"
+          grep -Fq "voice-transcript" <<< "$actual"
+          grep -Fxq "Verified: keyboard and voice inputs converge on the same intent." <<< "$actual"
+          grep -Fxq "Boundary: host feedback reports a decision; no operation was executed." <<< "$actual"
+          printf '%s\\n' "$actual"
 
   publish_nuget:
     needs: build-and-test
