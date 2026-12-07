@@ -80,6 +80,7 @@ jobs:
                   raise SystemExit(f"{name}: expected one inline script, found {len(scripts)}")
               Path(f"/tmp/fsm-userio-{name}.js").write_text(scripts[0], encoding="utf-8")
           PY
+          node --check /tmp/fsm-userio-signal-frontier.js
           node --check /tmp/fsm-userio-interaction-observatory.js
           node --check /tmp/fsm-userio-fourfold-signal.js
       - name: Upload Pages artifact
