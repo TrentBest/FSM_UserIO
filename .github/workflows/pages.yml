@@ -51,8 +51,13 @@ jobs:
         run: |
           set -euo pipefail
           test -s _site/index.html
+          test -s _site/signal-frontier.html
           test -s _site/interaction-observatory.html
           test -s _site/demos/fourfold-signal.html
+          grep -F "THE SIGNAL" _site/signal-frontier.html
+          grep -F "Meaning travels." _site/signal-frontier.html
+          grep -F "NOT A LIVE SYSTEM TRACE" _site/signal-frontier.html
+          grep -F "signal-frontier.html" _site/index.html
           grep -F "Interaction Observatory" _site/interaction-observatory.html
           grep -F "Replay opening" _site/interaction-observatory.html
           grep -F "NO NETWORK REQUESTS" _site/interaction-observatory.html
