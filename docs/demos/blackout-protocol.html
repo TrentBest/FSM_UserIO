@@ -139,7 +139,9 @@ function emit(source,observation,intent,action){
  $("host-state").textContent=accepted?"ACCEPTED":"REJECTED";
  return accepted;
 }
+function completeFeedback(message){if(lastInteraction){lastInteraction.feedback.kind="Completed";lastInteraction.feedback.message=message;renderEnvelope();}}
 function hostPolicy(action){
+ if(action==="relay"&&(!currentPrompt||currentPrompt.type!=="relay"))return false;
  if(action==="fire"&&ammo<=0)return false;
  if(action==="fire"&&cooldown>0)return false;
  if(action==="reload"&&ammo>=6)return false;
