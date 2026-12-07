@@ -1,3 +1,6 @@
+<!-- The Singularity Workshop moniker -->
+<p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Renderer/development/docs/assets/moniker.svg" alt="The Singularity Workshop — animated workshop moniker" width="720" /></a></p>
+
 # Development-source semantic interaction sample
 
 This executable demonstrates the expanded source-neutral contracts on the repository's development branch.
@@ -28,3 +31,6 @@ dotnet run --project samples/SemanticInteractionHostSample/SemanticInteractionHo
 ```
 
 The sample is built separately by the repository workflow and is intentionally not added to the core solution. The core solution remains the platform-neutral library and its tests; Windows-only projects retain their separate Windows workflow.
+
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
