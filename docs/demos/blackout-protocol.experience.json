@@ -73,7 +73,8 @@
     "primary": "Click to pulse after pointer lock is active",
     "alternateInput": "Q opens a transcript-fixture command; this is not microphone recognition",
     "pause": "Escape",
-    "touch": "On-screen movement and action buttons; drag to look"
+    "touch": "On-screen movement and action buttons; drag to look",
+    "reload": "R or the touch reload control"
   },
   "audio": {
     "mode": "silent",
