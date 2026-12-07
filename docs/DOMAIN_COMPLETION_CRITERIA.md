@@ -55,8 +55,8 @@ A development-source consumer sample now exercises the expanded contracts alongs
 ### 5. Release evidence is complete
 
 - [ ] CI passes on the exact proposed PR head.
-- [x] Tests and coverage reporting completed successfully in exact-head core workflow [#655](https://github.com/TrentBest/FSM_UserIO/actions/runs/47720177968).
-- [x] CI package [0.1.0-ci.655](https://github.com/TrentBest/FSM_UserIO/actions/runs/47720177968) was created and checked for the net10.0 assembly/XML docs, metadata, required documentation, and absence of Windows adapter/test/source leakage; the same semantic sample compiled and ran against that artifact. This is CI verification, not publication.
+- [x] Tests and coverage reporting completed successfully in exact-head core workflow [#672](https://github.com/TrentBest/FSM_UserIO/actions/runs/47744667601).
+- [x] CI package [0.1.0-ci.672](https://github.com/TrentBest/FSM_UserIO/actions/runs/47720177968) was created and checked for the net10.0 assembly/XML docs, metadata, required documentation, and absence of Windows adapter/test/source leakage; the same semantic sample compiled and ran against that artifact. This is CI verification, not publication.
 - [ ] README sample, package version, repository metadata, license, and release workflow agree with the published artifact.
 - [ ] Publication remains a separate, explicitly authorized action; a successful pack/upload job is not a NuGet publication.
 - [ ] Draft review confirms no accidental runtime/API changes if the change is intended to be documentation-only.
