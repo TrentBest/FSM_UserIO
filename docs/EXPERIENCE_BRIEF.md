@@ -5,7 +5,7 @@
 
 **Coordinator:** StoryBuilder  
 **Technical authority:** FSM_UserIO  
-**Status:** Owner-directed coordination; the foundational contracts, Signal Frontier, Interaction Observatory, Fourfold Signal game, and development-source consumer sample are implemented on `development`; exact-head core CI and the Pages deployment pass, while browser acceptance and real-device verification remain separate gates.
+**Status:** Owner-directed coordination; the foundational contracts, Signal Frontier, Interaction Observatory, Fourfold Signal game, BLACKOUT PROTOCOL first-person WebGL field, and development-source consumer sample are implemented on `development`; exact-head core CI and the Pages deployment pass, while browser acceptance and real-device verification remain separate gates.
 
 ## Identity
 
