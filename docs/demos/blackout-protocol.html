@@ -34,8 +34,8 @@
 </div>
 <div class="evidence" id="evidence">BROWSER TEACHING MODEL · NOT THE COMPILED .NET ASSEMBLY</div>
 <div class="mobile-controls" aria-label="Touch movement"><button data-move="left">◀</button><button data-move="forward">▲</button><button data-move="back">▼</button><button data-move="right">▶</button></div>
-<div class="mobile-actions"><button id="touch-use">USE</button><button id="touch-fire">PULSE</button><button id="touch-command">VOICE FIXTURE</button></div>
-<a class="jazz" href="https://trentbest.github.io/StoryBuilder/"><span>👐</span> JAZZ HANDS · STORYBUILDER</a>
+<div class="mobile-actions"><button id="touch-use">USE</button><button id="touch-fire">PULSE</button><button id="touch-command">VOICE FIXTURE</button><button id="touch-reload">RELOAD</button></div>
+<a id="workshop-jazz-hands" class="jazz" href="https://trentbest.github.io/StoryBuilder/"><span>👐</span> JAZZ HANDS · STORYBUILDER</a>
 <script>
 (()=>{
 "use strict";
@@ -116,7 +116,7 @@ function emit(source,observation,intent,action){
 }
 function hostPolicy(action){
  if(action==="fire"&&ammo<=0)return false;
- if(action==="fire"&&cooldown>0)return false;
+ if(action==="fire"&&cooldown>0)return false;\n if(action==="reload"&&ammo>=6)return false;
  if(action==="extract"&&relays.some(r=>!r.done))return false;
  return true;
 }
@@ -136,7 +136,7 @@ function fire(source="pointer",observation="primary pointer activation"){
  else logTrace(source,"FirePulse","Accepted","Pulse emitted · no target intersected.");
  $("ammo").textContent=String(ammo).padStart(2,"0");
 }
-function reset(){relays.forEach(r=>r.done=false);sentry.disabled=false;sentry.hits=0;player.x=0;player.z=7;player.yaw=0;player.pitch=0;ammo=6;cooldown=0;trace=[];$("trace-lines").innerHTML='<div class="trace-line">Awaiting source observation…</div>';$("ending").classList.remove("open");updateHud();buildWorld();logTrace("system","SessionReady","Informational","New local teaching session initialized.");}
+function reloadPulse(){if(!playing)return;if(!emit("keyboard","key R pressed","ReloadPulseCell","reload")){logTrace("keyboard","ReloadPulseCell","Rejected","Pulse cell is already full.");return;}ammo=6;$("ammo").textContent="06";logTrace("keyboard","ReloadPulseCell","Completed","Pulse cell replenished by the local host model.");}\nfunction reset(){relays.forEach(r=>r.done=false);sentry.disabled=false;sentry.hits=0;player.x=0;player.z=7;player.yaw=0;player.pitch=0;ammo=6;cooldown=0;trace=[];$("trace-lines").innerHTML='<div class="trace-line">Awaiting source observation…</div>';$("ending").classList.remove("open");updateHud();buildWorld();logTrace("system","SessionReady","Informational","New local teaching session initialized.");}
 function startField(){openingActive=false;$("opening").classList.add("hidden");playing=true;$("pause-panel").classList.remove("open");$("evidence").classList.add("open");setTimeout(()=>$("evidence").classList.remove("open"),4200);last=performance.now();}
 function replayOpening(){reset();openingActive=true;openingStart=performance.now();$("opening").classList.remove("hidden");$("pause-panel").classList.remove("open");playing=false;document.exitPointerLock?.();}
 $("skip-opening").addEventListener("click",startField);$("enter-field").addEventListener("click",startField);
@@ -146,8 +146,8 @@ $("again").addEventListener("click",()=>{reset();startField();});
 $("voice-relay").addEventListener("click",()=>{const r=activeRelay();if(!r){logTrace("voice transcript fixture","StabilizeRelay","Rejected","No relay is within interaction range.");return;}interact("voice transcript fixture","transcript: stabilize nearest relay","StabilizeRelay");});
 $("touch-use").addEventListener("click",()=>interact("touch","touch use control"));
 $("touch-fire").addEventListener("click",()=>fire("touch","touch pulse control"));
-$("touch-command").addEventListener("click",()=>{$("command-panel").classList.toggle("open");});
-document.addEventListener("keydown",e=>{if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault();if(e.key==="Escape"){if(playing){playing=false;$("pause-panel").classList.add("open");document.exitPointerLock?.();}return;}if(e.key.toLowerCase()==="e")interact();if(e.key.toLowerCase()==="q")$("command-panel").classList.toggle("open");moveKeys.add(e.key.toLowerCase());});
+$("touch-command").addEventListener("click",()=>{$("command-panel").classList.toggle("open");});\n$("touch-reload").addEventListener("click",reloadPulse);
+document.addEventListener("keydown",e=>{if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key))e.preventDefault();if(e.key==="Escape"){if(playing){playing=false;$("pause-panel").classList.add("open");document.exitPointerLock?.();}return;}if(e.key.toLowerCase()==="e")interact();if(e.key.toLowerCase()==="r")reloadPulse();if(e.key.toLowerCase()==="q")$("command-panel").classList.toggle("open");moveKeys.add(e.key.toLowerCase());});
 document.addEventListener("keyup",e=>moveKeys.delete(e.key.toLowerCase()));
 canvas.addEventListener("click",()=>{if(!openingActive&&!paused){if(document.pointerLockElement!==canvas)canvas.requestPointerLock?.();else fire();}});
 document.addEventListener("pointerlockchange",()=>{if(document.pointerLockElement===canvas)playing=true;});
