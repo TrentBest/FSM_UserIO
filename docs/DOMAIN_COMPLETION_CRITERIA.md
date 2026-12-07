@@ -15,7 +15,7 @@ The published Alpha 1 package implements the original core value; current `devel
 public sealed record SemanticIntent(string Name, ulong? ProtocolId = null);
 ```
 
-The remaining work is now contract verification, consumer examples, traceability, and release readiness. Further extensions still require explicit ownership and invariant review; UserIO does not absorb platform adapters, transport, trust enforcement, authorization, or execution.
+A development-source consumer sample now exercises the expanded contracts alongside the existing published-package sample. The remaining work is exact-head verification, documentation/diagram reconciliation, artifact inspection, hardware evidence, and release readiness. Further extensions still require explicit ownership and invariant review; UserIO does not absorb platform adapters, transport, trust enforcement, authorization, or execution.
 
 ## What must be true to call the package complete
 
@@ -39,8 +39,8 @@ The remaining work is now contract verification, consumer examples, traceability
 
 - [ ] The minimal sample compiles against the published package version, not a private implementation detail.
 - [ ] At least one host-side example demonstrates that an intent can be accepted or rejected without UserIO authorizing or executing it.
-- [ ] A concrete source-to-semantic mapping is clearly labeled as adapter/application code, not falsely presented as a UserIO API.
-- [ ] Before declaring cross-modal generality proven, demonstrate that distinct source types can map to the same semantic intent without source-specific types leaking into core.
+- [x] A concrete source-to-semantic mapping is clearly labeled as adapter/application code, not falsely presented as a UserIO API.
+- [ ] Before declaring cross-modal generality proven, verify the compiled development-source sample that maps distinct keyboard and voice-transcript fixtures to the same semantic intent without source-specific types leaking into core.
 - [ ] If multiple independent consumers exist, record their shared requirements and test the smallest intersection rather than generalizing from one example.
 
 ### 4. Ownership and interoperability are unambiguous
@@ -88,7 +88,7 @@ If any gate is missing, retain the concept in the domain inventory as an open qu
 
 ## Current assessment
 
-The foundational source-neutral contracts are implemented on `development`, and the API reference records their invariants and non-ownership boundaries. The remaining path to completion is to verify the exact branch head, reconcile all docs and diagrams, run CI on the final source, inspect the packed artifact, and prove the contracts in a compiled host-side consumer sample.
+The foundational source-neutral contracts are implemented on `development`, and the API reference records their invariants and non-ownership boundaries. The existing published-package host sample proves the Alpha 1 contract. A new development-source sample now demonstrates keyboard and voice-transcript fixtures converging on one intent while host policy returns feedback; its exact-head CI result is pending. Remaining work includes verifying that sample, reconciling all docs and diagrams, inspecting the packed artifact, and completing real-device Windows loopback verification. The browser exhibits are teaching instruments, not compiled package execution.
 
 The domain is not “unfinished” merely because deferred concepts have no types. It is unfinished only where the boundary, its evidence, or its release gates remain unresolved.
 
