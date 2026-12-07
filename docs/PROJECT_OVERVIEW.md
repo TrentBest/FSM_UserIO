@@ -12,7 +12,7 @@ Don't take our word for it. Try the interaction.
 <p align="center">
   <a href="signal-frontier.html"><strong>Enter the Signal Frontier ↗</strong></a> ·
   <a href="interaction-observatory.html"><strong>Inspect the Observatory ↗</strong></a> ·
-  <a href="demos/interaction-studio.html"><strong>Open Habitat 07 ↗</strong></a> ·
+  <a href="demos/interaction-studio.html"><strong>Open Habitat 07 ↗</strong></a> ·\n  <a href="demos/blackout-protocol.html"><strong>Enter BLACKOUT PROTOCOL ↗</strong></a> ·
   <a href="ONBOARDING.md"><strong>Build with UserIO</strong></a> ·
   <a href="https://github.com/TrentBest/FSM_UserIO"><strong>Explore the source</strong></a>
 </p>
