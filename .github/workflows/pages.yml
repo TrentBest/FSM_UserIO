@@ -103,8 +103,7 @@ jobs:
               "signature": "👐 JAZZ HANDS",
               "storyBuilderReturn": "https://trentbest.github.io/StoryBuilder/"
           }
-          (site / "build.json").write_text(json.dumps(provenance, indent=2) + "
-", encoding="utf-8")
+          (site / "build.json").write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
           print(f"Stamped and validated {len(pages)} HTML pages.")
           PY
       - name: Validate the Pages exhibits
