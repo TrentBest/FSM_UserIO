@@ -1,0 +1,104 @@
+{
+  "destinationId": "fsm-userio-interaction-threshold",
+  "experienceId": "blackout-protocol",
+  "repository": "TrentBest/FSM_UserIO",
+  "sourceRevision": "8acd9a55fd82ccd98a3e14075ec9e55050adb9af",
+  "purpose": "A first-person browser proving ground that demonstrates how distinct input sources can propose the same semantic intent while host policy retains authority.",
+  "ownership": {
+    "owns": [
+      "Source-neutral semantic interaction contracts",
+      "The browser-owned scene, controls, and teaching-model policy used by this exhibit",
+      "Technical evidence and limitations for FSM_UserIO"
+    ],
+    "doesNotOwn": [
+      "Native device acquisition in this browser exhibit",
+      "Application domain authorization or execution",
+      "Rendering engine integration or the compiled .NET runtime inside GitHub Pages"
+    ]
+  },
+  "interactionMode": "first-person",
+  "beats": [
+    {
+      "id": "arrival",
+      "durationSeconds": 4.5,
+      "caption": "Habitat 07. A place built for many forms of human input. Now every channel is quiet.",
+      "classification": "fictional-framing"
+    },
+    {
+      "id": "purpose",
+      "durationSeconds": 4.5,
+      "caption": "FSM_UserIO carries semantic interaction across forms. It does not own the device, the domain, or the decision.",
+      "classification": "implemented"
+    },
+    {
+      "id": "composition",
+      "durationSeconds": 4.5,
+      "caption": "Keyboard, pointer, and transcript fixtures can propose the same intent. Their source evidence remains distinct.",
+      "classification": "illustrative"
+    },
+    {
+      "id": "proof",
+      "durationSeconds": 4.5,
+      "caption": "A capability is not permission. A proposal is not execution. The host validates, accepts, rejects, and reports.",
+      "classification": "implemented"
+    },
+    {
+      "id": "handoff",
+      "durationSeconds": 4.5,
+      "caption": "Restore the relays, neutralize the sentinel, and reach extraction. Explore now.",
+      "classification": "fictional-framing"
+    }
+  ],
+  "proof": [
+    {
+      "claim": "Semantic interaction values keep intent, context, observation, expression, payload, and feedback distinct.",
+      "classification": "implemented",
+      "source": "https://github.com/TrentBest/FSM_UserIO/blob/development/SemanticInteraction.cs"
+    },
+    {
+      "claim": "Host policy and action outcomes shown in the game are deterministic browser fixtures.",
+      "classification": "illustrative",
+      "source": "https://github.com/TrentBest/FSM_UserIO/blob/development/docs/API_CONTRACTS.md"
+    },
+    {
+      "claim": "The compiled .NET assembly is not loaded or executed by this Pages exhibit.",
+      "classification": "verified-by-inspection",
+      "source": "https://github.com/TrentBest/FSM_UserIO/blob/development/docs/demos/blackout-protocol.html"
+    }
+  ],
+  "controls": {
+    "movement": "WASD and arrow keys",
+    "look": "Mouse after explicit click to request pointer lock; arrow keys also turn",
+    "interact": "E",
+    "primary": "Click to pulse after pointer lock is active",
+    "alternateInput": "Q opens a transcript-fixture command; this is not microphone recognition",
+    "pause": "Escape",
+    "touch": "On-screen movement and action buttons; drag to look"
+  },
+  "audio": {
+    "mode": "silent",
+    "autoplay": false,
+    "assets": [],
+    "note": "No audio assets or audio playback are included in this pilot."
+  },
+  "accessibility": {
+    "skip": true,
+    "replay": true,
+    "reducedMotion": "The opening transitions are restrained when prefers-reduced-motion is active; all information remains in captions.",
+    "captions": true,
+    "mute": "Not applicable; this pilot is silent.",
+    "pause": true,
+    "keyboard": true,
+    "touch": "Basic touch controls are implemented; device/browser acceptance remains pending."
+  },
+  "handoffs": [
+    "https://trentbest.github.io/StoryBuilder/",
+    "https://trentbest.github.io/FSM_UserIO/signal-frontier.html",
+    "https://trentbest.github.io/FSM_UserIO/interaction-observatory.html"
+  ],
+  "limitations": [
+    "WebGL geometry and mission state are a browser teaching model, not the compiled FSM_UserIO assembly.",
+    "The host-policy evaluator is local illustrative code, not a security or authorization boundary.",
+    "Touch, pointer-lock, browser accessibility, and WebGL compatibility require real-browser acceptance."
+  ]
+}
