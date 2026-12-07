@@ -28,7 +28,7 @@ The core should remain usable by any computational environment capable of produc
 | FSM_COS | Composes runtime capabilities; it is not a substitute for Foundry's Hub workflow lifecycle |
 | Platform / renderer | Provides native manifestation |
 
-## The architectural flow
+## Explore the architecture\n\nThe [Signal Frontier](signal-frontier.html) presents this responsibility model as a selectable orbital map. It is a browser-side explanation of the documented architecture, not a live trace of runtime execution.\n\n## The architectural flow
 
 ```text
                     ACTOR / FORM
