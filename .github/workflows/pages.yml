@@ -46,6 +46,65 @@ jobs:
         with:
           source: ./docs
           destination: ./_site
+      - name: Stamp Jazz Hands and build provenance
+        shell: bash
+        env:
+          SOURCE_REPOSITORY: ${{ github.repository }}
+          SOURCE_REF: ${{ github.ref }}
+          SOURCE_SHA: ${{ github.sha }}
+          WORKFLOW_NAME: ${{ github.workflow }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          SERVER_URL: ${{ github.server_url }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          site = Path("_site")
+          badge_id = 'id="workshop-jazz-hands"'
+          badge = ('<a id="workshop-jazz-hands" class="workshop-jazz-hands" '
+                   'href="https://trentbest.github.io/StoryBuilder/" '
+                   'aria-label="Return to the StoryBuilder Archive" title="Return to StoryBuilder">'
+                   '<span aria-hidden="true">👐</span><strong>JAZZ HANDS</strong></a>')
+          style = """<style id="workshop-jazz-hands-style">
+          .workshop-jazz-hands{position:fixed;right:18px;bottom:14px;z-index:9999;display:flex;align-items:center;gap:6px;padding:7px 11px;border:1px solid #e9c67a66;border-radius:999px;background:#09121ddd;color:#f6d18b;text-decoration:none;font:9px ui-monospace,monospace;letter-spacing:.13em;box-shadow:0 0 25px #e9c67a18}
+          .workshop-jazz-hands span{display:inline-block;font-size:13px;animation:workshop-hands 2.8s ease-in-out infinite}
+          @keyframes workshop-hands{50%{transform:translateY(-2px) rotate(-7deg)}}
+          @media(prefers-reduced-motion:reduce){.workshop-jazz-hands span{animation:none}}
+          </style>"""
+          pages = sorted(site.rglob("*.html"))
+          if not pages:
+              raise SystemExit("No HTML pages were produced.")
+          for page in pages:
+              content = page.read_text(encoding="utf-8")
+              if badge_id not in content:
+                  content, head_count = re.subn(r"</head>", style + "</head>", content, count=1, flags=re.I)
+                  content, body_count = re.subn(r"</body>", badge + "</body>", content, count=1, flags=re.I)
+                  if head_count != 1 or body_count != 1:
+                      raise SystemExit(f"Could not stamp shared signature into {page}")
+              if "https://trentbest.github.io/StoryBuilder/" not in content or "JAZZ HANDS" not in content:
+                  raise SystemExit(f"Jazz Hands marker or StoryBuilder return link missing: {page}")
+              page.write_text(content, encoding="utf-8")
+
+          provenance = {
+              "repository": os.environ["SOURCE_REPOSITORY"],
+              "sourceRef": os.environ["SOURCE_REF"],
+              "sourceRevision": os.environ["SOURCE_SHA"],
+              "workflow": os.environ["WORKFLOW_NAME"],
+              "runId": os.environ["RUN_ID"],
+              "runAttempt": os.environ["RUN_ATTEMPT"],
+              "runUrl": f'{os.environ["SERVER_URL"]}/{os.environ["SOURCE_REPOSITORY"]}/actions/runs/{os.environ["RUN_ID"]}',
+              "htmlPagesValidated": len(pages),
+              "signature": "👐 JAZZ HANDS",
+              "storyBuilderReturn": "https://trentbest.github.io/StoryBuilder/"
+          }
+          (site / "build.json").write_text(json.dumps(provenance, indent=2) + "\\n", encoding="utf-8")
+          print(f"Stamped and validated {len(pages)} HTML pages.")
+          PY
       - name: Validate the Pages exhibits
         shell: bash
         run: |
@@ -53,7 +112,7 @@ jobs:
           test -s _site/index.html
           test -s _site/signal-frontier.html
           test -s _site/interaction-observatory.html
-          test -s _site/demos/fourfold-signal.html
+          test -s _site/demos/fourfold-signal.html\n          test -s _site/demos/blackout-protocol.html\n          test -s _site/demos/blackout-protocol.experience.json\n          test -s _site/build.json
           grep -F "THE SIGNAL" _site/signal-frontier.html
           grep -F "Meaning travels." _site/signal-frontier.html
           grep -F "NOT A LIVE SYSTEM TRACE" _site/signal-frontier.html
@@ -61,7 +120,7 @@ jobs:
           grep -F "Interaction Observatory" _site/interaction-observatory.html
           grep -F "Replay opening" _site/interaction-observatory.html
           grep -F "NO NETWORK REQUESTS" _site/interaction-observatory.html
-          grep -F "interaction-observatory.html" _site/index.html
+          grep -F "interaction-observatory.html" _site/index.html\n          grep -F "demos/blackout-protocol.html" _site/index.html\n          grep -F "BLACKOUT PROTOCOL" _site/demos/blackout-protocol.html\n          grep -F "WASD" _site/demos/blackout-protocol.html\n          grep -F "LOCAL TEACHING MODEL" _site/demos/blackout-protocol.html\n          grep -F "Skip / Explore now" _site/demos/blackout-protocol.html
           python - <<'PY'
           import re
           from pathlib import Path
@@ -69,7 +128,7 @@ jobs:
           for name, path in (
               ("signal-frontier", Path("_site/signal-frontier.html")),
               ("interaction-observatory", Path("_site/interaction-observatory.html")),
-              ("fourfold-signal", Path("_site/demos/fourfold-signal.html")),
+              ("fourfold-signal", Path("_site/demos/fourfold-signal.html")),\n              ("blackout-protocol", Path("_site/demos/blackout-protocol.html")),
           ):
               html = path.read_text(encoding="utf-8")
               scripts = re.findall(r"<script\b[^>]*>(.*?)</script>", html, flags=re.IGNORECASE | re.DOTALL)
@@ -80,6 +139,28 @@ jobs:
           node --check /tmp/fsm-userio-signal-frontier.js
           node --check /tmp/fsm-userio-interaction-observatory.js
           node --check /tmp/fsm-userio-fourfold-signal.js
+          node --check /tmp/fsm-userio-blackout-protocol.js
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          manifest = json.loads(Path("_site/demos/blackout-protocol.experience.json").read_text(encoding="utf-8"))
+          assert manifest["destinationId"] == "fsm-userio-interaction-threshold"
+          assert manifest["experienceId"] == "blackout-protocol"
+          assert manifest["interactionMode"] == "first-person"
+          assert len(manifest["beats"]) == 5
+          assert manifest["controls"]["movement"] == "WASD and arrow keys"
+          assert manifest["audio"]["mode"] == "silent"
+          assert any(x["classification"] == "illustrative" for x in manifest["proof"])
+          provenance = json.loads(Path("_site/build.json").read_text(encoding="utf-8"))
+          assert provenance["sourceRevision"]
+          assert provenance["htmlPagesValidated"] > 0
+          for page in Path("_site").rglob("*.html"):
+              html = page.read_text(encoding="utf-8")
+              assert 'id="workshop-jazz-hands"' in html, page
+              assert "https://trentbest.github.io/StoryBuilder/" in html, page
+          print("Experience manifest, build provenance, and Jazz Hands contract passed.")
+          PY
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
 
