@@ -103,7 +103,8 @@ jobs:
               "signature": "👐 JAZZ HANDS",
               "storyBuilderReturn": "https://trentbest.github.io/StoryBuilder/"
           }
-          (site / "build.json").write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
+          (site / "build.json").write_text(json.dumps(provenance, indent=2) + "
+", encoding="utf-8")
           print(f"Stamped and validated {len(pages)} HTML pages.")
           PY
       - name: Validate the Pages exhibits
@@ -130,6 +131,13 @@ jobs:
           grep -F "WASD" _site/demos/blackout-protocol.html
           grep -F "LOCAL TEACHING MODEL" _site/demos/blackout-protocol.html
           grep -F "Skip / Explore now" _site/demos/blackout-protocol.html
+          grep -F "Inspect envelope" _site/demos/blackout-protocol.html
+          grep -F "SEMANTIC INTERACTION ENVELOPE" _site/demos/blackout-protocol.html
+          grep -F "OBSERVATION" _site/demos/blackout-protocol.html
+          grep -F "EXPRESSION" _site/demos/blackout-protocol.html
+          grep -F "CONTEXT" _site/demos/blackout-protocol.html
+          grep -F "PAYLOAD" _site/demos/blackout-protocol.html
+          grep -F "FEEDBACK" _site/demos/blackout-protocol.html
           python - <<'PY'
           import re
           from pathlib import Path
@@ -162,6 +170,8 @@ jobs:
           assert manifest["controls"]["movement"] == "WASD and arrow keys"
           assert manifest["audio"]["mode"] == "silent"
           assert any(x["classification"] == "illustrative" for x in manifest["proof"])
+          assert any("envelope inspector" in x["claim"] for x in manifest["proof"])
+          assert all(key in manifest["controls"] for key in ("movement", "look", "interact", "primary", "alternateInput", "pause", "reload"))
           provenance = json.loads(Path("_site/build.json").read_text(encoding="utf-8"))
           assert provenance["sourceRevision"]
           assert provenance["htmlPagesValidated"] > 0
