@@ -173,7 +173,7 @@
       "currentRelationship": "FSM_Execution owns workflow execution; UserIO supplies human interaction primitives.",
       "potentialUse": "A host can use UserIO to collect intent or present feedback around an execution workflow.",
       "boundary": "UserIO is not a workflow scheduler and does not execute operations.",
-      "source": "https://github.com/TrentBest/FSM_Execution"
+      "source": "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution"
     },
     {
       "name": "Renderer",
