@@ -9,7 +9,15 @@ For FSM_UserIO, the useful pictures are **semantic maps and contract evidence tr
 
 The `development` source exposes semantic capability, observation, expression, intent, payload, context, and feedback contracts. The published Alpha 1 package remains `SemanticIntent`-only. These visuals describe contract boundaries and tested invariants; they do not imply runtime behavior that the contracts do not provide.
 
-## 00 — The Signal Frontier\n\n[Enter the Signal Frontier](signal-frontier.html) for an orbital map of the person, interaction form, source adapter, semantic middle, host authority, and owning execution runtime. Each node exposes its responsibility, evidence status, and boundary rule. The experience explicitly distinguishes architecture from live telemetry.\n\n## 01 — BLACKOUT PROTOCOL: first-person field experience\n\n[Enter BLACKOUT PROTOCOL](demos/blackout-protocol.html) for a silent five-beat cinematic opening and a WebGL first-person station mission. Move with WASD/arrow keys, inspect and stabilize three relays, test the pointer pulse action, and compare a transcript-fixture command with keyboard interaction. The environment and host-policy outcomes are browser-side teaching models; the compiled .NET assembly is not loaded. The [experience manifest](demos/blackout-protocol.experience.json) records beats, controls, accessibility, proof classifications, and limitations.\n\n## 02 — The semantic boundary
+## 00 — The Signal Frontier
+
+[Enter the Signal Frontier](signal-frontier.html) for an orbital map of the person, interaction form, source adapter, semantic middle, host authority, and owning execution runtime. Each node exposes its responsibility, evidence status, and boundary rule. The experience explicitly distinguishes architecture from live telemetry.
+
+## 01 — BLACKOUT PROTOCOL: first-person field experience
+
+[Enter BLACKOUT PROTOCOL](demos/blackout-protocol.html) for a silent five-beat cinematic opening and a WebGL first-person station mission. Move with WASD/arrow keys, inspect and stabilize three relays, test the pointer pulse action, and compare a transcript-fixture command with keyboard interaction. The environment and host-policy outcomes are browser-side teaching models; the compiled .NET assembly is not loaded. The [experience manifest](demos/blackout-protocol.experience.json) records beats, controls, accessibility, proof classifications, and limitations.
+
+## 02 — The semantic boundary
 
 ![Conceptual FSM_UserIO semantic boundary](assets/semantic-boundary.svg)
 
