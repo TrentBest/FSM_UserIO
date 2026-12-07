@@ -25,7 +25,9 @@ Keep routine changes on `development`. Promotion to `master`, package publicatio
 
 ![FSM_UserIO semantic interaction domain map: implemented development-source contracts, the published Alpha 1 boundary, and neighboring ownership responsibilities](docs/assets/userio-domain-map.svg)
 
-**[Explore the GitHub Pages site](https://trentbest.github.io/FSM_UserIO/)** — visitor introduction, use cases, interactive demonstrations, and developer learning paths
+**[Explore the GitHub Pages site](https://trentbest.github.io/FSM_UserIO/)** — visitor introduction, use cases, interactive demonstrations, and developer learning paths  
+
+**[Enter BLACKOUT PROTOCOL](https://trentbest.github.io/FSM_UserIO/demos/blackout-protocol.html)** — a cinematic WebGL first-person field experience for exploring semantic interaction, alternate input sources, and host authority (browser teaching model).
 
 **[StoryBuilder experience brief](docs/EXPERIENCE_BRIEF.md)** — the repository's role in the shared Workshop visitor journey, technical truth, and proposed Interaction Threshold scene
 
