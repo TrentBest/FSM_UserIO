@@ -1,12 +1,12 @@
+using System.Text;
+using TheSingularityWorkshop.FSM_UserIO;
+
 if (args.Length > 1 || (args.Length == 1 && args[0] != "--self-test"))
 {
     Console.Error.WriteLine("Usage: SemanticInteractionHostSample [--self-test]");
     Environment.ExitCode = 64;
     return;
 }
-
-using System.Text;
-using TheSingularityWorkshop.FSM_UserIO;
 
 var keyboardCapability = new InteractionCapability("keyboard.confirm", InteractionMode.Express);
 var voiceCapability = new InteractionCapability("voice.transcript", InteractionMode.Express);
