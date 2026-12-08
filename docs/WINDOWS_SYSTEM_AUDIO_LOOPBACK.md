@@ -5,7 +5,7 @@
 
 ## Decision status
 
-**Implemented prototype; hardware verification pending.** A Windows-targeted adapter and runnable sample now exist on `development`. The Windows CI workflow is intended to verify compilation; no real-device capture run has been claimed.
+**Implemented prototype; hardware verification pending.** A Windows-targeted adapter and runnable sample now exist on `development`. Exact-head build/test/package, Windows adapter, and Sith Policy workflows all pass at `91f874ed222ab6ee53b246e9e3eafec3bfbb272e`. The Windows run verifies deterministic fake-backed adapter tests, not physical endpoint capture.
 
 ## Decision
 
@@ -91,11 +91,9 @@ The current implementation on `development` includes:
 - Callback coordination for the immediate-stop-during-start race, bounded native-buffer copy coordination, and isolation of consumer subscriber exceptions.
 - Deterministic fake-based regression tests for concurrent starts, stop timeout and delayed confirmation, external stop and retry, data-subscriber reentrancy, status-subscriber cross-thread stopping, immediate stop during startup, subscriber-fault isolation, and idempotent disposal.
 
-The current development head is [`eefde6535a1fca8c7e9b82320fae452822edbe25`](https://github.com/TrentBest/FSM_UserIO/commit/eefde6535a1fca8c7e9b82320fae452822edbe25). Exact-head core build/test/package/clean-consumer verification passed in [run #724](https://github.com/TrentBest/FSM_UserIO/actions/runs/47757934368), and Sith Policy passed in [run #317](https://github.com/TrentBest/FSM_UserIO/actions/runs/47757934345).
+The current development head is [`91f874ed222ab6ee53b246e9e3eafec3bfbb272e`](https://github.com/TrentBest/FSM_UserIO/commit/91f874ed222ab6ee53b246e9e3eafec3bfbb272e). Exact-head [Build/test/package run #727](https://github.com/TrentBest/FSM_UserIO/actions/runs/48000076332), [Windows audio adapter run #45](https://github.com/TrentBest/FSM_UserIO/actions/runs/48000076325), and [Sith Policy run #321](https://github.com/TrentBest/FSM_UserIO/actions/runs/48000076357) all succeeded. The Windows run built the Windows sample and passed deterministic fake-backed adapter tests, including the new factory-failure, `StartRecording()` failure/cleanup, and injected endpoint-failure/recovery cases. The build workflow's NuGet publish job was skipped.
 
-The previously recorded Windows adapter verification was [run #43](https://github.com/TrentBest/FSM_UserIO/actions/runs/47264679299) against the earlier adapter-test baseline [`7457845d4838a97c8c60d626c3451c383312aa75`](https://github.com/TrentBest/FSM_UserIO/commit/7457845d4838a97c8c60d626c3451c383312aa75). The current development history adds deterministic concurrency/timeout/re-entrancy test cases after that baseline; an exact-head Windows run for the expanded test suite still needs to be recorded. The workflow's push and pull-request path filters include `tests/FSM_UserIO.WindowsAudio.Tests/**`.
-
-NuGet publication was skipped. The Windows workflow runs on a hosted Windows runner, but its adapter tests inject a fake capture implementation. Even a successful current Windows run would establish deterministic lifecycle evidence only; it would **not** establish that WASAPI has captured real playback from a physical Windows endpoint.
+NuGet publication was skipped. The Windows workflow runs on a hosted Windows runner, but its adapter tests inject a fake capture implementation. The successful exact-head run establishes deterministic lifecycle evidence only; it does **not** establish that WASAPI has captured real playback from a physical Windows endpoint.
 
 ### Remaining limitations
 
