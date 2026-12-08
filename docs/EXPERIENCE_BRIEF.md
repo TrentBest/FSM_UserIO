@@ -5,7 +5,7 @@
 
 **Coordinator:** StoryBuilder  
 **Technical authority:** FSM_UserIO  
-**Status:** Owner-directed coordination; the foundational contracts, Signal Frontier, Interaction Observatory, Fourfold Signal game, BLACKOUT PROTOCOL first-person WebGL field and semantic-envelope inspector, and development-source consumer sample are implemented on `development`. At candidate revision `cb10c56c8dfc74e91f9f2804398cee45037c01ae`, core build/test/package [#47754760755](https://github.com/TrentBest/FSM_UserIO/actions/runs/47754760755) and Sith Policy [#47754760791](https://github.com/TrentBest/FSM_UserIO/actions/runs/47754760791) passed; Pages artifact build and validation [#47754761030](https://github.com/TrentBest/FSM_UserIO/actions/runs/47754761030) passed and deployment is queued. Browser acceptance and real-device verification remain separate gates.
+**Status:** Owner-directed coordination; the foundational contracts, Signal Frontier, Interaction Observatory, Fourfold Signal game, BLACKOUT PROTOCOL first-person WebGL field and semantic-envelope inspector, and development-source consumer sample are implemented on `development`. Current development revision: [`eefde6535a1fca8c7e9b82320fae452822edbe25`](https://github.com/TrentBest/FSM_UserIO/commit/eefde6535a1fca8c7e9b82320fae452822edbe25). Exact-head core build/test/package/clean-consumer verification [#724](https://github.com/TrentBest/FSM_UserIO/actions/runs/47757934368), Sith Policy [#317](https://github.com/TrentBest/FSM_UserIO/actions/runs/47757934345), and Pages artifact validation/deployment [#183](https://github.com/TrentBest/FSM_UserIO/actions/runs/47757934782) succeeded. The site is published at the primary destination. Exact-head Windows adapter CI and real-device verification remain separate gates; browser acceptance remains open.
 
 ## Identity
 
@@ -141,9 +141,10 @@ The destination is a technical instrument in the shared Workshop universe, not a
 - [x] A playable source-to-semantic sequence exhibit is implemented in `docs/demos/fourfold-signal.html`; Pages artifact #134 validated the exhibit presence and all three inline scripts; browser acceptance remains pending.
 - [x] The development-source consumer sample is compiled and exercised against both the source project and generated CI package by core run #672; keyboard and voice-transcript fixtures converge on the same intent, and host feedback is produced without executing an operation.
 - [ ] Skip, Replay, sound-off, reduced-motion, keyboard, and touch behavior are verified.
-- [x] Core build/test/package run [#672](https://github.com/TrentBest/FSM_UserIO/actions/runs/47744667601) passed on the exact candidate head `52168088f62897d3d3f8e032648caf1ddcae5f86`; Windows adapter fake-source run #44 passed and adapter source/tests remain unchanged since.
+- [x] Core build/test/package/clean-consumer run [#724](https://github.com/TrentBest/FSM_UserIO/actions/runs/47757934368) passed on exact development head `eefde6535a1fca8c7e9b82320fae452822edbe25`.
+- [ ] Exact-head Windows adapter CI remains to be recorded after the latest deterministic test additions; the Windows workflow includes the adapter test project in its push/PR path filters.
 - [ ] Real-device Windows loopback verification remains open.
-- [x] Pages build and deployment run [#134](https://github.com/TrentBest/FSM_UserIO/actions/runs/47744668016) passed on the exact candidate head; the Signal Frontier is now published to the development Pages site.
+- [x] Pages build and deployment run [#183](https://github.com/TrentBest/FSM_UserIO/actions/runs/47757934782) passed on exact development head `eefde6535a1fca8c7e9b82320fae452822edbe25`; BLACKOUT PROTOCOL is published at the primary Pages destination.
 - [x] Owner authorized iterative development-branch Pages publication after successful artifact validation; NuGet publication remains separately gated.
 
 ## BLACKOUT PROTOCOL — first-person field experience
