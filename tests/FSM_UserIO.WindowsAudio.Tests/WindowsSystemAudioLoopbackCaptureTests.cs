@@ -23,6 +23,56 @@ public sealed class WindowsSystemAudioLoopbackCaptureTests
     }
 
     [Fact]
+    public void Start_factory_failure_reports_failed_without_creating_a_session()
+    {
+        using var adapter = new WindowsSystemAudioLoopbackCapture(null,
+            _ => throw new InvalidOperationException("factory failure"));
+
+        Assert.Throws<InvalidOperationException>(() => adapter.Start());
+
+        Assert.Equal(AudioCaptureSourceState.Failed, adapter.Status.State);
+        Assert.Equal("capture-start-failed", adapter.Status.ErrorCode);
+    }
+
+    [Fact]
+    public void Start_recording_failure_releases_created_capture_and_reports_failed()
+    {
+        var fake = new FakeCapture { StartException = new InvalidOperationException("start failure") };
+        using var adapter = new WindowsSystemAudioLoopbackCapture(null, _ => fake);
+
+        Assert.Throws<InvalidOperationException>(() => adapter.Start());
+
+        Assert.Equal(1, fake.StartCount);
+        Assert.Equal(1, fake.DisposeCount);
+        Assert.Equal(AudioCaptureSourceState.Failed, adapter.Status.State);
+        Assert.Equal("capture-start-failed", adapter.Status.ErrorCode);
+    }
+
+    [Fact]
+    public void Recording_stopped_with_exception_reports_failed_and_allows_recovery()
+    {
+        var captures = new List<FakeCapture>();
+        using var adapter = new WindowsSystemAudioLoopbackCapture(null, _ =>
+        {
+            var capture = new FakeCapture();
+            captures.Add(capture);
+            return capture;
+        });
+
+        adapter.Start();
+        captures[0].RaiseStopped(new InvalidOperationException("endpoint removed"));
+
+        Assert.Equal(AudioCaptureSourceState.Failed, adapter.Status.State);
+        Assert.Equal("capture-failed", adapter.Status.ErrorCode);
+
+        adapter.Start();
+
+        Assert.Equal(2, captures.Count);
+        Assert.Equal(AudioCaptureSourceState.Capturing, adapter.Status.State);
+        adapter.Stop();
+    }
+
+    [Fact]
     public void Start_does_not_overwrite_a_stop_that_occurs_during_start()
     {
         var fake = new FakeCapture { StopOnStart = true };
@@ -207,12 +257,15 @@ public sealed class WindowsSystemAudioLoopbackCaptureTests
         public int DisposeCount { get; private set; }
         public bool RaiseStoppedOnStop { get; set; } = true;
         public bool StopOnStart { get; set; }
+        public Exception? StartException { get; set; }
         public event EventHandler<WaveInEventArgs>? DataAvailable;
         public event EventHandler<StoppedEventArgs>? RecordingStopped;
 
         public void StartRecording()
         {
             StartCount++;
+            if (StartException is not null)
+                throw StartException;
             if (StopOnStart)
                 RaiseStopped();
         }
@@ -229,8 +282,10 @@ public sealed class WindowsSystemAudioLoopbackCaptureTests
             DataAvailable?.Invoke(this, new WaveInEventArgs(buffer, buffer.Length));
         }
 
-        public void RaiseStopped() =>
-            RecordingStopped?.Invoke(this, new StoppedEventArgs(null));
+        public void RaiseStopped() => RaiseStopped(null);
+
+        public void RaiseStopped(Exception? exception) =>
+            RecordingStopped?.Invoke(this, new StoppedEventArgs(exception));
 
         public void Dispose() => DisposeCount++;
     }
