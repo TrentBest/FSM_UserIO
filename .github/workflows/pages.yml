@@ -124,6 +124,11 @@ jobs:
           grep -F "Interaction Observatory" _site/interaction-observatory.html
           grep -F "Replay opening" _site/interaction-observatory.html
           grep -F "NO NETWORK REQUESTS" _site/interaction-observatory.html
+          grep -F "Build an interaction of your own" _site/interaction-observatory.html
+          grep -F "Download Program.cs" _site/interaction-observatory.html
+          grep -F "function buildStarter" _site/interaction-observatory.html
+          grep -F "UserIO carried the interaction; the host must decide what happens next." _site/interaction-observatory.html
+          grep -F "DEVELOPMENT-SOURCE CONTRACTS" _site/interaction-observatory.html
           grep -F "interaction-observatory.html" _site/index.html
           grep -F "demos/blackout-protocol.html" _site/index.html
           grep -F "BLACKOUT PROTOCOL" _site/demos/blackout-protocol.html
