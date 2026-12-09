@@ -117,6 +117,16 @@ select{width:100%;background:#071722;border:1px solid #365466;padding:11px 12px;
 @media(max-width:900px){.pipeline{grid-template-columns:repeat(3,1fr)}.stage:nth-child(3){border-right:0}.stage:nth-child(-n+3){border-bottom:1px solid #ffffff17}.stage:nth-child(3) .flow-arrow{display:none}.console-grid{grid-template-columns:1fr}.evidence{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.shell{width:calc(100% - 22px)}header{height:auto;min-height:62px;padding:12px 0;align-items:flex-start;flex-direction:column}.hero{padding:38px 0 20px;grid-template-columns:1fr}.hero-meta{display:none}.briefing{grid-template-columns:1fr;padding:17px}.briefing-actions button{flex:1}.section-head{display:block}.section-head p{margin-top:8px}.pipeline{grid-template-columns:repeat(2,1fr)}.stage{min-height:140px;border-bottom:1px solid #ffffff17}.stage:nth-child(odd){border-right:1px solid #ffffff17}.stage:nth-child(even){border-right:0}.stage:nth-child(3){border-right:1px solid #ffffff17}.stage:nth-child(3) .flow-arrow{display:block}.stage:nth-child(even) .flow-arrow{display:none}.detail{grid-template-columns:1fr}.detail-copy{border-right:0;border-bottom:1px solid #ffffff18}.audio-grid{grid-template-columns:1fr}.readout{grid-template-columns:1fr 1fr}.evidence{grid-template-columns:1fr 1fr}.footer{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+.creator-grid{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr);gap:14px}
+.creator-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.creator-field{min-width:0}.creator-field.full{grid-column:1/-1}
+.creator-input{width:100%;margin:0;background:#071722;border:1px solid #365466;padding:11px 12px;color:var(--ink);font:12px var(--mono)}
+.creator-output{width:100%;min-height:330px;resize:vertical;background:#050d14;border:1px solid #294353;padding:14px;color:#b6d0da;font:10px/1.8 var(--mono);tab-size:4}
+.creator-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.creator-note{border-left:2px solid var(--gold);background:#f4d18a0d;padding:11px 13px;color:#c5d2d5;font-size:.7rem;line-height:1.7;margin-top:13px}
+.creator-status{min-height:1.5em;color:var(--mint);font:9px var(--mono);margin-top:10px}
+@media(max-width:850px){.creator-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.creator-fields{grid-template-columns:1fr}.creator-field.full{grid-column:auto}}
 </style>
 </head>
 <body>
@@ -124,7 +134,7 @@ select{width:100%;background:#071722;border:1px solid #365466;padding:11px 12px;
 <header>
 <a class="brand" href="./" aria-label="FSM_UserIO home"><span class="sigil"></span> FSM_UserIO / Interaction Observatory</a>
 <nav aria-label="Observatory views">
-<button type="button" data-view="pipeline" aria-pressed="true">Boundary</button><button type="button" data-view="console" aria-pressed="false">Interaction console</button><button type="button" data-view="audio" aria-pressed="false">Audio lifecycle</button><button type="button" data-view="evidence" aria-pressed="false">Evidence</button><a href="demos/fourfold-signal.html">Fourfold Signal ↗</a><a href="https://trentbest.github.io/StoryBuilder/">StoryBuilder ↗</a><button id="replay-opening" type="button">Replay opening ↻</button>
+<button type="button" data-view="pipeline" aria-pressed="true">Boundary</button><button type="button" data-view="console" aria-pressed="false">Interaction console</button><button type="button" data-view="creator" aria-pressed="false">Create an interaction</button><button type="button" data-view="audio" aria-pressed="false">Audio lifecycle</button><button type="button" data-view="evidence" aria-pressed="false">Evidence</button><a href="demos/fourfold-signal.html">Fourfold Signal ↗</a><a href="https://trentbest.github.io/StoryBuilder/">StoryBuilder ↗</a><button id="replay-opening" type="button">Replay opening ↻</button>
 </nav>
 </header>
 
@@ -226,6 +236,26 @@ select{width:100%;background:#071722;border:1px solid #365466;padding:11px 12px;
 </div>
 </section>
 
+<section id="creator" hidden aria-labelledby="creator-title">
+<div class="section-head"><div><div class="kicker">03 / TAKE THE SIGNAL WITH YOU</div><h2 id="creator-title">Build an interaction of your own.</h2></div>
+<p>Choose a capability and describe the signal you want your application to understand. The instrument generates a C# starter you can take into your own project.</p></div>
+<div class="creator-grid"><div class="panel"><div class="panel-head"><strong>Define your semantic signal</strong><span>YOUR VOCABULARY · YOUR DESIGN</span></div><div class="panel-body">
+<div class="creator-fields">
+<div class="creator-field"><label class="field-label" for="creator-intent">Application intent</label><input class="creator-input" id="creator-intent" value="open.airlock" maxlength="80" autocomplete="off"></div>
+<div class="creator-field"><label class="field-label" for="creator-capability">Form capability</label><input class="creator-input" id="creator-capability" value="manual-control" maxlength="80" autocomplete="off"></div>
+<div class="creator-field"><label class="field-label" for="creator-mode">Capability mode</label><select class="creator-input" id="creator-mode"><option>Observe</option><option>Express</option><option selected>Act</option></select></div>
+<div class="creator-field"><label class="field-label" for="creator-source">Source label</label><input class="creator-input" id="creator-source" value="workshop-console" maxlength="80" autocomplete="off"></div>
+<div class="creator-field"><label class="field-label" for="creator-observation">Observation name</label><input class="creator-input" id="creator-observation" value="switch.activated" maxlength="80" autocomplete="off"></div>
+<div class="creator-field"><label class="field-label" for="creator-expression">Expression / proposal</label><input class="creator-input" id="creator-expression" value="request.open-airlock" maxlength="80" autocomplete="off"></div>
+</div>
+<div class="creator-note">Design rule: the capability describes what a form can do; it does not grant permission. Your host still owns interpretation, validation, authorization, and execution.</div>
+<div class="creator-actions"><button type="button" class="primary" id="creator-regenerate">Regenerate starter ↻</button><button type="button" id="creator-reset">Restore example</button></div>
+<div class="creator-status" id="creator-status" role="status" aria-live="polite">Starter generated locally. Nothing has been sent anywhere.</div></div></div>
+<div class="panel"><div class="panel-head"><strong>Your C# starter</strong><span>DEVELOPMENT-SOURCE CONTRACTS</span></div><div class="panel-body">
+<textarea class="creator-output" id="starter-output" readonly spellcheck="false" aria-label="Generated C sharp source starter"></textarea>
+<div class="creator-actions"><button type="button" class="primary" id="creator-copy">Copy C# starter</button><button type="button" id="creator-download">Download Program.cs</button></div>
+<div class="creator-note">This is a source scaffold, not browser-executed code. It targets the expanded <code>development</code> contracts. The published NuGet <code>0.1.0-alpha.1</code> package contains only <code>SemanticIntent</code>; these additional types are not in that package.</div>
+</div></div></div></section>
 <section id="audio" hidden>
 <div class="section-head">
 <div><div class="kicker">03 / SOURCE LIFECYCLE</div><h2>Two sources. Independent outcomes.</h2></div>
@@ -315,7 +345,7 @@ document.getElementById("skip").addEventListener("click",finishBriefing);
 document.getElementById("replay").addEventListener("click",startBriefing);
 document.getElementById("replay-opening").addEventListener("click",()=>{startBriefing();briefing.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});});
 const viewButtons=[...document.querySelectorAll("[data-view]")];
-function showView(id){["pipeline","console","audio","evidence"].forEach(view=>{document.getElementById(view).hidden=view!==id;});viewButtons.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.view===id)));}
+function showView(id){["pipeline","console","creator","audio","evidence"].forEach(view=>{document.getElementById(view).hidden=view!==id;});viewButtons.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.view===id)));}
 viewButtons.forEach(button=>button.addEventListener("click",()=>showView(button.dataset.view)));
 showView("pipeline");
 startBriefing();
@@ -388,6 +418,41 @@ document.getElementById("reset").addEventListener("click",()=>{
 document.getElementById("source").addEventListener("change",e=>document.getElementById("source-label").textContent=sourceNames[e.target.value]);
 document.getElementById("capability").addEventListener("change",e=>document.getElementById("capability-mode").textContent=e.target.value);
 
+const creatorDefaults={intent:"open.airlock",capability:"manual-control",mode:"Act",source:"workshop-console",observation:"switch.activated",expression:"request.open-airlock"};
+const creatorIds={intent:"creator-intent",capability:"creator-capability",mode:"creator-mode",source:"creator-source",observation:"creator-observation",expression:"creator-expression"};
+const csharp=value=>JSON.stringify(value);
+function buildStarter(){
+ const values={};for(const [key,id] of Object.entries(creatorIds)){values[key]=document.getElementById(id).value;}
+ const missing=Object.entries(values).filter(([key,value])=>key!=="mode"&&!value.trim());
+ const status=document.getElementById("creator-status"),output=document.getElementById("starter-output");
+ if(missing.length){output.value="// Complete every field to generate your starter.";status.textContent="A required field is empty.";return false;}
+ const code=[
+  "// Generated locally by the FSM_UserIO Interaction Observatory.",
+  "// This demonstrates value construction; the host still owns policy and execution.",
+  "using System;",
+  "using TheSingularityWorkshop.FSM_UserIO;",
+  "",
+  "var capability = new InteractionCapability("+csharp(values.capability)+", InteractionMode."+values.mode+");",
+  "var observation = new SemanticObservation("+csharp(values.observation)+", DateTimeOffset.UtcNow, Source: "+csharp(values.source)+");",
+  "var expression = new SemanticExpression("+csharp(values.expression)+", DateTimeOffset.UtcNow, Source: "+csharp(values.source)+");",
+  "var intent = new SemanticIntent("+csharp(values.intent)+");",
+  "var context = new InteractionContext(Guid.NewGuid());",
+  "var interaction = new SemanticInteraction(intent, context, observation, expression);",
+  "",
+  'Console.WriteLine($"Capability: {capability.Name} ({capability.Mode})");',
+  'Console.WriteLine($"Intent: {interaction.Intent.Name}");',
+  'Console.WriteLine($"Correlation: {interaction.Context.CorrelationId}");',
+  'Console.WriteLine("UserIO carried the interaction; the host must decide what happens next.");',
+  ""
+ ].join("\n");
+ output.value=code;status.textContent="Starter refreshed locally. No network request or application action occurred.";return true;
+}
+for(const id of Object.values(creatorIds)){document.getElementById(id).addEventListener("input",buildStarter);document.getElementById(id).addEventListener("change",buildStarter);}
+document.getElementById("creator-regenerate").addEventListener("click",buildStarter);
+document.getElementById("creator-reset").addEventListener("click",()=>{for(const [key,id] of Object.entries(creatorIds)){document.getElementById(id).value=creatorDefaults[key];}buildStarter();});
+document.getElementById("creator-copy").addEventListener("click",async()=>{const output=document.getElementById("starter-output");if(!buildStarter())return;try{await navigator.clipboard.writeText(output.value);document.getElementById("creator-status").textContent="C# starter copied to clipboard.";}catch{output.focus();output.select();document.getElementById("creator-status").textContent="Clipboard unavailable here; source selected. Copy it with Ctrl+C / Cmd+C.";}});
+document.getElementById("creator-download").addEventListener("click",()=>{if(!buildStarter())return;const blob=new Blob([document.getElementById("starter-output").value],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download="Program.cs";document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);document.getElementById("creator-status").textContent="Program.cs downloaded to your device.";});
+buildStarter();
 const audioStates={mic:"NotRequested",system:"NotRequested"};
 const allowed={
  NotRequested:["RequestPending","Unsupported"],
