@@ -92,6 +92,12 @@ The initial repository set includes FSM_API, GUI, ProtocolAi, GrammarAi, FSM_COS
 
 The [Interaction Observatory](interaction-observatory.html) remains the deeper inspection instrument: a five-beat silent opening with Skip, Replay, and reduced-motion summary, followed by Observe/Express/Act capability selection, an inspectable semantic pipeline, local host-policy/feedback trace, and independent microphone/system-audio state simulators. It is a browser teaching instrument, not the .NET runtime or a real device-capture path.
 
+### Visitor creation workshop
+
+The Observatory now includes a **Build an interaction of your own** instrument. Visitors can name an application intent, describe a form capability, select Observe / Express / Act, and define source-neutral observation and expression labels. The page generates a C# starter that constructs the corresponding `InteractionCapability`, `SemanticObservation`, `SemanticExpression`, `SemanticIntent`, `InteractionContext`, and `SemanticInteraction` values. Visitors can copy the source or download it as `Program.cs`.
+
+This is a genuine take-away creation step, not browser-side compilation or execution. The generated starter targets the expanded `development` source contracts; the published NuGet `0.1.0-alpha.1` package still contains only `SemanticIntent`. The host remains responsible for interpreting, validating, authorizing, and executing any application action. The Pages artifact validates the creator controls and generated-source function, while a separate visitor/browser acceptance pass remains necessary for clipboard and download behavior.
+
 ## Playable exhibit: The Fourfold Signal
 
 [The Fourfold Signal](demos/fourfold-signal.html) is a self-contained, local Simon-style sequence game wrapped in a small alien origin myth. A four-light toy falls through a micro-wormhole; its first successful imitator becomes a ruler, and the pattern becomes the foundation of an absurdly elaborate civilization. The visitor watches a sequence, repeats it, and receives one additional signal after each successful round. Four named houses—Ember, Tide, Grove, and Sun—give the colors cultural meaning without making color the only cue.
