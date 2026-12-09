@@ -347,7 +347,9 @@ document.getElementById("replay-opening").addEventListener("click",()=>{startBri
 const viewButtons=[...document.querySelectorAll("[data-view]")];
 function showView(id){["pipeline","console","creator","audio","evidence"].forEach(view=>{document.getElementById(view).hidden=view!==id;});viewButtons.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.view===id)));}
 viewButtons.forEach(button=>button.addEventListener("click",()=>showView(button.dataset.view)));
-showView("pipeline");
+const requestedView=location.hash==="#creator"?"creator":"pipeline";
+showView(requestedView);
+if(requestedView==="creator"){document.getElementById("creator").scrollIntoView({behavior:"auto",block:"start"});}
 startBriefing();
 
 const stages=[
