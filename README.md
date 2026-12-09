@@ -31,6 +31,8 @@ Keep routine changes on `development`. Promotion to `master`, package publicatio
 
 **[Create your own interaction](https://trentbest.github.io/FSM_UserIO/interaction-observatory.html#creator)** — compose a capability, observation, expression, and intent, then take away a generated C# starter (development-source scaffold).
 
+**[Compile-verified starter sample](samples/InteractionCreatorStarter/README.md)** — the default visitor-generated source compiled and ran against the development project in CI.
+
 **[StoryBuilder experience brief](docs/EXPERIENCE_BRIEF.md)** — the repository's role in the shared Workshop visitor journey, technical truth, and proposed Interaction Threshold scene
 
 **[Gallery](docs/GALLERY.md)** — semantic maps, contract examples, and proposed executable traces
