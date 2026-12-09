@@ -100,6 +100,19 @@ jobs:
           fi
           printf '%s\n' "$actual"
 
+      - name: Build and exercise the visitor-generated interaction starter
+        shell: bash
+        run: |
+          set -euo pipefail
+          project="samples/InteractionCreatorStarter/InteractionCreatorStarter.csproj"
+          dotnet restore "$project"
+          dotnet build "$project" --configuration Release --no-restore
+          actual="$(dotnet run --project "$project" --configuration Release --no-build)"
+          grep -Fxq "Capability: manual-control (Act)" <<< "$actual"
+          grep -Fxq "Intent: open.airlock" <<< "$actual"
+          grep -Fxq "UserIO carried the interaction; the host must decide what happens next." <<< "$actual"
+          printf '%s\\n' "$actual"
+
       - name: Build and exercise development-source semantic interaction sample
         shell: bash
         run: |
