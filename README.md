@@ -29,6 +29,8 @@ Keep routine changes on `development`. Promotion to `master`, package publicatio
 
 **[Enter BLACKOUT PROTOCOL](https://trentbest.github.io/FSM_UserIO/demos/blackout-protocol.html)** — a cinematic WebGL first-person field experience for exploring semantic interaction, alternate input sources, and host authority (browser teaching model).
 
+**[Create your own interaction](https://trentbest.github.io/FSM_UserIO/interaction-observatory.html#creator)** — compose a capability, observation, expression, and intent, then take away a generated C# starter (development-source scaffold).
+
 **[StoryBuilder experience brief](docs/EXPERIENCE_BRIEF.md)** — the repository's role in the shared Workshop visitor journey, technical truth, and proposed Interaction Threshold scene
 
 **[Gallery](docs/GALLERY.md)** — semantic maps, contract examples, and proposed executable traces
