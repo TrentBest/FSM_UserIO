@@ -132,6 +132,7 @@ jobs:
           grep -F "interaction-observatory.html" _site/index.html
           grep -F "demos/blackout-protocol.html" _site/index.html
           grep -F "BLACKOUT PROTOCOL" _site/demos/blackout-protocol.html
+          grep -F "interaction-observatory.html#creator" _site/demos/blackout-protocol.html
           grep -F "WASD" _site/demos/blackout-protocol.html
           grep -F "LOCAL TEACHING MODEL" _site/demos/blackout-protocol.html
           grep -F "Skip / Explore now" _site/demos/blackout-protocol.html
