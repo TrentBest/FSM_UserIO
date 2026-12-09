@@ -130,6 +130,8 @@ jobs:
           grep -F 'location.hash==="#creator"' _site/interaction-observatory.html
           grep -F "UserIO carried the interaction; the host must decide what happens next." _site/interaction-observatory.html
           grep -F "DEVELOPMENT-SOURCE CONTRACTS" _site/interaction-observatory.html
+          test -s samples/InteractionCreatorStarter/Program.cs
+          grep -F "Generated from the FSM_UserIO Interaction Observatory" samples/InteractionCreatorStarter/Program.cs
           grep -F "interaction-observatory.html" _site/index.html
           grep -F "demos/blackout-protocol.html" _site/index.html
           grep -F "BLACKOUT PROTOCOL" _site/demos/blackout-protocol.html
