@@ -127,6 +127,7 @@ jobs:
           grep -F "Build an interaction of your own" _site/interaction-observatory.html
           grep -F "Download Program.cs" _site/interaction-observatory.html
           grep -F "function buildStarter" _site/interaction-observatory.html
+          grep -F 'location.hash==="#creator"' _site/interaction-observatory.html
           grep -F "UserIO carried the interaction; the host must decide what happens next." _site/interaction-observatory.html
           grep -F "DEVELOPMENT-SOURCE CONTRACTS" _site/interaction-observatory.html
           grep -F "interaction-observatory.html" _site/index.html
