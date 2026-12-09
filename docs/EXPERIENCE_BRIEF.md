@@ -54,7 +54,7 @@ The published NuGet `0.1.0-alpha.1` package contains only the original `Semantic
 
 ## Primary entrance: BLACKOUT PROTOCOL
 
-**Navigation model:** First-person field experience. The visitor enters Habitat 07 through the five-beat cinematic opening, activates three relays, opens the green bulkhead, and physically walks into the Repository Projection Chamber. This is the primary Pages entrance, not a conventional scrolling documentation page.
+**Navigation model:** First-person field experience. The visitor enters Habitat 07 through the five-beat cinematic opening, activates three relays, opens the green bulkhead, and physically walks into the Repository Projection Chamber. This is the primary Pages entrance, not a conventional scrolling documentation page. The field's persistent top navigation also exposes a direct **Create** route to the Observatory's visitor workshop, so creation is reachable without completing the mission.
 
 **Premise:** FSM_UserIO is the interaction threshold between a person's source-specific action and application-owned meaning. The visitor experiences that boundary through simple, understandable actions: activate the relays, open the door, approach a repository package, and inspect its relationship with the semantic interaction domain.
 
