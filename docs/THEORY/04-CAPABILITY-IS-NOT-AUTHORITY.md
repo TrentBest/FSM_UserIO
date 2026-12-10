@@ -178,7 +178,7 @@ The answer to each question is no: each is a separate responsibility. The host e
 
 ---
 
-**Next:** [05 — Protocol Identity, Grammar, and Application Meaning](README.md#chapters) will separate deterministic symbol identity and structural grammar from application meaning and authority.
+**Next:** [05 — Protocol Identity, Grammar, and Application Meaning](05-PROTOCOL-IDENTITY-GRAMMAR-MEANING.md) will separate deterministic symbol identity and structural grammar from application meaning and authority.
 
 ---
 
