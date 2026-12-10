@@ -135,7 +135,7 @@ jobs:
           grep -F "demos/source-convergence.html" _site/interaction-observatory.html
           grep -F "One meaning." _site/demos/source-convergence.html
           grep -F "SAME INTENT ≠ SAME EVENT" _site/demos/source-convergence.html
-          grep -F "Correlation is not deduplication" _site/demos/source-convergence.html
+          grep -F "CORRELATION IS NOT DEDUPLICATION" _site/demos/source-convergence.html
           grep -F "function emit(sourceKey)" _site/demos/source-convergence.html
           grep -F "Interaction.cs" _site/demos/source-convergence.html
           test -s samples/InteractionCreatorStarter/Program.cs
