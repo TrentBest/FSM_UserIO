@@ -24,8 +24,8 @@ The core should remain usable by any computational environment capable of produc
 | GUI | Presents and mediates human-facing interaction with datum |
 | Domain | Owns datum and domain meaning |
 | Host | Applies policy, authorization, validation, and delegates execution to the owning runtime |
-| Foundry / Hub host | Owns the authoritative Hub workflow execution pipeline and run state |
-| FSM_COS | Composes runtime capabilities; it is not a substitute for Foundry's Hub workflow lifecycle |
+| FSM_Execution / Hub host | Owns the authoritative Hub workflow execution pipeline and run state |
+| FSM_COS | Composes runtime capabilities; it is not a substitute for FSM_Execution's Hub workflow lifecycle |
 | Platform / renderer | Provides native manifestation |
 
 ## Explore the architecture\n\nThe [Signal Frontier](signal-frontier.html) presents this responsibility model as a selectable orbital map. It is a browser-side explanation of the documented architecture, not a live trace of runtime execution.\n\n## The architectural flow
@@ -61,7 +61,7 @@ The core should remain usable by any computational environment capable of produc
               policy / authorization
                          |
                          v
-              Foundry / Hub workflow run
+              FSM_Execution / Hub workflow run
                          |
                          v
                     computation
@@ -89,13 +89,13 @@ platform / source adapters
        host policy
           |
           v
-  Foundry / Hub workflow
+  FSM_Execution / Hub workflow
           |
           v
        execution
 ```
 
-The platform-neutral core project (`TheSingularityWorkshop.FSM_UserIO.csproj`) has **no runtime package dependencies**. That is intentional: ProtocolAi, GUI, FSM_COS, and Foundry may consume or associate with UserIO concepts without the core depending upward on them. Foundry owns Hub workflow execution; GUI is optional.
+The platform-neutral core project (`TheSingularityWorkshop.FSM_UserIO.csproj`) has **no runtime package dependencies**. That is intentional: ProtocolAi, GUI, FSM_COS, and FSM_Execution may consume or associate with UserIO concepts without the core depending upward on them. FSM_Execution owns Hub workflow execution; GUI is optional.
 
 The repository also contains an explicitly separate Windows adapter project, `src/FSM_UserIO.WindowsAudio`. It targets `net10.0-windows` and references NAudio 2.2.1 to implement WASAPI system-audio loopback. That dependency belongs to the adapter only; it does not enter the platform-neutral core project or its NuGet dependency graph. The adapter has a dedicated Windows CI workflow and deterministic fake-capture tests.
 
@@ -229,7 +229,7 @@ Only the host/application execution boundary decides what actually happens.
 
 FSM_UserIO does not own:
 
-- Hub workflow scheduling, workflow lifecycle, or run state (Foundry owns that pipeline);
+- Hub workflow scheduling, workflow lifecycle, or run state (FSM_Execution owns that pipeline);
 - the actor/form;
 - physical devices;
 - device discovery;
