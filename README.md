@@ -39,7 +39,7 @@ Keep routine changes on `development`. Promotion to `master`, package publicatio
 
 **[Start here: onboarding](docs/ONBOARDING.md)** — install the published package, run a working consumer, and distinguish released APIs from development-only contracts
 
-**[Theory learning path](docs/THEORY/README.md)** — progressive chapters connecting semantic-interaction theory to source, tests, and implementation limits
+**[Theory learning path](docs/THEORY/README.md)** — eight progressive chapters from semantic interaction fundamentals through a compiled source-to-host walkthrough, with evidence and limits
 
 **[Audio Capture Lab](docs/demos/audio-capture-lab.html)** — interactive browser prototype for microphone/system-audio permissions, the green → magenta countdown → red recording border, capture, playback, and download. Requires HTTPS or localhost; source availability depends on browser and operating system.
 
