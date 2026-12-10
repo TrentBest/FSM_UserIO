@@ -114,6 +114,7 @@ jobs:
           test -s _site/signal-frontier.html
           test -s _site/interaction-observatory.html
           test -s _site/demos/fourfold-signal.html
+          test -s _site/demos/source-convergence.html
           test -s _site/demos/blackout-protocol.html
           test -s _site/demos/blackout-protocol.experience.json
           test -s _site/build.json
@@ -130,6 +131,13 @@ jobs:
           grep -F 'location.hash==="#creator"' _site/interaction-observatory.html
           grep -F "UserIO carried the interaction; the host must decide what happens next." _site/interaction-observatory.html
           grep -F "DEVELOPMENT-SOURCE CONTRACTS" _site/interaction-observatory.html
+          grep -F "Source Convergence Lab" _site/interaction-observatory.html
+          grep -F "demos/source-convergence.html" _site/interaction-observatory.html
+          grep -F "One meaning." _site/demos/source-convergence.html
+          grep -F "SAME INTENT ≠ SAME EVENT" _site/demos/source-convergence.html
+          grep -F "Correlation is not deduplication" _site/demos/source-convergence.html
+          grep -F "function emit(sourceKey)" _site/demos/source-convergence.html
+          grep -F "Interaction.cs" _site/demos/source-convergence.html
           test -s samples/InteractionCreatorStarter/Program.cs
           grep -F "Generated from the FSM_UserIO Interaction Observatory" samples/InteractionCreatorStarter/Program.cs
           grep -F "interaction-observatory.html" _site/index.html
@@ -164,6 +172,7 @@ jobs:
               ("signal-frontier", Path("_site/signal-frontier.html")),
               ("interaction-observatory", Path("_site/interaction-observatory.html")),
               ("fourfold-signal", Path("_site/demos/fourfold-signal.html")),
+              ("source-convergence", Path("_site/demos/source-convergence.html")),
               ("blackout-protocol", Path("_site/demos/blackout-protocol.html")),
           ):
               html = path.read_text(encoding="utf-8")
