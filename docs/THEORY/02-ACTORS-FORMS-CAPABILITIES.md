@@ -160,7 +160,7 @@ The design rule is to model actors and forms where the host needs them, describe
 
 ---
 
-**Next:** [03 — Observation, Expression, Interpretation, and Intent](README.md#chapters) will separate what a source reports from what an application decides it means.
+**Next:** [03 — Observation, Expression, Interpretation, and Intent](03-OBSERVATION-EXPRESSION-INTERPRETATION-INTENT.md) will separate what a source reports from what an application decides it means.
 
 ---
 
