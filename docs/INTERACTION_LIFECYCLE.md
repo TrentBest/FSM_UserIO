@@ -38,8 +38,8 @@ The `development` source implements `SemanticIntent`, the `SemanticInteraction` 
 | Semantic intent | What application-owned interaction is being identified? | Application vocabulary, carried by UserIO |
 | Protocol identity | Which application-defined symbol is associated with it? | Application / protocol; UserIO only carries an optional numeric value |
 | Validation and authorization | Is this interaction valid and permitted now? | Host / application |
-| Workflow lifecycle | Which workflow is running, what state is it in, and how is it coordinated? | Foundry / Hub host |
-| Execution | What state change or operation actually occurs? | Host / runtime selected by Foundry / application policy |
+| Workflow lifecycle | Which workflow is running, what state is it in, and how is it coordinated? | FSM_Execution / Hub host |
+| Execution | What state change or operation actually occurs? | Host / runtime selected by FSM_Execution / application policy |
 | Outcome / feedback | What happened, and what should the participant be told? | Host and presentation surface |
 
 Do not collapse these into one object simply because a first consumer can represent them with one string.
@@ -133,7 +133,7 @@ For each proposed API addition, identify a real consumer, name the semantic owne
 - **GrammarAi:** can describe structural relationships; structure is not authorization.
 - **GUI:** mediates human-facing presentation and interaction with domain datum.
 - **Host / application:** owns context, domain meaning, validation, authorization, and the decision to execute.
-- **Foundry / Hub host:** owns the authoritative Hub workflow execution pipeline and run state. UserIO must not duplicate workflow scheduling or lifecycle.
+- **FSM_Execution / Hub host:** owns the authoritative Hub workflow execution pipeline and run state. UserIO must not duplicate workflow scheduling or lifecycle.
 - **GUI:** is an optional presentation manifestation when the Hub chooses to present itself; it is not required by UserIO.
 - **FSM_COS:** composes runtime capabilities; it does not need to become a dependency of this semantic core.
 
