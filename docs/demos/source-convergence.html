@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071019">
+<meta name="description" content="A hands-on FSM_UserIO lab: send independent signals from different interaction forms into the same application-owned semantic intent.">
+<title>Source Convergence Lab · FSM_UserIO</title>
+<style>
+:root{color-scheme:dark;--bg:#071019;--panel:#0d1d2a;--panel2:#112838;--line:#294858;--ink:#e9f6fa;--muted:#9ab2bf;--cyan:#72e4ef;--mint:#9aebc5;--gold:#f4d18a;--rose:#ff8fa4;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -18%,#174054 0,transparent 43%),linear-gradient(160deg,#071019,#0a1722 58%,#071019);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+button,select{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button{border:1px solid #3b5d6e;background:#102433;padding:10px 13px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--cyan);background:#153244}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:#17404b;border-color:#5ac7d1;color:#efffff}
+.shell{width:min(1180px,calc(100% - 34px));margin:auto}
+header{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #ffffff20}
+.brand{font:10px var(--mono);letter-spacing:.12em;color:var(--ink);text-transform:uppercase}
+nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:12px}
+.hero{padding:56px 0 32px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(220px,.6fr);gap:30px;align-items:end}
+.kicker{color:var(--cyan);font:10px var(--mono);letter-spacing:.18em;text-transform:uppercase}
+h1{font-size:clamp(2.8rem,7vw,5.7rem);line-height:.91;letter-spacing:-.075em;margin:14px 0 18px;max-width:850px}
+h1 span{color:var(--mint)}
+.hero p{max-width:720px;color:var(--muted);font-size:1.02rem}
+.hero-meta{border-left:1px solid var(--line);padding:12px 0 12px 18px;color:#88a8b8;font:10px/2 var(--mono);letter-spacing:.08em}
+.panel{border:1px solid var(--line);background:linear-gradient(145deg,#0d1d2aee,#08141dee);box-shadow:0 22px 70px #0005}
+.panel-head{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 17px;border-bottom:1px solid #ffffff18}
+.panel-head strong{font-size:.86rem}.panel-head span{font:9px var(--mono);letter-spacing:.12em;color:var(--mint)}
+.panel-body{padding:18px}
+.setup{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.field{display:grid;gap:7px}.field label{color:#9db8c4;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+select{width:100%;padding:11px;background:#071722;border:1px solid #365466}
+.source-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.source{border:1px solid #2c4b5b;background:linear-gradient(160deg,#102635,#0a1722);padding:16px;min-height:190px;display:flex;flex-direction:column;gap:9px}
+.source .glyph{font-size:25px;color:var(--cyan)}
+.source h3{font-size:1rem;margin:0}.source p{font-size:.76rem;color:var(--muted);margin:0;flex:1}
+.source small{font:9px/1.6 var(--mono);color:#8da9b7}
+.source button{width:100%;margin-top:6px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.notice{border-left:2px solid var(--gold);background:#f4d18a0d;padding:12px 14px;color:#c5d2d5;font-size:.76rem;line-height:1.75;margin-top:16px}
+.lab-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:18px}
+.readout{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:12px}
+.readout-card{border:1px solid #284858;background:#091722;padding:11px}
+.readout-card small{display:block;color:#8ba6b4;font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.readout-card b{display:block;color:var(--mint);font:11px var(--mono);margin-top:5px;overflow-wrap:anywhere}
+.event-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.event-list li{border:1px solid #294858;background:#091722;padding:11px 12px;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:start}
+.event-list strong{display:block;font-size:.78rem}.event-list small{display:block;color:#8ba6b4;font:9px/1.6 var(--mono);overflow-wrap:anywhere}
+.status{font:9px var(--mono);color:var(--mint);text-align:right}.status.bad{color:var(--rose)}.status.warn{color:var(--gold)}
+pre,textarea{width:100%;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;background:#050d14;border:1px solid #294353;padding:14px;color:#b6d0da;font:10px/1.8 var(--mono);tab-size:4}
+pre{min-height:180px;max-height:360px;overflow:auto}
+textarea{min-height:180px;resize:vertical}
+.code-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.explain{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 42px}
+.explain article{border-top:1px solid #477082;padding:14px 12px 0}
+.explain b{display:block;color:var(--cyan);font:10px var(--mono);letter-spacing:.1em;margin-bottom:7px}
+.explain p{margin:0;color:var(--muted);font-size:.78rem}
+footer{border-top:1px solid #ffffff20;padding:22px 0 34px;display:flex;justify-content:space-between;gap:15px;color:#7894a3;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+footer a{color:#b3dbe4}
+@media(max-width:850px){.source-grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero-meta{display:none}}
+@media(max-width:620px){.shell{width:calc(100% - 22px)}header{align-items:flex-start;flex-direction:column;padding:14px 0}.hero{padding:38px 0 22px}.setup,.lab-grid{grid-template-columns:1fr}.source-grid{grid-template-columns:1fr 1fr}.explain{grid-template-columns:1fr}footer{flex-direction:column}}
+@media(max-width:390px){.source-grid{grid-template-columns:1fr}.readout{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+<a class="brand" href="../interaction-observatory.html">← FSM_UserIO / Interaction Observatory</a>
+<nav aria-label="Lab navigation"><a href="../blackout-protocol.html">BLACKOUT PROTOCOL</a><a href="../signal-frontier.html">Signal Frontier</a><a href="https://github.com/TrentBest/StoryBuilder/issues/26">StoryBuilder coordination</a></nav>
+</header>
+<section class="hero">
+<div><div class="kicker">FIELD EXPERIMENT 02 · CROSS-MODAL SEMANTICS</div>
+<h1>One meaning.<br><span>Many signals.</span></h1>
+<p>Send the same application-owned intent through different interaction forms. Watch each source contribute its own evidence and correlation context—then see the host make a separate decision for each request.</p></div>
+<div class="hero-meta">SOURCE CONVERGENCE LAB<br>MODE: LOCAL TEACHING MODEL<br>AUTHORITY: HOST APPLICATION<br>NETWORK: DISABLED</div>
+</section>
+<section class="panel" aria-labelledby="composer-title">
+<div class="panel-head"><strong id="composer-title">01 / Configure the semantic destination</strong><span>APPLICATION-OWNED VOCABULARY</span></div>
+<div class="panel-body">
+<div class="setup">
+<div class="field"><label for="intent">Shared semantic intent</label><select id="intent"><option value="beacon.repair">beacon.repair · request beacon repair</option><option value="airlock.open">airlock.open · request airlock access</option><option value="system.status">system.status · inspect system status</option><option value="workflow.pause">workflow.pause · request a pause</option></select></div>
+<div class="field"><label for="policy">Illustrative host response</label><select id="policy"><option value="Accepted">Accepted · continue host validation</option><option value="Rejected">Rejected · deny this request</option><option value="ClarificationRequired">Clarification required · ask the person</option><option value="Failed">Failed · host reports failure</option></select></div>
+</div>
+<div class="kicker" style="margin:8px 0 12px">02 / Emit an independent signal from each form</div>
+<div class="source-grid">
+<article class="source"><div class="glyph" aria-hidden="true">⌨</div><h3>Keyboard</h3><p>A key-down observation becomes an application-owned request.</p><small>keyboard.key-down<br>Source: keyboard-adapter</small><button type="button" data-source="keyboard">Emit keyboard signal ↗</button></article>
+<article class="source"><div class="glyph" aria-hidden="true">◉</div><h3>Touch</h3><p>A target activation expresses the same selected meaning.</p><small>touch.target-activated<br>Source: touch-adapter</small><button type="button" data-source="touch">Tap touch surface ↗</button></article>
+<article class="source"><div class="glyph" aria-hidden="true">〰</div><h3>Voice transcript</h3><p>A transcript fixture proposes the request; no microphone is opened.</p><small>transcript.recognized<br>Source: transcript-fixture</small><button type="button" data-source="voice">Submit transcript ↗</button></article>
+<article class="source"><div class="glyph" aria-hidden="true">◎</div><h3>Access switch</h3><p>A switch activation provides an accessible alternate form.</p><small>switch.activated<br>Source: switch-adapter</small><button type="button" data-source="switch">Activate switch ↗</button></article>
+</div>
+<div class="actions"><button type="button" class="primary" id="emit-all">Run all four signals ↗</button><button type="button" id="clear">Clear experiment ↺</button></div>
+<div class="notice"><strong>Important:</strong> every button emits a separate teaching event. These examples converge only because the application maps each source to the selected intent. FSM_UserIO does not merge, order, deduplicate, authenticate, authorize, or execute them. The voice path is a transcript fixture, not live recognition.</div>
+</div>
+</section>
+<div class="lab-grid">
+<section class="panel" aria-labelledby="trace-title">
+<div class="panel-head"><strong id="trace-title">03 / Independent interaction trace</strong><span id="event-count">0 SIGNALS</span></div>
+<div class="panel-body">
+<div class="readout">
+<div class="readout-card"><small>Shared semantic meaning</small><b id="shared-intent">beacon.repair</b></div>
+<div class="readout-card"><small>Distinct correlation IDs</small><b id="correlation-count">0</b></div>
+</div>
+<ol class="event-list" id="events" aria-live="polite"><li><div><strong>Awaiting first signal</strong><small>Choose one of the four forms above.</small></div><span class="status">IDLE</span></li></ol>
+</div>
+</section>
+<section class="panel" aria-labelledby="record-title">
+<div class="panel-head"><strong id="record-title">04 / Inspect the selected record</strong><span>ILLUSTRATIVE PROJECTION</span></div>
+<div class="panel-body">
+<div class="readout"><div class="readout-card"><small>Host feedback</small><b id="feedback-kind">None</b></div><div class="readout-card"><small>Source</small><b id="selected-source">—</b></div></div>
+<pre id="record" aria-live="polite">No interaction emitted yet.</pre>
+<div class="notice">The projection places the source capability beside a <code>SemanticInteraction</code> envelope and separate host-reported feedback. It is not a promised JSON serializer format or a live .NET object dump.</div>
+</div>
+</section>
+</div>
+<section class="panel" style="margin-top:14px" aria-labelledby="starter-title">
+<div class="panel-head"><strong id="starter-title">05 / Take one signal into C#</strong><span>DEVELOPMENT-SOURCE CONTRACTS</span></div>
+<div class="panel-body">
+<p style="color:var(--muted);font-size:.8rem;margin-top:0">The last selected signal is rendered as a C# construction example using the current development-source value contracts. It does not perform the host decision.</p>
+<textarea id="csharp" readonly spellcheck="false" aria-label="C sharp interaction construction example">// Emit a signal to generate a C# example.</textarea>
+<div class="code-actions"><button type="button" class="primary" id="copy">Copy C# example</button><button type="button" id="download">Download Interaction.cs</button></div>
+<p id="copy-status" role="status" aria-live="polite" style="color:var(--mint);font:9px var(--mono);min-height:1.5em"></p>
+</div>
+</section>
+<div class="explain">
+<article><b>SAME INTENT ≠ SAME EVENT</b><p>Different forms can express the same application vocabulary. Each observation still has its own source and timestamp.</p></article>
+<article><b>CORRELATION IS NOT DEDUPLICATION</b><p>Each envelope has a distinct correlation ID. Ordering, replay, grouping, and deduplication remain application or transport responsibilities.</p></article>
+<article><b>FEEDBACK IS NOT EXECUTION</b><p>The host response is a separate illustrative report. Even “Accepted” does not prove an operation ran or grant future authority.</p></article>
+</div>
+<footer><span>FSM_USERIO · SOURCE CONVERGENCE LAB</span><span><a href="../interaction-observatory.html">Return to Observatory</a> · <a href="https://github.com/TrentBest/FSM_UserIO">Source and tests</a></span></footer>
+</div>
+<script>
+(function(){
+"use strict";
+const sources={
+ keyboard:{label:"Keyboard",source:"keyboard-adapter",observation:"keyboard.key-down",expression:"request.semantic-action",capability:"keyboard-navigation"},
+ touch:{label:"Touch",source:"touch-adapter",observation:"touch.target-activated",expression:"request.semantic-action",capability:"touch-activation"},
+ voice:{label:"Voice transcript fixture",source:"transcript-fixture",observation:"transcript.recognized",expression:"request.semantic-action",capability:"voice-expression"},
+ switch:{label:"Accessibility switch",source:"switch-adapter",observation:"switch.activated",expression:"request.semantic-action",capability:"switch-activation"}
+};
+const policies={
+ Accepted:{message:"Accepted for further host validation; no operation was executed.",className:""},
+ Rejected:{message:"Rejected by the illustrative host policy; no operation was executed.",className:"bad"},
+ ClarificationRequired:{message:"The host requests clarification before deciding what happens next.",className:"warn"},
+ Failed:{message:"The host reports a failure; this is not a UserIO source failure.",className:"bad"}
+};
+const $=id=>document.getElementById(id);
+let events=[],sequence=0,selected=null;
+function guid(){
+ if(window.crypto&&typeof window.crypto.randomUUID==="function")return window.crypto.randomUUID();
+ return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==="x"?r:(r&3|8)).toString(16);});
+}
+function csharpString(value){return JSON.stringify(value);}
+function emit(sourceKey){
+ const source=sources[sourceKey];if(!source)return;
+ sequence++;
+ const intent=$("intent").value,policy=policies[$("policy").value],now=new Date().toISOString(),correlationId=guid();
+ const event={
+  sequence,sourceKey,source:source.label,capability:{name:source.capability,mode:"Express"},
+  interaction:{
+   intent:{name:intent},
+   context:{correlationId},
+   observation:{name:source.observation,observedAt:now,source:source.source},
+   expression:{name:source.expression,expressedAt:now,source:source.source}
+  },
+  feedback:{kind:$("policy").value,message:policy.message}
+ };
+ events.push(event);selected=event;render();
+}
+function render(){
+ const intent=$("intent").value;
+ $("shared-intent").textContent=intent;
+ $("event-count").textContent=events.length+" SIGNAL"+(events.length===1?"":"S");
+ $("correlation-count").textContent=String(new Set(events.map(e=>e.interaction.context.correlationId)).size);
+ const list=$("events");list.replaceChildren();
+ if(!events.length){const li=document.createElement("li");const div=document.createElement("div"),strong=document.createElement("strong"),small=document.createElement("small"),status=document.createElement("span");strong.textContent="Awaiting first signal";small.textContent="Choose one of the four forms above.";status.className="status";status.textContent="IDLE";div.append(strong,small);li.append(div,status);list.append(li);}
+ for(const event of [...events].reverse()){
+  const li=document.createElement("li"),div=document.createElement("div"),strong=document.createElement("strong"),small=document.createElement("small"),status=document.createElement("span");
+  strong.textContent=String(event.sequence).padStart(2,"0")+" · "+event.source+" → "+event.interaction.intent.name;
+  small.textContent=event.interaction.context.correlationId;
+  status.className="status"+(policies[event.feedback.kind].className?" "+policies[event.feedback.kind].className:"");status.textContent=event.feedback.kind.toUpperCase();
+  div.append(strong,small);li.append(div,status);li.tabIndex=0;li.setAttribute("role","button");li.setAttribute("aria-label","Inspect signal "+event.sequence+" from "+event.source);
+  li.addEventListener("click",()=>{selected=event;renderSelected();});
+  li.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selected=event;renderSelected();}});
+  list.append(li);
+ }
+ if(selected)renderSelected();
+}
+function renderSelected(){
+ if(!selected)return;
+ $("selected-source").textContent=selected.source;
+ $("feedback-kind").textContent=selected.feedback.kind;
+ const policy=policies[selected.feedback.kind];
+ $("record").textContent=JSON.stringify({
+  sourceCapability:selected.capability,
+  semanticInteraction:selected.interaction,
+  hostFeedback:selected.feedback,
+  note:"Teaching projection only; no serialization, authorization, or execution guarantee."
+ },null,2);
+ $("csharp").value=[
+  "// Illustrative construction from the selected "+selected.source+" fixture.",
+  "// This uses development-source contracts; the host still owns policy and effects.",
+  "using System;",
+  "using TheSingularityWorkshop.FSM_UserIO;",
+  "",
+  "var correlationId = Guid.Parse("+csharpString(selected.interaction.context.correlationId)+");",
+  "var intent = new SemanticIntent("+csharpString(selected.interaction.intent.name)+");",
+  "var context = new InteractionContext(correlationId);",
+  "var observation = new SemanticObservation("+csharpString(selected.interaction.observation.name)+", DateTimeOffset.Parse("+csharpString(selected.interaction.observation.observedAt)+"), Source: "+csharpString(selected.interaction.observation.source)+");",
+  "var expression = new SemanticExpression("+csharpString(selected.interaction.expression.name)+", DateTimeOffset.Parse("+csharpString(selected.interaction.expression.expressedAt)+"), Source: "+csharpString(selected.interaction.expression.source)+");",
+  "var interaction = new SemanticInteraction(intent, context, observation, expression);",
+  "",
+  'Console.WriteLine($"Intent: {interaction.Intent.Name}");',
+  'Console.WriteLine($"Correlation: {interaction.Context.CorrelationId}");',
+  'Console.WriteLine("Host feedback is separate from the UserIO envelope.");',
+  ""
+ ].join("\n");
+}
+function clear(){
+ events=[];sequence=0;selected=null;
+ $("selected-source").textContent="—";$("feedback-kind").textContent="None";$("record").textContent="No interaction emitted yet.";
+ $("csharp").value="// Emit a signal to generate a C# example."; $("copy-status").textContent="";
+ render();
+}
+document.querySelectorAll("[data-source]").forEach(button=>button.addEventListener("click",()=>emit(button.dataset.source)));
+$("emit-all").addEventListener("click",()=>["keyboard","touch","voice","switch"].forEach(emit));
+$("clear").addEventListener("click",clear);
+$("intent").addEventListener("change",()=>{if(events.length){events=[];selected=null;render();$("record").textContent="Intent changed. Emit new signals to compare the new meaning."; $("selected-source").textContent="—";$("feedback-kind").textContent="None";$("csharp").value="// Emit a signal to generate a C# example."; }$("shared-intent").textContent=$("intent").value;});
+$("copy").addEventListener("click",async()=>{if(!selected){$("copy-status").textContent="Emit a signal first.";return;}try{await navigator.clipboard.writeText($("csharp").value);$("copy-status").textContent="C# example copied.";}catch{$("csharp").focus();$("csharp").select();$("copy-status").textContent="Clipboard unavailable; source selected. Copy with Ctrl+C / Cmd+C."; }});
+$("download").addEventListener("click",()=>{if(!selected){$("copy-status").textContent="Emit a signal first.";return;}const blob=new Blob([$("csharp").value],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download="Interaction.cs";document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);$("copy-status").textContent="Interaction.cs downloaded."});
+render();
+})();
+</script>
+</body>
+</html>
