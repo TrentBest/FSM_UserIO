@@ -152,7 +152,7 @@ When designing an adapter, preserve what the source actually reported. Do not si
 
 ---
 
-**Next:** [04 — Capability Is Not Authority](README.md#chapters) will examine the separate boundaries for validation, authorization, policy, and execution.
+**Next:** [04 — Capability Is Not Authority](04-CAPABILITY-IS-NOT-AUTHORITY.md) will examine the separate boundaries for validation, authorization, policy, and execution.
 
 ---
 
