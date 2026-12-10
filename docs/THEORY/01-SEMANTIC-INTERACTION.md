@@ -130,7 +130,7 @@ If those responsibilities remain distinct, the same semantic intent can be expre
 
 ---
 
-**Next:** [02 — Actors, Forms, and Contextual Capabilities](README.md#chapters) will examine why “user” is not synonymous with “human” and why a device is only one possible manifestation of a capability.
+**Next:** [02 — Actors, Forms, and Contextual Capabilities](02-ACTORS-FORMS-CAPABILITIES.md) will examine why “user” is not synonymous with “human” and why a device is only one possible manifestation of a capability.
 
 ---
 
