@@ -17,7 +17,11 @@ The `development` source exposes semantic capability, observation, expression, i
 
 [Enter BLACKOUT PROTOCOL](demos/blackout-protocol.html) for a silent five-beat cinematic opening and a WebGL first-person station mission. Move with WASD/arrow keys, inspect and stabilize three relays, test the pointer pulse action, and compare a transcript-fixture command with keyboard interaction. The environment and host-policy outcomes are browser-side teaching models; the compiled .NET assembly is not loaded. The [experience manifest](demos/blackout-protocol.experience.json) records beats, controls, accessibility, proof classifications, and limitations.
 
-## 02 — The semantic boundary
+## 02 — Source Convergence Lab
+
+[Enter the Source Convergence Lab](demos/source-convergence.html) to emit separate keyboard, touch, voice-transcript-fixture, and accessibility-switch interactions that an application maps to the same semantic intent. Inspect each source observation, unique correlation ID, C# value construction, and separately reported host feedback. This is a local browser teaching model; it does not merge events, establish ordering/deduplication, authorize, or execute requests.
+
+## 03 — The semantic boundary
 
 ![Conceptual FSM_UserIO semantic boundary](assets/semantic-boundary.svg)
 
@@ -27,7 +31,7 @@ This SVG is an explicitly conceptual responsibility map: arrows represent inform
 
 **Read the full explanation:** [Architecture and ownership](ARCHITECTURE.md).
 
-## 03 — SemanticIntent: the smallest truthful specimen
+## 04 — SemanticIntent: the smallest truthful specimen
 
 ![Implemented SemanticIntent API contract](assets/semantic-intent-contract.svg)
 
@@ -37,7 +41,7 @@ This SVG describes the implemented record contract: required non-whitespace `Nam
 
 **Read the full explanation:** [API contracts](API_CONTRACTS.md).
 
-## 03 — Proposal is not permission
+## 05 — Proposal is not permission
 
 ![A semantic proposal crosses into host policy, where it may be allowed or denied](assets/proposal-is-not-permission.svg)
 
@@ -47,7 +51,7 @@ This conceptual ownership diagram shows a proposal crossing the UserIO boundary 
 
 **Read the full explanation:** [Architecture](ARCHITECTURE.md) · [Theory](THEORY.md).
 
-## 04 — SemanticIntent contract evidence
+## 06 — SemanticIntent contract evidence
 
 ![Summary of SemanticIntent constructor and equality test cases](assets/semantic-intent-evidence-trace.svg)
 
