@@ -265,6 +265,17 @@ public sealed class SemanticInteractionTests
     }
 
     [Fact]
+    public void Payload_equality_includes_media_type_and_schema()
+    {
+        var original = new SemanticPayload("application/json", "orders.v2", new byte[] { 4, 5 });
+        var differentMediaType = new SemanticPayload("application/xml", "orders.v2", new byte[] { 4, 5 });
+        var differentSchema = new SemanticPayload("application/json", "orders.v3", new byte[] { 4, 5 });
+
+        Assert.NotEqual(original, differentMediaType);
+        Assert.NotEqual(original, differentSchema);
+    }
+
+    [Fact]
     public void Payload_rejects_missing_metadata_or_null_bytes_but_allows_empty_bytes()
     {
         Assert.Throws<ArgumentException>(() => new SemanticPayload(" ", "schema.v1", Array.Empty<byte>()));

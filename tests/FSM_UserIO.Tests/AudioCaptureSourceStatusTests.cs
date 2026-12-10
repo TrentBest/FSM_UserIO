@@ -115,6 +115,31 @@ public sealed class AudioCaptureSourceStatusTests
     }
 
     [Fact]
+    public void Status_records_use_value_equality_across_all_fields()
+    {
+        var original = new AudioCaptureSourceStatus(
+            AudioCaptureSourceKind.SystemAudio,
+            AudioCaptureSourceState.Ready,
+            AudioCaptureStateEvidence.HostReportedEstimate,
+            "endpoint-ready",
+            "Select an output endpoint.");
+        var equal = new AudioCaptureSourceStatus(
+            AudioCaptureSourceKind.SystemAudio,
+            AudioCaptureSourceState.Ready,
+            AudioCaptureStateEvidence.HostReportedEstimate,
+            "endpoint-ready",
+            "Select an output endpoint.");
+
+        Assert.Equal(original, equal);
+        Assert.Equal(original.GetHashCode(), equal.GetHashCode());
+        Assert.NotEqual(original, equal with { Source = AudioCaptureSourceKind.Microphone });
+        Assert.NotEqual(original, equal with { State = AudioCaptureSourceState.Capturing });
+        Assert.NotEqual(original, equal with { Evidence = AudioCaptureStateEvidence.Observed });
+        Assert.NotEqual(original, equal with { ErrorCode = "different-code" });
+        Assert.NotEqual(original, equal with { RecoveryGuidance = "Different guidance." });
+    }
+
+    [Fact]
     public void Optional_error_metadata_rejects_whitespace()
     {
         Assert.Throws<ArgumentException>(() =>

@@ -50,7 +50,7 @@ Tests: [SemanticInteractionTests.cs](../../tests/FSM_UserIO.Tests/SemanticIntera
 | Feedback preserves correlation, kind, and message, while rejecting invalid values | `Feedback_preserves_kind_message_and_correlation`, `Feedback_rejects_invalid_correlation_kind_and_message` | Valid feedback fields are retained; empty correlation, undefined kind, and blank message are rejected. |
 | Semantic contract records provide value equality and consistent hashes | `Semantic_contract_records_use_value_equality_and_consistent_hash_codes` | Equality/hash consistency is exercised for capability, observation, expression, context, and feedback records. |
 | Payload input and returned data are isolated from caller mutation | `Payload_copies_input_and_exposes_copy_backed_data` | Mutating the constructor array or a copied array from `Data` does not mutate stored bytes. |
-| Payload equality includes metadata and bytes | `Payload_uses_value_equality_for_metadata_and_bytes` | Identical metadata/bytes compare equal; differing bytes compare unequal. |
+| Payload equality includes media type, schema, and bytes | `Payload_uses_value_equality_for_metadata_and_bytes`, `Payload_equality_includes_media_type_and_schema` | Identical metadata/bytes compare equal; differing bytes, media types, or schema labels compare unequal. |
 | Payload metadata is required, bytes cannot be null, and empty bytes are allowed | `Payload_rejects_missing_metadata_or_null_bytes_but_allows_empty_bytes` | Constructor validation and the empty-payload case are covered. |
 
 **Authority boundary:** these tests validate data contracts. They do not establish that a capability grants permission, that an expression is authorized, or that feedback is an authoritative receipt. Those decisions remain with the integrating host.
@@ -63,6 +63,7 @@ Tests: [AudioCaptureSourceStatusTests.cs](../../tests/FSM_UserIO.Tests/AudioCapt
 | Contract / requirement | Test evidence | What the test establishes |
 |---|---|---|
 | Microphone and system-audio statuses are independent source-tagged values | `Sources_are_independent_values` | Both source kinds retain their identity and default evidence value. |
+| `AudioCaptureSourceStatus` record equality includes source, state, evidence, error code, and recovery guidance | `Status_records_use_value_equality_across_all_fields` | Equivalent status values compare equal with equal hash codes; changing any of the five fields changes equality. |
 | Successful acquisition follows the declared lifecycle without mutating prior values | `Successful_capture_lifecycle_is_valid_and_immutable` | NotRequested → RequestPending → Ready → Capturing → Ready is accepted and earlier records remain unchanged. |
 | Failure states preserve source-neutral diagnostic metadata | `Failed_acquisition_preserves_source_neutral_diagnostics` | Denied, Unavailable, and Failed transitions preserve error/recovery text. |
 | Cancellation is represented explicitly and can be retried | `Cancellation_is_a_real_state_and_can_be_retried` | Cancellation and subsequent request/retry transitions are accepted. |

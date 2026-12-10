@@ -70,7 +70,7 @@ The diagram mirrors `AudioCaptureTransitions.IsAllowed` in source. It is source-
 | `ErrorCode` | Optional source-neutral non-whitespace diagnostic |
 | `RecoveryGuidance` | Optional source-neutral non-whitespace guidance |
 
-The record is immutable. `TransitionTo` validates enum values and the transition, then returns a new status while retaining the source kind. It does not mutate the prior status. A source-neutral error code or guidance string must not leak platform-specific types or OS handles.
+The record is immutable and has value equality across source, state, evidence, error code, and recovery guidance. `TransitionTo` validates enum values and the transition, then returns a new status while retaining the source kind. It does not mutate the prior status. A source-neutral error code or guidance string must not leak platform-specific types or OS handles.
 
 ## Ownership boundary
 
@@ -86,7 +86,7 @@ Each source has its own status. A microphone denial does not imply system audio 
 
 ## Verification evidence
 
-The tests cover independent source values, a successful request-to-capture-to-ready path, source-neutral diagnostics, cancellation and retry, distinction between estimates and direct observations, partial success across sources, invalid transitions, undefined enum values, whitespace diagnostics, and source loss or permission revocation during capture.
+The tests cover independent source values, record value equality across all fields, a successful request-to-capture-to-ready path, source-neutral diagnostics, cancellation and retry, distinction between estimates and direct observations, partial success across sources, invalid transitions, undefined enum values, whitespace diagnostics, and source loss or permission revocation during capture.
 
 ## Complexity and measurement
 

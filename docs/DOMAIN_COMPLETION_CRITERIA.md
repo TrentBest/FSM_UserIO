@@ -75,6 +75,22 @@ The following are not automatic blockers and must not be implemented merely to m
 
 These may become legitimate future extensions. They are not implicit promises of the current package.
 
+## Consumer-driven requirement: adaptive input affordances
+
+GUI's [input/output boundary decision](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/7) says GUI consumes interaction observations but does not own physical input. GUI's [semantic editor interaction requirement](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/75) and AnyApp's [environment-authoring vertical slice](https://github.com/TrentBest/AnyApp/issues/53) add concrete needs around pointer/touch/keyboard intents, stable selection and drag lifecycle, keyboard alternatives, accessibility labels, and explicit unsupported behavior. The current GUI/Visualize handoff in [FSM_UserIO issue #4](https://github.com/TrentBest/FSM_UserIO/issues/4) additionally asks responsive experiences to adapt controls to actual available inputs.
+
+The current FSM_UserIO contract is narrower:
+
+- `InteractionCapability` is an application-defined name plus Observe / Express / Act mode; it does not identify a device or report live availability.
+- `SemanticObservation.Source` is an optional producer-supplied label, not an authenticated source identity or device registry.
+- `InteractionContext` correlates a value; it does not own input focus, session lifecycle, ordering, or device state.
+- The [Source Convergence Lab](https://trentbest.github.io/FSM_UserIO/demos/source-convergence.html) illustrates independent keyboard, touch, transcript-fixture, and accessibility-switch mappings. It does not perform live discovery or browser-to-.NET transport.
+- SimpleDemos has a compiled consumer proof for keyboard/pointer fixtures and host-owned policy, pinned to FSM_UserIO development source revision [`a0ae8cb`](https://github.com/TrentBest/FSM_UserIO/commit/a0ae8cb1ee34330d8e0c287b1099623f2f8b2596); that proof does not establish a reusable physical adapter or GUI integration.
+
+**Ownership decision:** host/platform adapters discover actual source availability, permission, connection loss, and native event details. GUI selects and presents controls (touch D-pad, keyboard hints, gamepad glyphs, accessibility affordances) from real capability signals and live pointer/touch state. Visualize manifests scenes; it does not own input semantics. FSM_UserIO remains the stable source-neutral semantic value boundary. Do not infer source availability from user-agent strings.
+
+This requirement is recorded as an open consumer-driven design gap, not an automatic request to add device enumeration or a universal capability-negotiation API to FSM_UserIO. A shared core addition requires independent consumers/adapters to demonstrate the same stable source identity, availability/lifecycle semantics, ownership, and deterministic conformance tests. Editor-specific drag coordinates, selection lifecycle, focus, and control presentation remain with GUI/host contracts unless a smaller common intersection is proven.
+
 ## Evidence gates for deferred concepts
 
 A deferred concept can be promoted to a proposed API only when all five are recorded:
