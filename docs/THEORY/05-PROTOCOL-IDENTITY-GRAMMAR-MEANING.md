@@ -62,7 +62,7 @@ public sealed record SemanticIntent(string Name, ulong? ProtocolId = null);
 
 The optional numeric value is deliberately modest. It can carry an association selected by the application; it is not a dependency injection point or an implicit ProtocolAi client.
 
-GrammarAi is similarly adjacent. Grammar structure may describe relationships between symbols, but UserIO does not parse grammar, validate a grammar, or execute a graph.
+GrammarAi is similarly adjacent. Grammar structure may describe relationships between symbols, but UserIO does not parse grammar, validate a grammar, or execute a graph. The current adoption decision is recorded in [FSM_UserIO issue #11](https://github.com/TrentBest/FSM_UserIO/issues/11) and [GrammarAi coordination issue #20](https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/issues/20): keep the existing value boundary local and avoid a direct GrammarAi dependency until a concrete shared consumer proves one is needed; a host/adapter can translate a structural representation when appropriate.
 
 ## 5. Evidence and limits
 
