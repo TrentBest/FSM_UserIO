@@ -62,6 +62,8 @@ public enum InteractionMode { Observe = 0, Express = 1, Act = 2 }
 
 The name is application-defined and preserved exactly when valid. Undefined enum values are rejected. `Act` means the form describes itself as capable of an action; it does not grant permission or cause the action to execute. The enum describes the interaction direction, not a universal list of capabilities.
 
+`InteractionCapability` is a descriptive value, not a live inventory of connected input devices or currently available sources. It does not enumerate keyboard, pointer, touch, gamepad, voice, or accessibility devices; detect connection/removal; negotiate a preferred source; or tell a presentation layer which control glyphs to display. The host or platform adapter discovers actual source availability and supplies source-specific events; GUI or another selected surface adapts its controls using that live host/platform information. The resulting event can then be mapped to the same source-neutral semantic interaction. Do not infer device availability from user-agent strings or treat a declared capability as proof that a device is currently present.
+
 ## Observation and expression
 
 ```csharp
@@ -129,7 +131,7 @@ The correlation ID must not be empty, the kind must be a defined enum value, and
 
 ## Responsibility boundary
 
-UserIO carries descriptive semantic values. The host/application still owns interpretation, domain validation, authorization, policy, execution, side effects, and decisions about whether feedback is trustworthy. Adapters own native device events and source-specific conversion. GUI owns presentation; ProtocolAi owns vocabulary/identity policy; GrammarAi owns structural composition; FSM_COS owns runtime composition; Foundry owns authoritative Hub workflow execution and run state.
+UserIO carries descriptive semantic values. The host/application still owns interpretation, domain validation, authorization, policy, execution, side effects, and decisions about whether feedback is trustworthy. Adapters own native device events and source-specific conversion. GUI owns presentation; ProtocolAi owns vocabulary/identity policy; GrammarAi owns structural composition; FSM_COS owns runtime composition; FSM_Execution owns authoritative Hub workflow execution and run state.
 
 The core remains dependency-free and platform-neutral. It does not define transport, serialization, persistence, retries, ordering, replay, deduplication, cancellation, capability negotiation, or adapter lifecycle management.
 
