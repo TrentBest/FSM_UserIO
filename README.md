@@ -35,7 +35,7 @@ Keep routine changes on `development`. Promotion to `master`, package publicatio
 
 **[Compile-verified starter sample](samples/InteractionCreatorStarter/README.md)** — the default visitor-generated source compiled and ran against the development project in CI.
 
-**[StoryBuilder experience brief](docs/EXPERIENCE_BRIEF.md)** — the repository's role in the shared Workshop visitor journey, technical truth, and proposed Interaction Threshold scene
+**[StoryBuilder experience brief](docs/EXPERIENCE_BRIEF.md)** — the implemented Interaction Threshold destination, shared Workshop visitor journey, technical truth, and ownership boundaries
 
 **[Gallery](docs/GALLERY.md)** — semantic maps, contract examples, and proposed executable traces
 
