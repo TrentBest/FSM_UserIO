@@ -49,7 +49,7 @@ Audit **every** public type, constructor, property, enum, and method against sou
 ## 3. Architecture and dependency boundaries
 
 - [ ] Build the dependency/ownership graph from the actual compiled assembly, not only from project-file declarations or the NuGet nuspec.
-- [ ] Confirm no runtime dependency on ProtocolAi, GrammarAi, GUI, FSM_COS, Foundry, WPF, Blazor, Unity, browser APIs, audio SDKs, or device SDKs unless explicitly approved as part of the release scope.
+- [ ] Confirm no runtime dependency on ProtocolAi, GrammarAi, GUI, FSM_COS, FSM_Execution, WPF, Blazor, Unity, browser APIs, audio SDKs, or device SDKs unless explicitly approved as part of the release scope.
 - [ ] Confirm the compiled assembly references only expected framework/runtime assemblies.
 - [ ] Confirm optional protocol identity remains a carrier value and does not require ProtocolAi at runtime.
 - [ ] Confirm no transport, event bus, queue, scheduler, workflow lifecycle, or command execution behavior has entered the core accidentally.
