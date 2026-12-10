@@ -132,11 +132,11 @@ public sealed class AudioCaptureSourceStatusTests
 
         Assert.Equal(original, equal);
         Assert.Equal(original.GetHashCode(), equal.GetHashCode());
-        Assert.NotEqual(original, equal with { Source = AudioCaptureSourceKind.Microphone });
-        Assert.NotEqual(original, equal with { State = AudioCaptureSourceState.Capturing });
-        Assert.NotEqual(original, equal with { Evidence = AudioCaptureStateEvidence.Observed });
-        Assert.NotEqual(original, equal with { ErrorCode = "different-code" });
-        Assert.NotEqual(original, equal with { RecoveryGuidance = "Different guidance." });
+        Assert.NotEqual(original, new AudioCaptureSourceStatus(AudioCaptureSourceKind.Microphone, AudioCaptureSourceState.Ready, AudioCaptureStateEvidence.HostReportedEstimate, "endpoint-ready", "Select an output endpoint."));
+        Assert.NotEqual(original, new AudioCaptureSourceStatus(AudioCaptureSourceKind.SystemAudio, AudioCaptureSourceState.Capturing, AudioCaptureStateEvidence.HostReportedEstimate, "endpoint-ready", "Select an output endpoint."));
+        Assert.NotEqual(original, new AudioCaptureSourceStatus(AudioCaptureSourceKind.SystemAudio, AudioCaptureSourceState.Ready, AudioCaptureStateEvidence.Observed, "endpoint-ready", "Select an output endpoint."));
+        Assert.NotEqual(original, new AudioCaptureSourceStatus(AudioCaptureSourceKind.SystemAudio, AudioCaptureSourceState.Ready, AudioCaptureStateEvidence.HostReportedEstimate, "different-code", "Select an output endpoint."));
+        Assert.NotEqual(original, new AudioCaptureSourceStatus(AudioCaptureSourceKind.SystemAudio, AudioCaptureSourceState.Ready, AudioCaptureStateEvidence.HostReportedEstimate, "endpoint-ready", "Different guidance."));
     }
 
     [Fact]
