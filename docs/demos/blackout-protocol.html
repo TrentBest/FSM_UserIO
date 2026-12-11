@@ -88,6 +88,10 @@ const boxes=[];
 function box(x,y,z,sx,sy,sz,color){boxes.push({x,y,z,sx,sy,sz,color});}
 function buildWorld(){
  boxes.length=0;
+ // Temporary exterior silhouettes for the opening cinematic; these are not Ship Builder assets.
+ box(0,0,26,1.5,1.05,13,"wall");box(-3.9,0,27,3.4,.24,4.2,"trim");box(3.9,0,27,3.4,.24,4.2,"trim");box(0,1.2,32,1.05,.36,2.1,"cyan");box(-.95,-.55,19.5,.48,.62,1.6,"dark");box(.95,-.55,19.5,.48,.62,1.6,"dark");
+ // Distant hostile-vessel silhouette; design ownership remains with SingularityShipBuilder.
+ box(8,2.4,32,1.1,.8,7,"red");box(6.1,2.3,32,1.9,.18,2.6,"red");box(9.9,2.3,32,1.9,.18,2.6,"red");
  box(0,-.25,-7,8,.5,34,"floor");box(0,5.1,-7,8,.35,34,"dark");
  box(-4.1,2.3,-7,.35,5.2,34,"wall");box(4.1,2.3,-7,.35,5.2,34,"wall");
  box(0,2.3,9,8,5.2,.35,"wall");box(-3.5,2.3,-24,1,5.2,.35,"wall");box(3.5,2.3,-24,1,5.2,.35,"wall");box(0,4.8,-24,6,.35,.35,"wall");
@@ -125,7 +129,7 @@ const beats=[
  ["04 / ENGINEERING HIT","Engineering has been struck. Lighting, security and ship systems are failing. Something enormous and experimental lies deep inside this vessel."],
  ["05 / LAST RESORT","If you are the last marine standing, activate and test the doomsday device: a harmonic field intended to break the cellular bonds that let alien tissue function. If you cannot, the final order is self-destruct."]
 ];
-function cinematicCamera(now){const t=Math.min(1,(now-openingStart)/22500),stage=Math.min(4,Math.floor(t*5)),local=(t*5)%1;if(reduceMotion)return{eye:[0,3.2,12],target:[0,1.2,-8],stage,t};const paths=[[0,8,17,0,1.2,-6],[0,5,12,0,1.4,-5],[5,3,5,0,1.4,-8],[-4,2,1,0,1.5,-9],[0,1.7,9,0,1.5,-8]];const a=paths[stage],b=paths[Math.min(4,stage+1)],p=local;const smooth=p*p*(3-2*p);const eye=[a[0]+(b[0]-a[0])*smooth,a[1]+(b[1]-a[1])*smooth,a[2]+(b[2]-a[2])*smooth];const target=[0,1.2,-8];return{eye,target,stage,t};}
+function cinematicCamera(now){const t=Math.min(1,(now-openingStart)/22500),stage=Math.min(4,Math.floor(t*5)),local=(t*5)%1;if(reduceMotion)return{eye:[0,3.2,12],target:[0,1.2,-8],stage,t};const paths=[[0,10,49,0,0,26],[0,5,16,0,1.4,-5],[5,3,5,0,1.4,-8],[-4,2,1,0,1.5,-9],[0,1.7,9,0,1.5,-8]];const a=paths[stage],b=paths[Math.min(4,stage+1)],p=local;const smooth=p*p*(3-2*p);const eye=[a[0]+(b[0]-a[0])*smooth,a[1]+(b[1]-a[1])*smooth,a[2]+(b[2]-a[2])*smooth];const target=[a[3]+(b[3]-a[3])*smooth,a[4]+(b[4]-a[4])*smooth,a[5]+(b[5]-a[5])*smooth];return{eye,target,stage,t};}
 function render(now){
  const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,1.7);if(canvas.width!==Math.floor(w*dpr)||canvas.height!==Math.floor(h*dpr)){canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);gl.viewport(0,0,canvas.width,canvas.height);}
  gl.enable(gl.DEPTH_TEST);gl.clearColor(.012,.025,.04,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);bindMesh(cubePositionBuffer,cubeNormalBuffer);time=now/1000;
