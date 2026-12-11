@@ -60,6 +60,8 @@ The Source Convergence Lab is an illustrative mapping instrument, not a runtime 
 
 ## Primary entrance: BLACKOUT PROTOCOL
 
+[Mission and interaction brief](BLACKOUT_PROTOCOL_MISSION_BRIEF.md) · [Ship-design coordination request](https://github.com/TrentBest/SingularityShipBuilder/issues/4)
+
 **Experience identity:** A first-person survival mission aboard a frontier military vessel bound for a remote, classified outpost near hostile alien territory. The ship is attacked en route; Engineering is hit, lighting and security fail, and the player must survive long enough to reach a massive experimental harmonic device.
 
 **Opening sequence:** A five-beat, captioned cinematic establishes the frontier, the player's role as a marine, the alien infestation threat, the Engineering strike, and the last-resort order. The player is shown the actual first-person room briefly after entering the field. The sector then blacks out abruptly. Internal narration: *“Great. This sector just lost lighting again. Classic.”* The player receives a desktop flashlight control (also F); the scene does not prescribe restoring power as the first objective.
