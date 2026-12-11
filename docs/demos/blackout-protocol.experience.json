@@ -3,7 +3,7 @@
   "experienceId": "blackout-protocol",
   "repository": "TrentBest/FSM_UserIO",
   "sourceRevision": "development; exact Pages build revision is recorded in build.json",
-  "purpose": "A first-person browser proving ground: activate three relays, open the green door, enter a repository projection chamber, and inspect how Workshop systems relate to or could use FSM_UserIO semantic interaction.",
+  "purpose": "A first-person survival mission aboard a frontier military vessel: learn the room, suffer an abrupt Engineering blackout, use optional handheld/head-mounted lighting, survive an alien incursion, and explore source-neutral semantic interaction through bounded security controls.",
   "ownership": {
     "owns": [
       "Source-neutral semantic interaction contracts",
@@ -19,33 +19,33 @@
   "interactionMode": "first-person",
   "beats": [
     {
-      "id": "arrival",
+      "id": "frontier",
       "durationSeconds": 4.5,
-      "caption": "Habitat 07. A place built for many forms of human input. Now every channel is quiet.",
+      "caption": "Human space ends here. A hostile alien power is overrunning the frontier. This ship is bound for a remote, classified military outpost.",
       "classification": "fictional-framing"
     },
     {
-      "id": "purpose",
+      "id": "marine-orders",
       "durationSeconds": 4.5,
-      "caption": "FSM_UserIO carries semantic interaction across forms. It does not own the device, the domain, or the decision.",
-      "classification": "implemented"
+      "caption": "You are a marine aboard this vessel. Defend every life on board. If you are the last marine standing, the final contingencies are the harmonic device—or self-destruction.",
+      "classification": "fictional-framing"
     },
     {
-      "id": "composition",
+      "id": "alien-threat",
       "durationSeconds": 4.5,
-      "caption": "Keyboard, pointer, and transcript fixtures can propose the same intent. Their source evidence remains distinct.",
-      "classification": "illustrative"
+      "caption": "The invaders seed living hosts with larvae. The eggs lodge behind the eyes; emergence consumes the host. Treat unknown contact as a threat.",
+      "classification": "fictional-framing"
     },
     {
-      "id": "proof",
+      "id": "engineering-strike",
       "durationSeconds": 4.5,
-      "caption": "A capability is not permission. A proposal is not execution. The host validates, accepts, rejects, and reports.",
-      "classification": "implemented"
+      "caption": "Engineering has been hit. Lighting, security, and ship systems are failing. A colossal experimental device lies deep inside the vessel.",
+      "classification": "fictional-framing"
     },
     {
-      "id": "handoff",
+      "id": "last-resort",
       "durationSeconds": 4.5,
-      "caption": "Activate all three relays, open the green door, and enter the Repository Projection Chamber.",
+      "caption": "The doomsday array uses a speculative harmonic field intended to disrupt alien cellular cohesion. Activate and test it—or, if that fails, self-destruct.",
       "classification": "fictional-framing"
     }
   ],
@@ -69,12 +69,19 @@
       "claim": "The FPS envelope inspector displays browser-side observation, expression, intent, correlation context, optional payload metadata, and host feedback as separate fields.",
       "classification": "illustrative",
       "source": "https://github.com/TrentBest/FSM_UserIO/blob/development/docs/demos/blackout-protocol.html"
+    },
+    {
+      "claim": "The player receives a brief first-person room reveal, abrupt blackout, handheld flashlight control, and optional discoverable headlamp.",
+      "classification": "implemented-in-browser-teaching-model",
+      "source": "https://github.com/TrentBest/FSM_UserIO/blob/development/docs/demos/blackout-protocol.html"
     }
   ],
   "controls": {
     "movement": "WASD and arrow keys",
     "look": "Mouse after explicit click to request pointer lock; arrow keys also turn",
-    "interact": "E activates relays, opens the unlocked door, and inspects the nearest repository node",
+    "interact": "E activates corridor security nodes, opens the gated bulkhead, and inspects repository projections",
+    "flashlight": "Desktop button or F toggles the handheld focused beam",
+    "headlamp": "Discoverable optional pickup; broad forward light; does not require restoring ship power",
     "alternateInput": "Q opens a labelled transcript fixture; this is not microphone recognition",
     "pause": "Escape pauses the field or closes the repository projection",
     "touch": "On-screen movement and interaction buttons; drag to look"
@@ -104,20 +111,29 @@
     "WebGL geometry, repository orbit positions, interaction state, and host-policy responses are local browser teaching models, not the compiled FSM_UserIO assembly.",
     "Repository relationships are authored from current FSM_UserIO ownership documentation; orbital placement does not imply a runtime dependency.",
     "The host-policy evaluator is local illustrative code, not a security or authorization boundary.",
-    "Touch, pointer-lock, browser accessibility, and WebGL compatibility require real-browser acceptance."
+    "Touch, pointer-lock, browser accessibility, and WebGL compatibility require real-browser acceptance.",
+    "The alien silhouette is a static visual cue, not enemy AI, combat, injury, or biological simulation.",
+    "The harmonic array, avatar-performed protocol graph, and node-constrained pseudo-code authoring are planned experience directions, not implemented runtime features.",
+    "Current scene geometry is not imported from SingularityShipBuilder; ship design integration is a coordination request."
   ],
   "rooms": [
     {
-      "id": "habitat-07",
-      "purpose": "A short first-person relay mission.",
-      "objective": "Activate Alpha, Beta, and Gamma; then open the green bulkhead.",
+      "id": "frontier-corridor",
+      "purpose": "First-person shipboard corridor after an abrupt Engineering blackout.",
+      "objective": "Survive and choose a route; security nodes and optional lighting are discoverable rather than framed as mandatory power restoration.",
       "classification": "browser-teaching-model"
     },
     {
       "id": "repository-projection-chamber",
-      "purpose": "Inspect Workshop repository packages orbiting above a grounded world projection.",
+      "purpose": "Optional Workshop repository projection exhibit beyond the security bulkhead.",
       "interaction": "Approach an orbital package and press E to materialize a translucent information screen.",
       "classification": "illustrative; relationships are sourced from the FSM_UserIO ownership matrix and experience brief"
+    },
+    {
+      "id": "harmonic-array-lab",
+      "purpose": "Planned colossal, labyrinthine experimental device and sector-control mission.",
+      "objective": "Navigate, operate relays and valves, and author bounded security protocols from exposed intent nodes.",
+      "classification": "planned-fictional-experience"
     }
   ],
   "repositoryProjection": [
@@ -193,5 +209,11 @@
       "boundary": "StoryBuilder owns narrative canon; FSM_UserIO owns technical contract truth.",
       "source": "https://github.com/TrentBest/StoryBuilder"
     }
-  ]
+  ],
+  "lighting": {
+    "blackoutAfterEntrySeconds": 2.4,
+    "handheldFlashlight": "Optional desktop button/F toggle with focused central beam",
+    "wearableHeadlamp": "Optional discoverable pickup providing broader forward illumination",
+    "powerRestoration": "Never presented as the required first objective; players may continue in darkness"
+  }
 }
