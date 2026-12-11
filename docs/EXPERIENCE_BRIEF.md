@@ -60,39 +60,29 @@ The Source Convergence Lab is an illustrative mapping instrument, not a runtime 
 
 ## Primary entrance: BLACKOUT PROTOCOL
 
-**Navigation model:** First-person field experience. The visitor enters Habitat 07 through the five-beat cinematic opening, activates three relays, opens the green bulkhead, and physically walks into the Repository Projection Chamber. This is the primary Pages entrance, not a conventional scrolling documentation page. The field's persistent top navigation also exposes a direct **Create** route to the Observatory's visitor workshop, so creation is reachable without completing the mission.
+**Experience identity:** A first-person survival mission aboard a frontier military vessel bound for a remote, classified outpost near hostile alien territory. The ship is attacked en route; Engineering is hit, lighting and security fail, and the player must survive long enough to reach a massive experimental harmonic device.
 
-**Premise:** FSM_UserIO is the interaction threshold between a person's source-specific action and application-owned meaning. The visitor experiences that boundary through simple, understandable actions: activate the relays, open the door, approach a repository package, and inspect its relationship with the semantic interaction domain.
+**Opening sequence:** A five-beat, captioned cinematic establishes the frontier, the player's role as a marine, the alien infestation threat, the Engineering strike, and the last-resort order. The player is shown the actual first-person room briefly after entering the field. The sector then blacks out abruptly. Internal narration: *“Great. This sector just lost lighting again. Classic.”* The player receives a desktop flashlight control (also F); the scene does not prescribe restoring power as the first objective.
 
-**Target duration:** 25–35 seconds for the silent opening, followed by open-ended first-person exploration. Skip and Replay remain available; reduced-motion users receive the same captions and controls without cinematic camera movement.
+**Lighting progression — implemented first slice:**
+- The room is visible for approximately 2.4 seconds before the blackout.
+- The blackout is a scene overlay; the FPS view, movement, interaction, and mission state continue.
+- A handheld flashlight can be toggled by the desktop control or F. Its focused beam is separate from the ambient darkness.
+- A wearable headlamp is discoverable as an optional world object. Acquiring it provides a broader forward pool while retaining the handheld flashlight as a separate focused light.
+- The headlamp is not announced as an objective. Players may continue without it, and neither lighting upgrade is tied to restoring ship power.
+- A distant alien silhouette and a delayed motion warning establish that this is an incursion, not an ordinary maintenance outage. This is a visual teaching-model cue, not an enemy AI or combat system.
 
-| Beat | Visitor sees | Purpose | Evidence classification |
-|---|---|---|---|
-| Arrival | Habitat 07 and the silent station | Establish the field and its human-facing interaction problem | Fictional framing |
-| Purpose | FSM_UserIO's role across interaction forms | Explain the semantic boundary without device/framework coupling | Source-grounded |
-| Composition | Keyboard, pointer, and transcript-fixture sources | Show distinct source evidence converging on application-owned intent | Illustrative |
-| Proof | Host policy and feedback states | Distinguish capability, proposal, acceptance, rejection, and completion | Source-grounded contract illustration |
-| Handoff | Three relays and the green-door objective | Give the visitor one simple, embodied task | Browser teaching model |
+**Player role and stakes:** The marine's standing order is to protect every life aboard. If the player is the last marine standing, the fallback is to activate and test the doomsday device: a speculative harmonic field intended to disrupt the cellular bonds that allow alien tissue to function. If the device cannot be activated or tested, the final contingency is ship self-destruction. These are fictional mission stakes, not claims about real biology or engineering.
 
-### Repository Projection Chamber
+**The device and intended long arc:** The harmonic array is a colossal shipboard installation with a labyrinthine service interior. Its future playable sequence should involve navigating sectors, fighting hostile lifeforms, activating relays, operating physical controls (buttons, levers, hand wheels and valves), and bringing increasingly complex subsystems online. The intended complexity is comparable in presentation to commissioning a nuclear reactor, but the player should never be asked to become a programmer.
 
-Beyond the green door, the corridor opens into a larger room with three visual layers:
+**Simple authoring, bounded execution:** The planned security-protocol instrument is a constrained, node-based intent composer, not a general-purpose code editor. Players assemble plain-language conditions and actions from nodes deliberately exposed by the current sector. For example: “WHEN motion is detected” → “AND bio-signature is unknown” → “THEN isolate this bulkhead” → “WARN crew first.” The host validates the graph against the sector's available nodes, prerequisites, and safety rules. The avatar then physically performs the accepted sequence—running to a panel, throwing a switch, turning a valve, or checking a relay—so the player sees their simplified instruction become action. Unsupported nodes, arbitrary code, and unbounded commands are not available. This future interaction must remain a host-authorized proposal/acceptance/execution flow; FSM_UserIO carries semantic interaction values and does not itself execute the protocol.
 
-1. **Ground layer:** a world projection sits close to the floor on a low plinth.
-2. **Orbital layer:** Workshop repositories appear as separate luminous packages moving above the world on a higher orbit.
-3. **Information layer:** approaching a package and pressing E opens a large translucent projection screen with the repository's role, current FSM_UserIO relationship, plausible use, and ownership/evidence boundary.
+**Current playable route:** The existing corridor security nodes and green bulkhead remain the first bounded interaction. They are security-route controls, not a mandatory restoration-of-power objective. The Repository Projection Chamber remains an optional technical exhibit beyond the gate; it is not the harmonic device's completed interior or proof of combat/ship simulation.
 
-The initial repository set includes FSM_API, GUI, ProtocolAi, GrammarAi, FSM_COS, FSM_Execution, Renderer, and StoryBuilder. Their descriptions are grounded in the current ownership matrix and coordination records. A neighboring repository is not automatically a dependency or consumer. Every projection distinguishes current implementation from a possible future use.
+**Cross-repository ship assets:** SingularityShipBuilder is the owner of revisioned vessel designs, hull/interior/component records, and buildability evidence. FSM_UserIO is requesting source-backed player-ship and hostile-vessel design support; StoryBuilder owns the shared narrative context and placement. Renderer / Visualize own any verified presentation path, and Physics owns physical simulation. The WebGL silhouette and current room geometry are browser teaching models, not imported Ship Builder designs or an integrated ship runtime.
 
-### Playback and accessibility requirements
-
-- Skip and Replay remain available.
-- Essential meaning is visible without audio; no autoplay audio is used.
-- Respect reduced-motion preferences with a static equivalent.
-- Keep keyboard and touch access to movement, interaction, pause, and projection dismissal.
-- Keep repository identity, build/test status, source links, and evidence classification reachable.
-- Label the scene, repository orbits, and host decisions as browser teaching models; do not present them as live .NET runtime telemetry.
-- The E interaction is deliberately reused for relays, the door, and repository inspection; the visitor does not need a second gameplay system.
+**Accessibility and evidence:** Keep Skip / Replay, captions, keyboard and touch controls, reduced-motion behavior, and a non-3D evidence route. Keep the browser scene and host-policy responses labelled as local teaching models. A successful Pages artifact does not prove browser/device acceptance, real combat, Ship Builder integration, or a .NET runtime connection.
 
 ## Secondary guided instrument: Interaction Observatory
 
