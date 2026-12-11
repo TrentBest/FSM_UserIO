@@ -1,3 +1,6 @@
+<!-- The Singularity Workshop moniker -->
+<p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Renderer/development/docs/assets/moniker.svg" alt="The Singularity Workshop — animated workshop moniker" width="720" /></a></p>
+
 # BLACKOUT PROTOCOL — mission and interaction brief
 
 ## Canon
@@ -89,3 +92,5 @@ Not yet implemented:
 3. Coordinate the player vessel and alien vessel design briefs with SingularityShipBuilder.
 4. Ask StoryBuilder to place the experience in shared canon and refresh the destination record only after the owner accepts the new narrative.
 5. Add the first bounded node-composer vertical slice only after the host action vocabulary and acceptance/rejection boundary are source-backed.
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
