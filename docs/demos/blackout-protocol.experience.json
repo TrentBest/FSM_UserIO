@@ -74,6 +74,11 @@
       "claim": "The player receives a brief first-person room reveal, abrupt blackout, handheld flashlight control, and optional discoverable headlamp.",
       "classification": "implemented-in-browser-teaching-model",
       "source": "https://github.com/TrentBest/FSM_UserIO/blob/development/docs/demos/blackout-protocol.html"
+    },
+    {
+      "claim": "The cinematic uses temporary procedural human-vessel and hostile-vessel silhouettes to establish the frontier setting.",
+      "classification": "illustrative",
+      "source": "https://github.com/TrentBest/FSM_UserIO/blob/development/docs/demos/blackout-protocol.html"
     }
   ],
   "controls": {
@@ -114,7 +119,8 @@
     "Touch, pointer-lock, browser accessibility, and WebGL compatibility require real-browser acceptance.",
     "The alien silhouette is a static visual cue, not enemy AI, combat, injury, or biological simulation.",
     "The harmonic array, avatar-performed protocol graph, and node-constrained pseudo-code authoring are planned experience directions, not implemented runtime features.",
-    "Current scene geometry is not imported from SingularityShipBuilder; ship design integration is a coordination request."
+    "Current scene geometry is not imported from SingularityShipBuilder; ship design integration is a coordination request.",
+    "The opening vessel silhouettes are temporary primitive browser geometry, not revisioned SingularityShipBuilder designs or imported ship assets."
   ],
   "rooms": [
     {
