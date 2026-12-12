@@ -32,6 +32,19 @@ The core project is [TheSingularityWorkshop.FSM_UserIO.csproj](../TheSingularity
 
 The project file declares package version `0.1.0-alpha.1`. That published package is the original `SemanticIntent`-only baseline. The expanded development contracts in this matrix must not be described as available from NuGet until a separately authorized release is published.
 
+
+## Separate Windows adapter traceability
+
+The following public declarations belong to the separate `net10.0-windows` adapter project, not the platform-neutral core assembly or core NuGet package.
+
+| Adapter declaration | Source | Test evidence | What the evidence establishes / does not establish |
+|---|---|---|---|
+| `WindowsSystemAudioLoopbackCapture` | [WindowsSystemAudioLoopbackCapture.cs](../src/FSM_UserIO.WindowsAudio/WindowsSystemAudioLoopbackCapture.cs) | [WindowsSystemAudioLoopbackCaptureTests.cs](../tests/FSM_UserIO.WindowsAudio.Tests/WindowsSystemAudioLoopbackCaptureTests.cs) | Fake-backed tests exercise start/factory failures, state changes, retry, external stop, subscriber fault isolation, disposal, concurrent start, stop timeout, and retained-session cleanup. They do not prove physical WASAPI capture or real endpoint enumeration. |
+| `WindowsAudioOutputEndpoint` | [WindowsAudioOutputEndpoint.cs](../src/FSM_UserIO.WindowsAudio/WindowsAudioOutputEndpoint.cs) | No dedicated record test was verified. It is constructed by endpoint enumeration and consumed as selection metadata by the adapter. | Source proves the three-field metadata shape and adapter use; no dedicated validation, freshness, or hardware test is claimed. |
+| `AudioCaptureBufferEventArgs` | [WindowsSystemAudioLoopbackCapture.cs](../src/FSM_UserIO.WindowsAudio/WindowsSystemAudioLoopbackCapture.cs) | The adapter test suite exercises the data callback path; no standalone event-args contract test was verified. | Source copies exactly the callback byte count before publishing format metadata. The exposed byte array remains mutable and shared among subscribers; no format normalization or physical sample fidelity is established. |
+
+Representative fake-backed adapter assertions include `Start_uses_injected_capture_and_reports_capturing`, `Start_factory_failure_reports_failed_without_creating_a_session`, `Recording_stopped_with_exception_reports_failed_and_allows_recovery`, `Data_subscriber_failure_is_reported_without_blocking_later_subscribers`, `Concurrent_start_calls_create_only_one_capture_session`, `Stop_timeout_retains_session_until_callback_confirms_shutdown`, and `Dispose_timeout_retains_session_and_can_be_retried_after_stop_confirmation`. The suite uses an injected fake capture source; its evidence is deterministic lifecycle behavior, not Windows hardware acceptance.
+
 ## Lifecycle and ownership trace
 
 ```mermaid
