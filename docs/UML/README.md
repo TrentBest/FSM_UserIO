@@ -58,6 +58,7 @@ The multi-type \`SemanticInteraction.cs\` file still needs one page per declared
 
 ## Initial class neighborhoods
 
+- [SemanticInteraction neighborhood](Neighborhoods/SemanticInteraction.md) — required intent/context and optional observation/expression/payload relationships, with named constructor/value tests.
 - [AudioCaptureSourceStatus neighborhood](Neighborhoods/AudioCaptureSourceStatus.md) — test consumer above the focal immutable record; validation and transition-table dependencies below.
 - [WindowsSystemAudioLoopbackCapture neighborhood](Neighborhoods/WindowsSystemAudioLoopbackCapture.md) — host consumer, source-neutral status contract, endpoint metadata, NAudio/WASAPI dependencies, and separate Windows project boundary.
 
