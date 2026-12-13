@@ -151,6 +151,12 @@ jobs:
           grep -F 'touch-pause").addEventListener("click"' _site/demos/blackout-protocol.html
           grep -F 'touch-flashlight").addEventListener("click"' _site/demos/blackout-protocol.html
           grep -F 'lookSurface.setPointerCapture(e.pointerId)' _site/demos/blackout-protocol.html
+          grep -F '.look-surface{display:none;touch-action:none;user-select:none;-webkit-user-select:none}' _site/demos/blackout-protocol.html
+          grep -F 'lookSurface.releasePointerCapture(id)' _site/demos/blackout-protocol.html
+          grep -F 'moveStick.releasePointerCapture(id)' _site/demos/blackout-protocol.html
+          grep -F 'function clearFieldInputs(){moveKeys.clear();resetMoveStick();resetLookSurface();}' _site/demos/blackout-protocol.html
+          grep -F 'window.addEventListener("blur",clearFieldInputs)' _site/demos/blackout-protocol.html
+          grep -F 'playing=false;clearFieldInputs();' _site/demos/blackout-protocol.html
           grep -F '["pointerup","pointercancel","lostpointercapture"]' _site/demos/blackout-protocol.html
           grep -F 'const magnitude=Math.hypot(f,side);if(magnitude>1)' _site/demos/blackout-protocol.html
           grep -F 'touchMoveVector={x:nx/mag*adjusted,y:ny/mag*adjusted}' _site/demos/blackout-protocol.html
