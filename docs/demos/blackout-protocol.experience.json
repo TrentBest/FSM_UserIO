@@ -82,14 +82,14 @@
     }
   ],
   "controls": {
-    "movement": "WASD and arrow keys",
-    "look": "Mouse after explicit click to request pointer lock; arrow keys also turn",
+    "movement": "WASD/arrows on desktop; analog virtual joystick on touch devices",
+    "look": "Mouse pointer lock on desktop; independent canvas drag on touch devices",
     "interact": "E activates corridor security nodes, opens the gated bulkhead, and inspects repository projections",
     "flashlight": "Desktop button or F toggles the handheld focused beam",
     "headlamp": "Discoverable optional pickup; broad forward light; does not require restoring ship power",
     "alternateInput": "Q opens a labelled transcript fixture; this is not microphone recognition",
     "pause": "Escape pauses the field or closes the repository projection",
-    "touch": "On-screen movement and interaction buttons; drag to look"
+    "touch": "Analog virtual joystick for movement; drag open scene space to look; large Use and transcript-fixture controls; safe-area-aware mobile layout"
   },
   "audio": {
     "mode": "silent",
@@ -105,7 +105,7 @@
     "mute": "Not applicable; this pilot is silent.",
     "pause": true,
     "keyboard": true,
-    "touch": "Basic touch controls are implemented; device/browser acceptance remains pending."
+    "touch": "Virtual joystick and large touch actions are implemented in source; real iOS Safari and Android Chrome portrait/landscape acceptance remains pending."
   },
   "handoffs": [
     "https://trentbest.github.io/StoryBuilder/",
@@ -116,11 +116,11 @@
     "WebGL geometry, repository orbit positions, interaction state, and host-policy responses are local browser teaching models, not the compiled FSM_UserIO assembly.",
     "Repository relationships are authored from current FSM_UserIO ownership documentation; orbital placement does not imply a runtime dependency.",
     "The host-policy evaluator is local illustrative code, not a security or authorization boundary.",
-    "Touch, pointer-lock, browser accessibility, and WebGL compatibility require real-browser acceptance.",
     "The alien silhouette is a static visual cue, not enemy AI, combat, injury, or biological simulation.",
     "The harmonic array, avatar-performed protocol graph, and node-constrained pseudo-code authoring are planned experience directions, not implemented runtime features.",
     "Current scene geometry is not imported from SingularityShipBuilder; ship design integration is a coordination request.",
-    "The opening vessel silhouettes are temporary primitive browser geometry, not revisioned SingularityShipBuilder designs or imported ship assets."
+    "The opening vessel silhouettes are temporary primitive browser geometry, not revisioned SingularityShipBuilder designs or imported ship assets.",
+    "The mobile virtual joystick, canvas drag-look, safe-area layout, and touch actions are implemented in source but have not yet passed real iOS Safari/Android Chrome device acceptance; see FSM_UserIO issue #14."
   ],
   "rooms": [
     {
