@@ -22,10 +22,10 @@ This inventory records source-backed documentation for FSM_UserIO and its separa
 | Core type pages | **14 reviewed contracts documented** | One manually authored page per public core contract, including the multi-type semantic source file. See [type inventory](#core-type-pages). |
 | Windows adapter type pages | **3 public declarations documented** | Includes the loopback capture owner, endpoint metadata, and callback buffer event args. No claim that these are core-package types. |
 | Target-centered class neighborhoods | **3 focal neighborhoods** | Semantic interaction envelope, audio status, and Windows loopback capture. Selected neighborhoods, not a complete graph of every declaration. |
-| Sequence diagrams and complexity | **Partial / gap** | Semantic lifecycle and audio state/lifecycle views exist; deeper source-traced callback, lock, and disposal sequences remain to be documented. Complexity statements are qualitative/source-derived unless explicitly measured. |
-| Activity/control flow | **Gap** | Add source-traced validation and Windows start/stop/dispose/failure paths where they clarify nontrivial behavior. |
+| Sequence diagrams and complexity | **Expanded; selected paths source-traced** | [Windows loopback sequences](Sequences/WindowsLoopbackCapture.md) traces startup/callback races, stop timeout/retry, disposal/quiescence, data dispatch, and status notification. It is not a runtime trace. Complexity statements remain qualitative/source-derived unless explicitly measured. |
+| Activity/control flow | **Partial** | [Windows loopback sequences](Sequences/WindowsLoopbackCapture.md) includes source-derived data-callback and status-drain activity views. Core value validation is covered by the API contract and named tests; broader activity coverage remains open. |
 | State/lifecycle | **Partial** | Audio status transition model and Windows adapter lifecycle are documented; keep exact edge coverage tied to source/tests. |
-| Goal-oriented use cases | **Gap** | Add actor, trigger, success, failure alternatives, and evidence for consumer scenarios. |
+| Goal-oriented use cases | **2 bounded use cases documented** | [Host semantic interaction and Windows system-audio capture](UseCases/HostSemanticInteraction.md) records actors, preconditions, main paths, failure alternatives, postconditions, and source/test evidence. Additional consumer-specific cases remain open. |
 | Architecture/components | **Partial** | [Architecture](../ARCHITECTURE.md) and [Ownership Matrix](../OWNERSHIP_MATRIX.md) establish boundaries; a compact component view and verified dependency view remain open. |
 | Deployment/runtime topology | **Not applicable to core; bounded OS boundary documented for Windows adapter** | No hosted service or network topology is implied. |
 | Data models/flow/lineage | **Partial** | [API contracts](../API_CONTRACTS.md), [interaction lifecycle](../INTERACTION_LIFECYCLE.md), [audio capture contract](../AUDIO_CAPTURE_CONTRACT.md), and Windows adapter docs cover core ownership and key flows; a complete source-to-subscriber lineage view remains open. |
@@ -59,6 +59,11 @@ Each page is manually authored against the current development source and named 
 - [AudioCaptureSourceStatus](Neighborhoods/AudioCaptureSourceStatus.md) — test and Windows adapter consumers, validation, and transition-table dependencies.
 - [WindowsSystemAudioLoopbackCapture](Neighborhoods/WindowsSystemAudioLoopbackCapture.md) — host consumer, core status contract, endpoint metadata, NAudio/WASAPI dependencies, and separate project boundary.
 
+## Sequence and use-case views
+
+- [Windows loopback capture sequences](Sequences/WindowsLoopbackCapture.md) — start/callback, stop/timeout/retry, disposal, callback quiescence, data dispatch, and status notification drain.
+- [Goal-oriented host use cases](UseCases/HostSemanticInteraction.md) — semantic interpretation at the host boundary and Windows system-playback capture, with failure alternatives and evidence.
+
 ## Evidence and completion rules
 
 - Label each artifact **Source-derived**, **Reflection-derived**, **Runtime-captured**, **Human-authored**, or **Conceptual**; mixed artifacts identify which statements use which evidence.
@@ -69,10 +74,9 @@ Each page is manually authored against the current development source and named 
 
 ## Next coverage order
 
-1. Add source-traced Windows callback/stop/disposal sequences and activity views for the nontrivial failure paths.
-2. Add goal-oriented use-case pages for semantic host handling and system-audio capture, including failure alternatives and evidence.
-3. Build a linked invariant/decision index and compact component/dependency view.
-4. Validate local links and branding, then add deterministic coverage/freshness checks only when their actual scope can be verified.
+1. Build a linked invariant/decision index and compact component/dependency view.
+2. Add broader source-derived activity/control-flow views for core validation and any additional nontrivial adapter failure paths.
+3. Validate local links and branding, then add deterministic coverage/freshness checks only when their actual scope can be verified.
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
