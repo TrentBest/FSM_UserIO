@@ -178,4 +178,5 @@ All listed adapter tests use an injected fake capture source. Physical WASAPI ca
 - [Test traceability](../../TEST_TRACEABILITY.md)
 
 ---
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
