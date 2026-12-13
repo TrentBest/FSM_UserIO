@@ -86,6 +86,15 @@ The Source Convergence Lab is an illustrative mapping instrument, not a runtime 
 
 **Accessibility and evidence:** Keep Skip / Replay, captions, keyboard and touch controls, reduced-motion behavior, and a non-3D evidence route. Keep the browser scene and host-policy responses labelled as local teaching models. A successful Pages artifact does not prove browser/device acceptance, real combat, Ship Builder integration, or a .NET runtime connection.
 
+### Mobile FPS controls — implemented in the browser scene, device acceptance pending
+
+- A virtual thumb joystick produces a dead-zoned, clamped, normalized two-axis vector. Movement preserves partial deflection for analog speed and clamps only combined input above unit magnitude, so keyboard-plus-touch input cannot create faster diagonal travel.
+- A dedicated right-side look surface owns a separate captured pointer. Look movement cannot also move the player or activate the scene; pointer-up, pointer-cancel, lost capture, and page-visibility loss release the look state. The movement stick resets on the same cancellation/visibility paths.
+- Thumb-reachable Use, flashlight, Pause, and transcript-fixture controls are grouped separately from the look surface. Flashlight is disabled until the blackout event; the alternate-input button opens authored transcript fixtures, not live speech recognition.
+- Portrait and short-landscape layouts reserve safe-area space for the movement and action clusters and keep the look surface clear of the lower controls. Touch gesture suppression remains scoped to the gameplay canvas and touch controls; documentation and non-3D routes retain normal browser behavior.
+- Automated Pages checks assert the presence of the independent look surface, pointer-capture cancellation paths, analog movement calculation, and touch action controls, and the inline JavaScript is syntax-checked. These are source/artifact contract checks—not iOS Safari or Android Chrome acceptance.
+- Still required: manual iOS Safari and Android Chrome checks in portrait and landscape, including rotation while a pointer is held, safe-area overlap, scroll/zoom behavior, touch look/move independence, and desktop keyboard/mouse regression. Record exact OS/browser versions and outcomes before marking the device gate complete.
+
 ## Secondary guided instrument: Interaction Observatory
 
 The [Interaction Observatory](interaction-observatory.html) remains the deeper inspection instrument: a five-beat silent opening with Skip, Replay, and reduced-motion summary, followed by Observe/Express/Act capability selection, an inspectable semantic pipeline, local host-policy/feedback trace, and independent microphone/system-audio state simulators. It is a browser teaching instrument, not the .NET runtime or a real device-capture path.
