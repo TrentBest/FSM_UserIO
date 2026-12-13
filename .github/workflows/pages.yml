@@ -146,6 +146,10 @@ jobs:
           grep -F "interaction-observatory.html#creator" _site/demos/blackout-protocol.html
           grep -F "WASD" _site/demos/blackout-protocol.html
           grep -F 'id="look-surface"' _site/demos/blackout-protocol.html
+          grep -F 'id="touch-flashlight"' _site/demos/blackout-protocol.html
+          grep -F 'id="touch-pause"' _site/demos/blackout-protocol.html
+          grep -F 'touch-pause").addEventListener("click"' _site/demos/blackout-protocol.html
+          grep -F 'touch-flashlight").addEventListener("click"' _site/demos/blackout-protocol.html
           grep -F 'lookSurface.setPointerCapture(e.pointerId)' _site/demos/blackout-protocol.html
           grep -F '["pointerup","pointercancel","lostpointercapture"]' _site/demos/blackout-protocol.html
           grep -F 'const magnitude=Math.hypot(f,side);if(magnitude>1)' _site/demos/blackout-protocol.html
