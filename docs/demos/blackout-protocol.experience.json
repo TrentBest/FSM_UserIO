@@ -83,13 +83,13 @@
   ],
   "controls": {
     "movement": "WASD/arrow keys on desktop; dead-zoned analog virtual joystick on touch devices; combined input is clamped to unit magnitude",
-    "look": "Mouse pointer lock on desktop; dedicated right-side captured touch surface on mobile, independent from movement",
+    "look": "Mouse pointer lock on desktop; dedicated right-side captured touch surface on mobile, independent from movement; pointer capture is explicitly released when input resets",
     "interact": "E activates corridor security nodes, opens the gated bulkhead, and inspects repository projections",
     "flashlight": "Desktop button or F toggles the handheld focused beam; thumb-reachable mobile LIGHT control is enabled after blackout",
     "headlamp": "Discoverable optional pickup; broad forward light; does not require restoring ship power",
     "alternateInput": "Q opens a labelled transcript fixture; this is not microphone recognition",
-    "pause": "Escape pauses the field or closes the repository projection; thumb-reachable mobile PAUSE control pauses the field",
-    "touch": "Analog virtual joystick for movement; independent right-side drag surface for looking; thumb-reachable Use, Light, Pause, and transcript-fixture controls; safe-area-aware portrait and short-landscape layout"
+    "pause": "Escape pauses the field or closes the repository projection; thumb-reachable mobile PAUSE control pauses the field; pausing clears held keyboard/joystick/look input and releases active pointer captures",
+    "touch": "Analog virtual joystick for movement; independent right-side drag surface for looking; thumb-reachable Use, Light, Pause, and transcript-fixture controls; safe-area-aware portrait and short-landscape layout; look and movement surfaces suppress browser gestures; held input resets on pause, pointer cancellation, page visibility loss, and window focus loss"
   },
   "audio": {
     "mode": "silent",
