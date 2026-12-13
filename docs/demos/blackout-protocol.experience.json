@@ -82,14 +82,14 @@
     }
   ],
   "controls": {
-    "movement": "WASD/arrows on desktop; analog virtual joystick on touch devices",
-    "look": "Mouse pointer lock on desktop; independent canvas drag on touch devices",
+    "movement": "WASD/arrow keys on desktop; dead-zoned analog virtual joystick on touch devices; combined input is clamped to unit magnitude",
+    "look": "Mouse pointer lock on desktop; dedicated right-side captured touch surface on mobile, independent from movement",
     "interact": "E activates corridor security nodes, opens the gated bulkhead, and inspects repository projections",
-    "flashlight": "Desktop button or F toggles the handheld focused beam",
+    "flashlight": "Desktop button or F toggles the handheld focused beam; thumb-reachable mobile LIGHT control is enabled after blackout",
     "headlamp": "Discoverable optional pickup; broad forward light; does not require restoring ship power",
     "alternateInput": "Q opens a labelled transcript fixture; this is not microphone recognition",
-    "pause": "Escape pauses the field or closes the repository projection",
-    "touch": "Analog virtual joystick for movement; drag open scene space to look; large Use and transcript-fixture controls; safe-area-aware mobile layout"
+    "pause": "Escape pauses the field or closes the repository projection; thumb-reachable mobile PAUSE control pauses the field",
+    "touch": "Analog virtual joystick for movement; independent right-side drag surface for looking; thumb-reachable Use, Light, Pause, and transcript-fixture controls; safe-area-aware portrait and short-landscape layout"
   },
   "audio": {
     "mode": "silent",
@@ -120,7 +120,7 @@
     "The harmonic array, avatar-performed protocol graph, and node-constrained pseudo-code authoring are planned experience directions, not implemented runtime features.",
     "Current scene geometry is not imported from SingularityShipBuilder; ship design integration is a coordination request.",
     "The opening vessel silhouettes are temporary primitive browser geometry, not revisioned SingularityShipBuilder designs or imported ship assets.",
-    "The mobile virtual joystick, canvas drag-look, safe-area layout, and touch actions are implemented in source but have not yet passed real iOS Safari/Android Chrome device acceptance; see FSM_UserIO issue #14."
+    "The mobile virtual joystick, independent captured look surface, safe-area layout, and Use/Light/Pause/transcript-fixture actions are implemented in source but have not yet passed real iOS Safari/Android Chrome device acceptance; see FSM_UserIO issue #14."
   ],
   "rooms": [
     {
