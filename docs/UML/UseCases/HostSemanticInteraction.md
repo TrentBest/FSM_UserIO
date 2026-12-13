@@ -98,4 +98,5 @@
 | Feedback truth | Feedback producer / host | Carries reported feedback; does not prove execution |
 
 ---
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
