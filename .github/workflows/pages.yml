@@ -203,7 +203,10 @@ jobs:
           assert manifest["experienceId"] == "blackout-protocol"
           assert manifest["interactionMode"] == "first-person"
           assert len(manifest["beats"]) == 5
-          assert manifest["controls"]["movement"] == "WASD and arrow keys"
+          assert manifest["controls"]["movement"].startswith("WASD/arrow keys")
+          assert "dedicated right-side" in manifest["controls"]["look"]
+          assert "mobile PAUSE" in manifest["controls"]["pause"]
+          assert "independent right-side" in manifest["controls"]["touch"]
           assert manifest["rooms"][1]["id"] == "repository-projection-chamber"
           assert len(manifest["repositoryProjection"]) == 8
           assert all(item["currentRelationship"] and item["potentialUse"] and item["boundary"] for item in manifest["repositoryProjection"])
