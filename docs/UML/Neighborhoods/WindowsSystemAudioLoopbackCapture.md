@@ -50,7 +50,7 @@ flowchart TB
 - The host remains responsible for disclosure, consent, recording-mode policy, and application authorization.
 - Endpoint enumeration and endpoint-ID selection are implemented in source. This diagram does not establish that device-removal recovery, acquisition cancellation, or real hardware capture has been verified.
 - The documented status is **implemented prototype; hardware verification pending**. A successful compile is not evidence of real endpoint capture.
-- No unit-test class is shown as a consumer here: a dedicated Windows adapter test suite was not verified in the inspected paths.
+- The dedicated [Windows adapter fake-backed test suite](../../../tests/FSM_UserIO.WindowsAudio.Tests/WindowsSystemAudioLoopbackCaptureTests.cs) covers start/factory failures, stop callback races, retry, subscriber isolation, concurrent lifecycle calls, stop/dispose timeout retention, and reentrant stop. These tests do not verify physical Windows endpoints or WASAPI hardware behavior.
 
 ## Related views
 
