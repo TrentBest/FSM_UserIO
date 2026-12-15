@@ -73,6 +73,7 @@ This sample uses the published Alpha 1 package. Its key-to-intent mapping and ho
 
 ## 4. Choose the next path
 
+- [Consumer integration guide](CONSUMER_INTEGRATION.md) — published-package versus repository-source consumption, the confirmed AnyApp integration, and consumer acceptance evidence.
 - [API contracts](API_CONTRACTS.md) — constructor invariants, equality, payload and context contracts, and non-guarantees.
 - [Architecture](ARCHITECTURE.md) — ownership boundaries and dependency direction.
 - [Theory](THEORY.md) — why capability, observation, expression, intent, authority, and execution stay distinct.
