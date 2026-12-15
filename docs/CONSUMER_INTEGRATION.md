@@ -18,7 +18,9 @@ This guide records the integration modes that are actually present in the reposi
 
 Do not assume that the published package contains development-only contracts. At the time of this guide, Alpha 1 exposes `SemanticIntent`; the expanded interaction envelope, capability/observation/expression values, payload/context/feedback values, and audio source lifecycle contract are present on `development` and require a separately approved package release before they become package-consumer APIs.
 
-## 2. Confirmed Workshop consumer: AnyApp
+## 2. Confirmed Workshop consumers and proof levels
+
+### AnyApp — active integration surface
 
 The current AnyApp project provides two dependency modes:
 
@@ -37,6 +39,12 @@ The concrete AnyApp example currently uses `SemanticIntent`. Its use of the expa
 Evidence inspected for this integration:
 - [AnyApp project dependency declarations](https://github.com/TrentBest/AnyApp/blob/development/AnyApp.csproj)
 - [AnyApp semantic exchange](https://github.com/TrentBest/AnyApp/blob/development/WorkshopSemanticExchange.cs)
+
+### SimpleDemos — pinned compiled consumer proof
+
+[SimpleDemos](https://github.com/TrentBest/SimpleDemos) has a separately recorded compiled consumer proof for keyboard/pointer fixtures mapped to a shared semantic intent and evaluated by host-owned policy. The proof is pinned to FSM_UserIO development revision [`a0ae8cb`](https://github.com/TrentBest/FSM_UserIO/commit/a0ae8cb1ee34330d8e0c287b1099623f2f8b2596).
+
+This is useful independent-consumer evidence, but it is deliberately narrower than a production adapter integration: it does not establish physical-device discovery, reusable platform adapters, GUI integration, or adoption of every current development contract. Treat it as a reproducible historical proof at the recorded dependency revision, not as evidence that SimpleDemos tracks today's development head.
 
 ## 3. The consumer integration pattern
 
