@@ -1,0 +1,121 @@
+<!-- The Singularity Workshop moniker -->
+<p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Renderer/development/docs/assets/moniker.svg" alt="The Singularity Workshop — animated workshop moniker" width="720" /></a></p>
+
+# Consumer Integration: Package, Source, and Host Boundaries
+
+FSM_UserIO is intended to be consumed by Workshop repositories without making those repositories depend on its implementation details or moving application authority into the interaction layer.
+
+This guide records the integration modes that are actually present in the repository ecosystem and the evidence required before calling a consumer integration complete.
+
+## 1. Choose the dependency mode deliberately
+
+| Mode | Reference | What the consumer receives | Current status |
+|---|---|---|---|
+| Published package | `TheSingularityWorkshop.FSM_UserIO 0.1.0-alpha.1` | Published `SemanticIntent` contract | Public Alpha 1 baseline |
+| Repository-source development | Project reference to `FSM_UserIO/TheSingularityWorkshop.FSM_UserIO.csproj` | Current development core contracts | Used by AnyApp's repository-source build mode |
+| Windows audio adapter | Project reference to `FSM_UserIO/src/FSM_UserIO.WindowsAudio/FSM_UserIO.WindowsAudio.csproj` | Windows-specific WASAPI loopback adapter | Optional, Windows-only; separate from the core |
+| Consumer-local adapter | Consumer-owned code | Native event/device handling translated into UserIO values | Correct place for application- or platform-specific mappings |
+
+Do not assume that the published package contains development-only contracts. At the time of this guide, Alpha 1 exposes `SemanticIntent`; the expanded interaction envelope, capability/observation/expression values, payload/context/feedback values, and audio source lifecycle contract are present on `development` and require a separately approved package release before they become package-consumer APIs.
+
+## 2. Confirmed Workshop consumer: AnyApp
+
+The current AnyApp project provides two dependency modes:
+
+- **Package mode:** references `TheSingularityWorkshop.FSM_UserIO 0.1.0-alpha.1`.
+- **Repository-source mode:** references the FSM_UserIO core project and, when present, the separate WindowsAudio adapter project.
+
+AnyApp's `WorkshopSemanticExchange` demonstrates the intended ownership split:
+
+1. ProtocolAi defines the host's semantic vocabulary and deterministic symbol identities.
+2. GrammarAi defines which semantic symbols are structurally admitted by the host grammar.
+3. FSM_UserIO carries the resulting `SemanticIntent`.
+4. AnyApp owns the exchange and its host-side validation; a grammar match is not authorization or execution.
+
+The concrete AnyApp example currently uses `SemanticIntent`. Its use of the expanded development contracts must not be inferred from the presence of a repository-source ProjectReference. A dependency reference proves availability, not that a consumer has adopted every API.
+
+Evidence inspected for this integration:
+- [AnyApp project dependency declarations](https://github.com/TrentBest/AnyApp/blob/development/AnyApp.csproj)
+- [AnyApp semantic exchange](https://github.com/TrentBest/AnyApp/blob/development/WorkshopSemanticExchange.cs)
+
+## 3. The consumer integration pattern
+
+Keep source-specific behavior in the consumer or its adapter. Keep the host decision in the consumer. Use FSM_UserIO to carry the semantic value across that boundary.
+
+```text
+native source / UI / automation / agent
+                 |
+                 v
+       consumer-owned adapter
+                 |
+        source-neutral values
+                 |
+                 v
+             FSM_UserIO
+                 |
+          semantic intent
+                 |
+                 v
+       consumer-owned host policy
+                 |
+        validation / authorization
+                 |
+                 v
+        consumer-owned execution
+```
+
+A minimal published-package consumer can start with:
+
+```csharp
+using TheSingularityWorkshop.FSM_UserIO;
+
+SemanticIntent intent = new("open.forge", protocolId: 4200);
+
+// The consumer resolves vocabulary, validates context, authorizes,
+// and performs any effect. The intent itself grants no permission.
+if (HostPolicyAllows(intent))
+{
+    ExecuteHostOperation(intent);
+}
+```
+
+`HostPolicyAllows` and `ExecuteHostOperation` above are placeholders for consumer-owned functions, not FSM_UserIO APIs.
+
+When consuming development-source contracts, the consumer may additionally carry observation, expression, correlation context, opaque payload, feedback, and a `SemanticInteraction` envelope. The host still owns interpretation, trust, validation, authorization, and effects.
+
+## 4. Integration acceptance checklist
+
+A consuming repository should provide evidence for each applicable item:
+
+- [ ] Dependency mode is explicit: published package or repository-source project reference.
+- [ ] The referenced version or source commit is recorded in the consumer's build evidence.
+- [ ] Native events, device SDKs, GUI events, and platform types remain outside the platform-neutral core.
+- [ ] At least two different source forms can map to the same application-owned semantic intent where that is a real consumer requirement.
+- [ ] The host demonstrates both acceptance and rejection paths.
+- [ ] A structurally valid or recognized intent is not treated as authorization.
+- [ ] Any platform adapter has its own lifecycle, failure, disposal, and device-specific tests.
+- [ ] Documentation distinguishes runnable integration from illustrative fixtures and future intent.
+- [ ] The consumer's CI builds against the exact dependency mode it claims to support.
+
+Do not add a universal adapter, capability registry, transport, session manager, or authorization service to FSM_UserIO merely to simplify one consumer. A shared public contract needs a demonstrated consumer requirement, a clear owner, a testable invariant, and understood compatibility semantics.
+
+## 5. Current ecosystem evidence and next proof
+
+The repository search performed for this review found AnyApp as the concrete cross-repository code consumer of the package identifier. FSM_UserIO's own published-package and development-source samples remain important contract tests, but they are not independent Workshop consumers.
+
+The next useful consumer proof is therefore not another abstract API. It is an explicit AnyApp integration test that builds in both dependency modes, records the selected FSM_UserIO revision/package version, and verifies the same host-owned semantic exchange behavior in each mode. A second independent consumer should be added only when its real interaction requirements establish a shared contract.
+
+## 6. Release and ownership guardrails
+
+- `development` is the active implementation and consumer-integration target.
+- `master` remains the published package baseline.
+- The current published package remains `0.1.0-alpha.1`.
+- A successful source build, package artifact, Pages deployment, or consumer test does not authorize NuGet publication.
+- Do not merge, publish, or change the published baseline as part of ordinary integration work without the required explicit approval.
+
+See [Onboarding](ONBOARDING.md), [Integration Walkthrough](INTEGRATION_WALKTHROUGH.md), [API Contracts](API_CONTRACTS.md), and [Ownership Matrix](OWNERSHIP_MATRIX.md).
+
+---
+
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
