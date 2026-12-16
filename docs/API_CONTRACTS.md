@@ -17,12 +17,16 @@ This page documents the public contracts compiled from the current `development`
 | `InteractionContext` | Carry correlation and optional participant/session labels | Non-empty correlation ID; optional labels remain application-owned |
 | `SemanticFeedback` / `FeedbackKind` | Carry non-authoritative feedback for an interaction | Non-empty correlation ID and message; kind does not prove execution |
 | `SemanticPayload` | Carry opaque application-owned bytes with content/schema labels | Defensive byte copies and value equality; no serializer or schema registry |
+| `AudioCaptureSourceStatus` | Describe one microphone or system-audio source lifecycle | Immutable validated transitions; status is not permission or resource ownership |
+| `AudioCaptureSourceKind` | Distinguish microphone from system/output audio | Defined source enum values only |
+| `AudioCaptureSourceState` | Describe source acquisition and capture lifecycle | Defined states and explicit transition rules |
+| `AudioCaptureStateEvidence` | Distinguish direct observation from host estimate | Evidence class is explicit; estimate is not proof of acquisition |
 
 All record contracts are immutable sealed records with value equality. `SemanticPayload` is an immutable value object with byte-wise equality and defensive copies. Constructor validation rejects invalid values instead of silently normalizing them.
 
 ## Audio capture source lifecycle
 
-The platform-neutral `AudioCaptureSourceStatus` contract describes microphone and system/output audio independently. It distinguishes unsupported, not requested, request pending, denied, unavailable, ready, capturing, cancelled, and failed states. State transitions are validated and immutable; direct observations are distinguishable from host-reported estimates. The contract carries source-neutral error codes and recovery guidance without importing browser or OS types.
+The platform-neutral `AudioCaptureSourceStatus` contract describes microphone and system/output audio independently. `AudioCaptureSourceKind` defines `Microphone` and `SystemAudio`; `AudioCaptureSourceState` defines `NotRequested`, `Unsupported`, `RequestPending`, `Denied`, `Unavailable`, `Ready`, `Capturing`, `Cancelled`, and `Failed`; `AudioCaptureStateEvidence` defines `Observed` and `HostReportedEstimate`. State transitions are validated and immutable; direct observations are distinguishable from host-reported estimates. The contract carries source-neutral error codes and recovery guidance without importing browser or OS types.
 
 This contract does not acquire audio, manage device resources, mix sources, grant permission, or decide whether partial source availability satisfies the host's selected mode. See [Audio capture source contract](AUDIO_CAPTURE_CONTRACT.md) for the transition table and ownership rules. The [Windows system-audio loopback decision](WINDOWS_SYSTEM_AUDIO_LOOPBACK.md) records the native adapter boundary and the real-device verification gates.
 
@@ -144,7 +148,7 @@ These samples intentionally prove different compatibility boundaries: the first 
 
 ## Verification and release status
 
-Implementation: `SemanticIntent.cs`, `SemanticInteraction.cs` (including the `SemanticInteraction` envelope), and `AudioCaptureSourceStatus.cs`. Tests: `tests/FSM_UserIO.Tests/SemanticIntentTests.cs` and `tests/FSM_UserIO.Tests/SemanticInteractionTests.cs`. The build workflow verifies compilation, tests/coverage, the published-package consumer, the development-source semantic interaction sample, package metadata/contents, and the same semantic sample against the generated CI package. The current package version remains `0.1.0-alpha.1`; CI package versions are isolated artifacts, not releases. Only a successful run for the exact commit verifies that commit. Package version remains `0.1.0-alpha.1`; publication requires explicit owner authorization.
+Implementation: `SemanticIntent.cs`, `SemanticInteraction.cs` (including the `SemanticInteraction` envelope), and `AudioCaptureSourceStatus.cs`. Core tests: `tests/FSM_UserIO.Tests/SemanticIntentTests.cs`, `tests/FSM_UserIO.Tests/SemanticInteractionTests.cs`, and `tests/FSM_UserIO.Tests/AudioCaptureSourceStatusTests.cs`. Separate Windows adapter tests live in `tests/FSM_UserIO.WindowsAudio.Tests`; they do not belong to the platform-neutral core package. The build workflow verifies compilation, tests/coverage, the published-package consumer, the development-source semantic interaction sample, package metadata/contents, and the same semantic sample against the generated CI package. The current package version remains `0.1.0-alpha.1`; CI package versions are isolated artifacts, not releases. Only a successful run for the exact commit verifies that commit. Package version remains `0.1.0-alpha.1`; publication requires explicit owner authorization.
 
 ---
 
