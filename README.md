@@ -21,7 +21,7 @@ This repository follows the two-branch Sith policy:
 - **`master`** is the release-aligned branch and preserves the last published/released state. It is not the place for ongoing development work.
 
 Keep routine changes on `development`. Promotion to `master`, package publication, and external releases are separate governed actions. Site deployment, where configured, follows this repository's explicit workflow and does not change the roles of the two branches.
-> **Platform-neutral contracts for user-facing input and output capabilities.**
+> **Platform-neutral semantic interaction contracts across participating forms.**
 
 ![FSM_UserIO semantic interaction domain map: implemented development-source contracts, the published Alpha 1 boundary, and neighboring ownership responsibilities](docs/assets/userio-domain-map.svg)
 
@@ -123,7 +123,7 @@ The package begins from a more fundamental question:
 
 > **What can the interacting form sense, express, or perform, and what semantic interaction does that capability produce?**
 
-The user is the person interacting with the application. That person may use a keyboard, controller, touch surface, gaze system, speech interface, or accessibility technology. The common abstraction is not a particular device; it is the **semantic interaction** that the application receives.
+A human user is a central participant and may interact through a keyboard, controller, touch surface, gaze system, speech interface, or accessibility technology. A host may also deliberately map a robot, service, software process, or AI proposal into the same source-neutral semantic boundary. The common abstraction is not a particular device or a generic message bus; it is the **semantic interaction** that the application chooses to interpret.
 
 ## The vision
 
