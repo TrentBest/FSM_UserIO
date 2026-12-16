@@ -5,7 +5,7 @@
 
 ## Boundary statement
 
-**FSM_UserIO is the platform-neutral, human-facing semantic input/output boundary between a person's interaction and application-owned meaning.**
+**FSM_UserIO is the platform-neutral semantic interaction boundary between a participating form—human or computational—and application-owned meaning.**
 
 It is not a device framework, GUI framework, rendering framework, authorization framework, or execution framework.
 
@@ -99,29 +99,29 @@ The platform-neutral core project (`TheSingularityWorkshop.FSM_UserIO.csproj`) h
 
 The repository also contains an explicitly separate Windows adapter project, `src/FSM_UserIO.WindowsAudio`. It targets `net10.0-windows` and references NAudio 2.2.1 to implement WASAPI system-audio loopback. That dependency belongs to the adapter only; it does not enter the platform-neutral core project or its NuGet dependency graph. The adapter has a dedicated Windows CI workflow and deterministic fake-capture tests.
 
-## Human participant and interaction form
+## Participating form and interaction source
 
-The participant at the UserIO boundary is a person. The form is the modality or interface through which that person interacts in a particular context: keyboard, touch, speech, gaze, switch access, controller, or another human-facing surface.
+A participant at this boundary may be a person, robot, virtual entity, AI agent, remote operator, or software process. Its form is the modality or mechanism through which it senses, expresses, or requests action in a particular application context: keyboard, touch, speech, gaze, switch access, controller, service event, agent proposal, or another hardware/software surface.
 
-A person may move between forms without changing the application meaning of an interaction. A platform adapter translates the form's native events into source-neutral UserIO values; the host interprets those values in the active application context.
+A participant may move between forms without changing the application meaning of an interaction. A platform adapter or host mapping translates source-specific events into source-neutral UserIO values; the host interprets those values in the active application context.
 
-Devices, services, AI models, and software processes may provide observations, suggestions, or supporting data to the application. They are not thereby the human user. In an AI-assisted experience, an AI suggestion becomes a human interaction only when it is presented and the person responds through a human-facing form. Machine telemetry and agent-to-agent messages belong to their own contracts, not to UserIO.
+A device, service, AI model, or software process can itself be an interaction participant when the host deliberately maps its output into a semantic observation, expression, or proposal. This does not make UserIO a generic message bus: raw telemetry, arbitrary agent-to-agent messaging, transport, identity/trust, and delivery guarantees remain with their owning contracts. An AI suggestion presented to a person is not that person's intent; it remains a separate proposal until the host's application policy interprets or accepts it.
 
-FSM_UserIO does not define a universal person, identity, account, or device hierarchy.
+FSM_UserIO does not define a universal participant, person, identity, account, or device hierarchy.
 
 ## Capability
 
-A capability describes an interaction a human-facing form can support in a given application context: receiving information, expressing a value or request, or asking the application to perform an action.
+A capability describes an interaction a participating form can support in a given application context: receiving information, expressing a value or request, or asking the application to perform an action.
 
 Capability is intentionally contextual. A touch surface may expose controls that a voice interface does not; an accessibility switch may provide an alternate way to express the same application intent. A form's ability to express an action request does not mean the application is authorized to perform it.
 
-Device capabilities and AI tool capabilities belong to the systems that own those devices and tools. They must not be mistaken for UserIO capabilities or for a person's authorization.
+Device and AI-tool capabilities belong to the systems that own those devices and tools. A host may project a selected capability into UserIO as a descriptive value; that value is not a grant of permission or evidence of a person's authorization.
 
 Therefore capability must remain distinct from policy.
 
 ## Observation and expression
 
-A human-facing source adapter may translate a person's interaction with a physical or software surface into a source-neutral representation. Other systems may supply context or suggestions, but those are not substitutes for the person's interaction.
+A source adapter or host mapping may translate a human or computational participant's event into a source-neutral representation. The host decides whether that representation is an observation, proposal, or application-owned intent; UserIO does not infer meaning from the source.
 
 Examples include:
 
@@ -131,7 +131,7 @@ gaze selection           -> human expression
 spoken request           -> human expression
 AI suggestion displayed  -> presentation to the person
 person confirms          -> human expression
-machine telemetry        -> separate machine-data contract
+machine telemetry        -> separate machine-data contract unless deliberately mapped as interaction evidence
 ```
 
 These examples illustrate the boundary. The current `development` source now provides source-neutral contracts for capability descriptions, observations, expressions, opaque payloads, intent, correlation context, and feedback. They still do not define actor hierarchies or source-specific APIs.
