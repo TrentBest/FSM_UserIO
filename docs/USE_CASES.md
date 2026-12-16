@@ -3,7 +3,7 @@
 
 # What can you build with FSM_UserIO?
 
-FSM_UserIO is useful when an application needs to preserve **what a person's interaction means** while allowing the way it is produced or presented to change.
+FSM_UserIO is useful when an application needs to preserve **what a participating form's interaction means** while allowing the way it is produced or presented to change. A participant may be a human, robot, virtual entity, AI agent, or software process; the host deliberately maps its source event into semantic interaction.
 
 The examples below are integration patterns. They describe where the semantic boundary helps; they do not imply that the core package includes a browser API, a native device SDK, a speech recognizer, a GUI framework, or an authorization engine.
 
@@ -18,7 +18,8 @@ keyboard shortcut ─┐
 touch interaction ─┤
 voice request ─────┤
 gaze / switch ────┼──> "open-settings" ──> host policy
-person confirms AI suggestion ─┘
+person confirms AI suggestion ─┤
+service / agent proposal ─────┘
 ```
 
 The host decides whether the intent is valid and permitted. The source does not get to make that decision merely by producing an interaction.
@@ -41,7 +42,7 @@ A controller trigger, hand pose, gaze selection, or contextual interaction can e
 
 A human operator may use a keyboard, touch panel, voice interface, or accessibility device to interact with a control application. UserIO helps keep the operator's semantic input separate from telemetry, hardware state, and machine-control implementation.
 
-**Boundary:** device telemetry and control protocols belong to their owning systems. UserIO carries the human-facing interaction; the host retains validation, authorization, and control decisions.
+**Boundary:** device telemetry and control protocols belong to their owning systems. UserIO carries an operator or supervisory agent's intentionally mapped semantic interaction; the host retains validation, authorization, and control decisions.
 
 ### Voice and audio interaction
 
@@ -51,17 +52,17 @@ Audio capture, transcription, interpretation, and application intent are differe
 
 **Boundary:** browser/OS APIs and native adapters acquire audio; a recognizer or host interprets it; UserIO does not ship speech recognition or grant permission to act on a transcript.
 
-### AI-assisted interfaces
+### AI-assisted and agent-mediated interactions
 
-An AI assistant can help a person discover options, explain controls, summarize information, or prepare a suggested action. UserIO remains the human interaction boundary: the person's response is not confused with the assistant's suggestion, and neither is confused with host authorization.
+An AI assistant can help a person discover options, explain controls, summarize information, or prepare a suggested action. A host may also accept a software agent's proposal as a semantic interaction from a computational participant. Keep the distinctions explicit: an agent proposal is not a human user's intent, a well-formed intent is not authorization, and a reported capability is not permission.
 
-**Boundary:** the AI system owns its suggestions; the host owns validation, trust, policy, authorization, and execution. A protocol identifier is not authentication.
+**Boundary:** the AI/agent system owns its proposal and source mechanics; the host owns interpretation, trust, validation, policy, authorization, and execution. A protocol identifier or producer-supplied source label is not authentication.
 
-### Multimodal applications
+### Robots, services, and software processes
 
-A person may move between keyboard, touch, voice, gaze, and accessibility modalities during one application session. Keeping the semantic operation stable means the application does not need a different domain action for every input device. Output and feedback can likewise be presented through the surface appropriate to the user and context.
+A robot sensor, background service, or software process may produce an observation or proposal that the host deliberately maps into the same source-neutral semantic boundary. This lets the host apply one consistent interpretation and policy boundary without pretending that machine telemetry is a human command.
 
-**Boundary:** each presentation surface owns its rendering and delivery behavior. UserIO does not define a GUI, transport protocol, or device SDK.
+**Boundary:** the device, service, or agent owns its acquisition and native protocol; the host decides whether an event is meaningful interaction evidence. Raw telemetry, arbitrary agent-to-agent messages, transport, and device control remain outside UserIO.
 
 ## The Workshop stack: who owns what?
 
@@ -74,10 +75,10 @@ A person may move between keyboard, touch, voice, gaze, and accessibility modali
 | State-machine application behavior | [FSM_API](https://github.com/TrentBest/FSM_API) |
 | Runtime composition | [FSM_COS](https://github.com/TrentBest/FSM_COS) |
 | Authoritative Hub workflow execution | [FSM_Execution](https://github.com/TrentBest/FSM_Execution) |
-| Human input acquisition and native events | Platform/source adapter |
+| Input acquisition and native source events | Platform/source adapter |
 | Domain meaning, policy, authorization, side effects | Host/application |
 
-These are ownership boundaries, not a mandatory dependency chain. FSM_UserIO is the human-facing input/output boundary. It does not become an autonomous-agent messaging API, machine-telemetry contract, or workflow executor. It currently has no runtime package dependencies and must remain usable without the rest of the Workshop stack.
+These are ownership boundaries, not a mandatory dependency chain. FSM_UserIO is a source-neutral semantic interaction boundary, not an autonomous-agent messaging bus, machine-telemetry transport, or workflow executor. It currently has no runtime package dependencies and must remain usable without the rest of the Workshop stack.
 
 ## Start building
 
