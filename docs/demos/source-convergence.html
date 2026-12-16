@@ -35,7 +35,7 @@ h1 span{color:var(--mint)}
 .setup{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
 .field{display:grid;gap:7px}.field label{color:#9db8c4;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase}
 select{width:100%;padding:11px;background:#071722;border:1px solid #365466}
-.source-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.source-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 .source{border:1px solid #2c4b5b;background:linear-gradient(160deg,#102635,#0a1722);padding:16px;min-height:190px;display:flex;flex-direction:column;gap:9px}
 .source .glyph{font-size:25px;color:var(--cyan)}
 .source h3{font-size:1rem;margin:0}.source p{font-size:.76rem;color:var(--muted);margin:0;flex:1}
@@ -56,7 +56,7 @@ pre,textarea{width:100%;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;bac
 pre{min-height:180px;max-height:360px;overflow:auto}
 textarea{min-height:180px;resize:vertical}
 .code-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.explain{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 42px}
+.explain{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 42px}
 .explain article{border-top:1px solid #477082;padding:14px 12px 0}
 .explain b{display:block;color:var(--cyan);font:10px var(--mono);letter-spacing:.1em;margin-bottom:7px}
 .explain p{margin:0;color:var(--muted);font-size:.78rem}
@@ -77,7 +77,7 @@ footer a{color:#b3dbe4}
 <section class="hero">
 <div><div class="kicker">FIELD EXPERIMENT 02 · CROSS-MODAL SEMANTICS</div>
 <h1>One meaning.<br><span>Many signals.</span></h1>
-<p>Send the same application-owned intent through different interaction forms. Watch each source contribute its own evidence and correlation context—then see the host make a separate decision for each request.</p></div>
+<p>Send one application-owned intent through human and computational participants. Compare each source’s evidence and correlation context, then watch the host distinguish ordinary requests from an agent proposal that needs review.</p></div>
 <div class="hero-meta">SOURCE CONVERGENCE LAB<br>MODE: LOCAL TEACHING MODEL<br>AUTHORITY: HOST APPLICATION<br>NETWORK: DISABLED</div>
 </section>
 <section class="panel" aria-labelledby="composer-title">
@@ -85,17 +85,18 @@ footer a{color:#b3dbe4}
 <div class="panel-body">
 <div class="setup">
 <div class="field"><label for="intent">Shared semantic intent</label><select id="intent"><option value="beacon.repair">beacon.repair · request beacon repair</option><option value="airlock.open">airlock.open · request airlock access</option><option value="system.status">system.status · inspect system status</option><option value="workflow.pause">workflow.pause · request a pause</option></select></div>
-<div class="field"><label for="policy">Illustrative host response</label><select id="policy"><option value="Accepted">Accepted · continue host validation</option><option value="Rejected">Rejected · deny this request</option><option value="ClarificationRequired">Clarification required · ask the person</option><option value="Failed">Failed · host reports failure</option></select></div>
+<div class="field"><label for="policy">Illustrative host response for human signals</label><select id="policy"><option value="Accepted">Accepted · continue host validation</option><option value="Rejected">Rejected · deny this request</option><option value="ClarificationRequired">Clarification required · ask the person</option><option value="Failed">Failed · host reports failure</option></select></div>
 </div>
-<div class="kicker" style="margin:8px 0 12px">02 / Emit an independent signal from each form</div>
+<div class="kicker" style="margin:8px 0 12px">02 / Emit an independent signal from each participant</div>
 <div class="source-grid">
 <article class="source"><div class="glyph" aria-hidden="true">⌨</div><h3>Keyboard</h3><p>A key-down observation becomes an application-owned request.</p><small>keyboard.key-down<br>Source: keyboard-adapter</small><button type="button" data-source="keyboard">Emit keyboard signal ↗</button></article>
 <article class="source"><div class="glyph" aria-hidden="true">◉</div><h3>Touch</h3><p>A target activation expresses the same selected meaning.</p><small>touch.target-activated<br>Source: touch-adapter</small><button type="button" data-source="touch">Tap touch surface ↗</button></article>
 <article class="source"><div class="glyph" aria-hidden="true">〰</div><h3>Voice transcript</h3><p>A transcript fixture proposes the request; no microphone is opened.</p><small>transcript.recognized<br>Source: transcript-fixture</small><button type="button" data-source="voice">Submit transcript ↗</button></article>
 <article class="source"><div class="glyph" aria-hidden="true">◎</div><h3>Access switch</h3><p>A switch activation provides an accessible alternate form.</p><small>switch.activated<br>Source: switch-adapter</small><button type="button" data-source="switch">Activate switch ↗</button></article>
+<article class="source"><div class="glyph" aria-hidden="true">◇</div><h3>Planning agent</h3><p>A software participant proposes the same candidate intent; the host asks for review.</p><small>agent.proposal-created<br>Source: planning-agent</small><button type="button" data-source="agent">Submit proposal ↗</button></article>
 </div>
-<div class="actions"><button type="button" class="primary" id="emit-all">Run all four signals ↗</button><button type="button" id="clear">Clear experiment ↺</button></div>
-<div class="notice"><strong>Important:</strong> every button emits a separate teaching event. These examples converge only because the application maps each source to the selected intent. FSM_UserIO does not merge, order, deduplicate, authenticate, authorize, or execute them. The voice path is a transcript fixture, not live recognition.</div>
+<div class="actions"><button type="button" class="primary" id="emit-all">Run all five signals ↗</button><button type="button" id="clear">Clear experiment ↺</button></div>
+<div class="notice"><strong>Important:</strong> every button emits a separate teaching event. The four human-input fixtures use the selected host response; the planning-agent proposal always receives <code>ClarificationRequired</code> in this teaching model. Its source label is descriptive, not authentication. FSM_UserIO does not merge, order, deduplicate, authenticate, authorize, or execute events. The voice path is a transcript fixture, not live recognition, and the agent path is not a live model.</div>
 </div>
 </section>
 <div class="lab-grid">
@@ -106,7 +107,7 @@ footer a{color:#b3dbe4}
 <div class="readout-card"><small>Shared semantic meaning</small><b id="shared-intent">beacon.repair</b></div>
 <div class="readout-card"><small>Distinct correlation IDs</small><b id="correlation-count">0</b></div>
 </div>
-<ol class="event-list" id="events" aria-live="polite"><li><div><strong>Awaiting first signal</strong><small>Choose one of the four forms above.</small></div><span class="status">IDLE</span></li></ol>
+<ol class="event-list" id="events" aria-live="polite"><li><div><strong>Awaiting first signal</strong><small>Choose one of the five participants above.</small></div><span class="status">IDLE</span></li></ol>
 </div>
 </section>
 <section class="panel" aria-labelledby="record-title">
@@ -131,6 +132,7 @@ footer a{color:#b3dbe4}
 <article><b>SAME INTENT ≠ SAME EVENT</b><p>Different forms can express the same application vocabulary. Each observation still has its own source and timestamp.</p></article>
 <article><b>CORRELATION IS NOT DEDUPLICATION</b><p>Each envelope has a distinct correlation ID. Ordering, replay, grouping, and deduplication remain application or transport responsibilities.</p></article>
 <article><b>FEEDBACK IS NOT EXECUTION</b><p>The host response is a separate illustrative report. Even “Accepted” does not prove an operation ran or grant future authority.</p></article>
+<article><b>PROPOSAL IS NOT PERMISSION</b><p>A software-agent proposal remains a proposal. This host asks for clarification; UserIO does not authenticate its source or authorize an action.</p></article>
 </div>
 <footer><span>FSM_USERIO · SOURCE CONVERGENCE LAB</span><span><a href="../interaction-observatory.html">Return to Observatory</a> · <a href="https://github.com/TrentBest/FSM_UserIO">Source and tests</a></span></footer>
 </div>
@@ -141,7 +143,8 @@ const sources={
  keyboard:{label:"Keyboard",source:"keyboard-adapter",observation:"keyboard.key-down",expression:"request.semantic-action",capability:"keyboard-navigation"},
  touch:{label:"Touch",source:"touch-adapter",observation:"touch.target-activated",expression:"request.semantic-action",capability:"touch-activation"},
  voice:{label:"Voice transcript fixture",source:"transcript-fixture",observation:"transcript.recognized",expression:"request.semantic-action",capability:"voice-expression"},
- switch:{label:"Accessibility switch",source:"switch-adapter",observation:"switch.activated",expression:"request.semantic-action",capability:"switch-activation"}
+ switch:{label:"Accessibility switch",source:"switch-adapter",observation:"switch.activated",expression:"request.semantic-action",capability:"switch-activation"},
+ agent:{label:"Planning-agent proposal",source:"planning-agent",observation:"agent.proposal-created",expression:"request.semantic-action",capability:"agent-proposal",participantId:"planning-agent"}
 };
 const policies={
  Accepted:{message:"Accepted for further host validation; no operation was executed.",className:""},
@@ -159,16 +162,16 @@ function csharpString(value){return JSON.stringify(value);}
 function emit(sourceKey){
  const source=sources[sourceKey];if(!source)return;
  sequence++;
- const intent=$("intent").value,policy=policies[$("policy").value],now=new Date().toISOString(),correlationId=guid();
+ const intent=$("intent").value,feedbackKind=sourceKey==="agent"?"ClarificationRequired":$("policy").value,policy=policies[feedbackKind],now=new Date().toISOString(),correlationId=guid();
  const event={
   sequence,sourceKey,source:source.label,capability:{name:source.capability,mode:"Express"},
   interaction:{
    intent:{name:intent},
-   context:{correlationId},
+   context:{correlationId,participantId:source.participantId||"visitor"},
    observation:{name:source.observation,observedAt:now,source:source.source},
-   expression:{name:source.expression,expressedAt:now,source:source.source}
+   expression:{name:sourceKey==="agent"?"proposal:"+intent:source.expression,expressedAt:now,source:source.source}
   },
-  feedback:{correlationId,kind:$("policy").value,message:policy.message}
+  feedback:{correlationId,kind:feedbackKind,message:policy.message}
  };
  events.push(event);selected=event;render();
 }
@@ -209,7 +212,7 @@ function renderSelected(){
   "",
   "var correlationId = Guid.Parse("+csharpString(selected.interaction.context.correlationId)+");",
   "var intent = new SemanticIntent("+csharpString(selected.interaction.intent.name)+");",
-  "var context = new InteractionContext(correlationId);",
+  "var context = new InteractionContext(correlationId, ParticipantId: "+csharpString(selected.interaction.context.participantId)+");",
   "var observation = new SemanticObservation("+csharpString(selected.interaction.observation.name)+", DateTimeOffset.Parse("+csharpString(selected.interaction.observation.observedAt)+"), Source: "+csharpString(selected.interaction.observation.source)+");",
   "var expression = new SemanticExpression("+csharpString(selected.interaction.expression.name)+", DateTimeOffset.Parse("+csharpString(selected.interaction.expression.expressedAt)+"), Source: "+csharpString(selected.interaction.expression.source)+");",
   "var interaction = new SemanticInteraction(intent, context, observation, expression);",
@@ -227,7 +230,7 @@ function clear(){
  render();
 }
 document.querySelectorAll("[data-source]").forEach(button=>button.addEventListener("click",()=>emit(button.dataset.source)));
-$("emit-all").addEventListener("click",()=>["keyboard","touch","voice","switch"].forEach(emit));
+$("emit-all").addEventListener("click",()=>["keyboard","touch","voice","switch","agent"].forEach(emit));
 $("clear").addEventListener("click",clear);
 $("intent").addEventListener("change",()=>{if(events.length){events=[];selected=null;render();$("record").textContent="Intent changed. Emit new signals to compare the new meaning."; $("selected-source").textContent="—";$("feedback-kind").textContent="None";$("csharp").value="// Emit a signal to generate a C# example."; }$("shared-intent").textContent=$("intent").value;});
 $("copy").addEventListener("click",async()=>{if(!selected){$("copy-status").textContent="Emit a signal first.";return;}try{await navigator.clipboard.writeText($("csharp").value);$("copy-status").textContent="C# example copied.";}catch{$("csharp").focus();$("csharp").select();$("copy-status").textContent="Clipboard unavailable; source selected. Copy with Ctrl+C / Cmd+C."; }});

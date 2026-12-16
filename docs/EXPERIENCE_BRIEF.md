@@ -56,7 +56,7 @@ The published NuGet `0.1.0-alpha.1` package contains only the original `Semantic
 
 A capability declaration is not a live device inventory. `InteractionCapability` currently carries an application-defined name and an Observe / Express / Act mode; it does not enumerate connected keyboards, pointers, touch surfaces, gamepads, voice sources, or accessibility switches, and it does not report permission or connection state. The host/platform adapter must discover actual source availability and lifecycle. GUI or another selected surface chooses the corresponding controls and hints from that real information and live pointer/touch signals. Each source adapter can still map its native event to the same application-owned `SemanticIntent` and `SemanticInteraction` shape. This keeps the semantic boundary stable across input modalities without teaching the core about device APIs or guessing from a user-agent string.
 
-The Source Convergence Lab is an illustrative mapping instrument, not a runtime source detector. Its keyboard, touch, transcript-fixture, and accessibility-switch inputs are independent browser-side fixtures. No production GUI adaptive-control integration or universal capability negotiation is claimed.
+The Source Convergence Lab is an illustrative mapping instrument, not a runtime source detector. Its keyboard, touch, transcript-fixture, accessibility-switch, and planning-agent proposal inputs are independent browser-side fixtures. No production GUI adaptive-control integration or universal capability negotiation is claimed.
 
 ## Primary entrance: BLACKOUT PROTOCOL
 
@@ -115,7 +115,7 @@ The exhibit demonstrates a simple source-to-semantic mapping: a button press is 
 | Demonstration | What it shows | What it does not prove |
 |---|---|---|
 | [The Fourfold Signal](demos/fourfold-signal.html) | A playable Simon-style sequence game, four culturally named signals, keyboard/pointer input, and user-controlled tones | It is browser-side teaching UI; it does not load the .NET assembly or prove a production adapter |
-| [Source Convergence Lab](demos/source-convergence.html) | Four independent keyboard, touch, transcript-fixture, and accessibility-switch events mapped to one selected semantic intent; inspect separate correlation IDs, C# construction, and host feedback | It is a local browser teaching model; it does not merge/order/deduplicate events, access real devices, authorize, or execute requests |
+| [Source Convergence Lab](demos/source-convergence.html) | Four human-input fixtures plus a planning-agent proposal; inspect distinct correlation IDs, C# construction, and host clarification for the proposal | It is a local browser teaching model; it does not merge/order/deduplicate events, access real devices, authorize, or execute requests |
 | [Interaction Observatory](interaction-observatory.html) | A repository-specific five-beat opening, semantic lifecycle inspector, local request/host-policy trace, and simulated independent audio-source states | It is browser-side teaching UI; it does not load the .NET assembly, access real devices, or authorize real actions |
 | [Habitat 07 / Interaction Studio](demos/interaction-studio.html) | A browser-side facility simulation with human choices, accepted/denied host decisions, and a simulated voice path | It does not load or execute the .NET package |
 | [Audio Capture Lab](demos/audio-capture-lab.html) | Browser-side source selection, permission states, capture, playback, and download behavior | It does not prove Windows WASAPI behavior or universal browser support |
@@ -125,7 +125,7 @@ The exhibit demonstrates a simple source-to-semantic mapping: a button press is 
 
 ## Source Convergence Lab — cross-modal interaction experiment
 
-[Source Convergence Lab](demos/source-convergence.html) lets a visitor emit independent keyboard, touch, voice-transcript-fixture, and accessibility-switch events against one selected application-owned semantic intent. Each event receives its own correlation ID and source-specific observation/expression values. The visitor can choose an illustrative host feedback category, inspect the record projection, and copy or download a C# construction example using the current development-source contracts.
+[Source Convergence Lab](demos/source-convergence.html) lets a visitor emit independent keyboard, touch, voice-transcript-fixture, and accessibility-switch events against one selected application-owned semantic intent, plus a planning-agent proposal for that same candidate intent. Each event receives its own correlation ID and source-specific observation/expression values. The visitor can choose an illustrative host feedback category for human inputs; the agent proposal always receives `ClarificationRequired` in this teaching model. Visitors can inspect the record projection and copy or download a C# construction example using the current development-source contracts.
 
 This exhibit makes an important non-guarantee visible: sharing an intent name does not merge events, establish ordering, deduplicate retries, authenticate sources, or authorize effects. Each record is a separate interaction; any grouping or policy belongs to the host/application. The page is a browser teaching model, not a .NET runtime consumer, live microphone path, or production authorization system.
 

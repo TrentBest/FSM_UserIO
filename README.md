@@ -31,7 +31,7 @@ Keep routine changes on `development`. Promotion to `master`, package publicatio
 
 **[Create your own interaction](https://trentbest.github.io/FSM_UserIO/interaction-observatory.html#creator)** — compose a capability, observation, expression, and intent, then take away a generated C# starter (development-source scaffold).  
 
-**[Source Convergence Lab](https://trentbest.github.io/FSM_UserIO/demos/source-convergence.html)** — emit independent keyboard, touch, voice-transcript, and accessibility-switch signals that the application maps to one semantic intent; inspect distinct correlation IDs and host feedback.
+**[Source Convergence Lab](https://trentbest.github.io/FSM_UserIO/demos/source-convergence.html)** — emit keyboard, touch, voice-transcript, and accessibility-switch signals plus a planning-agent proposal; compare correlation IDs and see the host request clarification for the proposal.
 
 **[Compile-verified starter sample](samples/InteractionCreatorStarter/README.md)** — the default visitor-generated source compiled and ran against the development project in CI.
 
