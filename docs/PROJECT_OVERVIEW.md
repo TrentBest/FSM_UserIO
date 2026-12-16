@@ -5,7 +5,7 @@
 
 **Don't just read about interaction. Step into a world and make something happen.**
 
-FSM_UserIO is The Singularity Workshop's human-facing semantic interaction boundary. It helps applications separate *how a person interacts* from *what that interaction means*. The little habitat below is a living sandbox for that idea: move its service bot, operate the systems, and test the boundary between a request and permission.
+FSM_UserIO is The Singularity Workshop's source-neutral semantic interaction boundary. It helps applications separate *how a participating form interacts* from *what that interaction means*. Human operators are a central use case; a host may also map a robot, service, or AI proposal into the same boundary without turning UserIO into a generic message bus. The little habitat below is a living sandbox for that idea: move its service bot, operate the systems, and test the boundary between a request and permission.
 
 Don't take our word for it. Try the interaction.
 
@@ -52,7 +52,7 @@ Interfaces and devices change. Application meaning should not have to change wit
 - An AI suggestion is not a person's intent or permission.
 - A valid request is not authorization to execute it.
 
-UserIO helps keep the human interaction boundary separate from device acquisition, presentation, application policy, authorization, and execution.
+UserIO keeps semantic interaction separate from source acquisition, presentation, application policy, authorization, and execution. Human-facing presentation remains a GUI responsibility; machine telemetry and arbitrary agent messaging remain outside this boundary.
 
 ## What you can bring to life
 
@@ -77,7 +77,7 @@ The current `development` branch contains additional source-neutral contracts. T
 
 ## More to explore
 
-- **[The Signal Frontier](signal-frontier.html)** — an interactive orbital map of the human-to-host semantic boundary, with evidence classifications and direct links into the technical exhibits.
+- **[The Signal Frontier](signal-frontier.html)** — an interactive orbital map of the participant-to-host semantic boundary, with evidence classifications and direct links into the technical exhibits.
 - **[The Fourfold Signal](demos/fourfold-signal.html)** — play a four-signal sequence game whose alien civilization has built its customs around remembering and repeating patterns.
 - **[Audio Capture Lab](demos/audio-capture-lab.html)** — a separate browser prototype for microphone and computer/tab-audio capture, permission paths, recording states, playback, and download.
 - **[Use cases and integration patterns](USE_CASES.md)** — where the boundary helps and where it deliberately stops.
@@ -91,7 +91,7 @@ The current `development` branch contains additional source-neutral contracts. T
 
 | Technology | Responsibility |
 |---|---|
-| **FSM_UserIO** | Human-facing semantic interaction boundary |
+| **FSM_UserIO** | Source-neutral semantic interaction boundary |
 | **ProtocolAi** | Deterministic identity for application vocabulary |
 | **GrammarAi** | Reusable structure and composition |
 | **GUI** | Human-facing presentation and interaction with application data |
