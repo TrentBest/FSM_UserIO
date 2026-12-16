@@ -46,6 +46,27 @@ Evidence inspected for this integration:
 
 This is useful independent-consumer evidence, but it is deliberately narrower than a production adapter integration: it does not establish physical-device discovery, reusable platform adapters, GUI integration, or adoption of every current development contract. Treat it as a reproducible historical proof at the recorded dependency revision, not as evidence that SimpleDemos tracks today's development head.
 
+### StoryBuilder — evaluated; no dependency warranted
+
+[StoryBuilder #4](https://github.com/TrentBest/StoryBuilder/issues/4) was evaluated against a real native authoring path and closed with the decision **no FSM_UserIO dependency warranted**.
+
+The existing path already separates presentation, semantic command identity, host dispatch, and domain mutation:
+
+1. `StoryBuilderAuthoringSurface` projects stable GUI node IDs and StoryBuilder-owned command/value IDs into the shared semantic GUI tree.
+2. GUI.WPF forwards typed command and value changes to host-supplied dispatchers.
+3. AnyApp applies explicit command/control allow-lists and rejects unknown IDs before invoking StoryBuilder.
+4. Passage text edits remain controller-owned drafts until the explicit Save command calls `StoryBuilderSession.UpdateManuscriptSection`; AnyApp persists only successful edits.
+5. Narration proposals require explicit acceptance before the manuscript is mutated.
+
+Evidence:
+- [StoryBuilder authoring surface](https://github.com/TrentBest/StoryBuilder/blob/development/src/StoryBuilder.MicroBundle/StoryBuilderAuthoringSurface.cs)
+- [StoryBuilder authoring controller](https://github.com/TrentBest/StoryBuilder/blob/development/src/StoryBuilder.MicroBundle/StoryBuilderAuthoringController.cs)
+- [AnyApp host dispatch and allow-list](https://github.com/TrentBest/AnyApp/blob/development/MainWindow.xaml.cs#L298-L420)
+- [Surface tests](https://github.com/TrentBest/StoryBuilder/blob/development/tests/StoryBuilder.Core.Tests/StoryBuilderAuthoringSurfaceTests.cs), including stable command IDs and rejection without projection mutation.
+- [Controller tests](https://github.com/TrentBest/StoryBuilder/blob/development/tests/StoryBuilder.Core.Tests/StoryBuilderAuthoringControllerTests.cs), including draft-before-save behavior and rejection without workspace mutation.
+
+This is an intentional non-adoption decision, not a missing integration. StoryBuilder keeps its domain command vocabulary and review/acceptance lifecycle; GUI owns the semantic control tree; AnyApp owns host dispatch and persistence. Do not add a UserIO dependency solely to wrap already-semantic StoryBuilder commands.
+
 ## 3. The consumer integration pattern
 
 Keep source-specific behavior in the consumer or its adapter. Keep the host decision in the consumer. Use FSM_UserIO to carry the semantic value across that boundary.
@@ -109,7 +130,7 @@ Do not add a universal adapter, capability registry, transport, session manager,
 
 ## 5. Current ecosystem evidence and next proof
 
-The repository search performed for this review found AnyApp as the concrete cross-repository code consumer of the package identifier. FSM_UserIO's own published-package and development-source samples remain important contract tests, but they are not independent Workshop consumers.
+The repository search performed for this review found AnyApp as the concrete cross-repository code consumer of the package identifier. StoryBuilder is a separately evaluated non-consumer: its authoring command and semantic GUI boundaries already satisfy the traced use case, so no dependency was added. FSM_UserIO's own published-package and development-source samples remain important contract tests, but they are not independent Workshop consumers.
 
 The next useful consumer proof is therefore not another abstract API. It is an explicit AnyApp integration test that builds in both dependency modes, records the selected FSM_UserIO revision/package version, and verifies the same host-owned semantic exchange behavior in each mode. A second independent consumer should be added only when its real interaction requirements establish a shared contract.
 
