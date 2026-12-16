@@ -11,9 +11,9 @@
 
 - **Repository:** [TrentBest/FSM_UserIO](https://github.com/TrentBest/FSM_UserIO)
 - **Accountable owner:** Trent Best
-- **Purpose in one sentence:** FSM_UserIO carries source-neutral human-facing semantic interaction—capability, observation, expression, intent, context, payload, and feedback—without taking ownership of application policy, authorization, or execution.
+- **Purpose in one sentence:** FSM_UserIO carries source-neutral semantic interaction across participating human or computational forms—capability, observation, expression, intent, context, payload, and feedback—without taking ownership of application policy, authorization, or execution.
 - **Role in the Workshop:** The Interaction Threshold: the boundary where a person's interaction becomes application-owned meaning, while the host retains authority over what happens next.
-- **Intended visitor:** Developers and system designers building applications, tools, simulations, and experiences across different human-facing forms.
+- **Intended visitor:** Developers and system designers building applications, tools, simulations, and experiences across human-facing and computational interaction forms.
 - **Primary destination:** https://trentbest.github.io/FSM_UserIO/
 - **Source of truth:** This repository's `development` source, tests, API contracts, adapter decisions, and exact Actions evidence.
 - **Return path:** StoryBuilder's shared archive and the Workshop front door; use the repository/source links until the public front-door route is independently verified.
