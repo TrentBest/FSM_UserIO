@@ -5,7 +5,7 @@
 
 ## 1. Intuition: follow one request without skipping ownership
 
-A keyboard press and a voice transcript can express the same application meaning. The point of a source-neutral contract is not to pretend that the sources are identical. It is to preserve their distinct evidence while allowing the host to interpret them into one application-owned intent.
+A keyboard press and a voice transcript can express the same application meaning, while a software-agent proposal may carry that same candidate intent without becoming an accepted human request. The point of a source-neutral contract is not to pretend that the sources are identical or equally trusted. It is to preserve their distinct evidence while allowing the host to interpret them under its own policy.
 
 This chapter follows the runnable development-source sample. It is deliberately explicit about what the sample executes—and what it does not.
 
@@ -15,26 +15,29 @@ The source adapter knows the native input. The host/application owns the vocabul
 
 ```text
 keyboard fixture ----+
-                     +--> host adapter / mapping --> SemanticInteraction
-voice transcript ---+                                  |
-                                                        v
-                                                host policy function
-                                                   |          |
-                                                accepted    rejected
-                                                   |          |
-                                                feedback    feedback
+                     |
+voice transcript ----+--> host adapter / mapping --> SemanticInteraction
+                     |                                  |
+planning-agent ------+                                  v
+                                                 host policy function
+                                                /      |       \
+                                          accepted  rejected  clarify
+                                             |        |          |
+                                          feedback feedback   feedback
 
 No domain operation is executed by this sample.
 ```
 
 ## 3. Model: preserve source evidence while converging on intent
 
-The development sample creates two interactions:
+The development sample creates four interactions:
 
 - A keyboard fixture for `Enter` produces observation `key.enter`, expression `Enter`, and intent `confirm-order`.
 - A voice-transcript fixture for `confirm order` produces observation `speech.transcript-available`, expression `confirm order`, and the same intent `confirm-order`.
+- A keyboard fixture for `Delete` produces `delete-order`, which the sample's host policy rejects.
+- A planning-agent fixture proposes `confirm-order` with a distinct `proposal:` expression and participant label. The host returns `ClarificationRequired`; the proposal is not promoted to an accepted request.
 
-Both retain distinct source labels and receive separate correlation IDs. A third keyboard fixture for `Delete` produces `delete-order`, which the sample's host policy rejects.
+Each interaction retains its own source label and correlation ID. The agent source label is descriptive metadata, not authenticated identity; the sample's clarification rule is host-owned policy.
 
 ## 4. Implementation: the compiled consumer path
 
@@ -53,7 +56,7 @@ The sample uses a project reference to the current development source. Its `From
 - `SemanticExpression` — the source proposal before interpretation;
 - `SemanticPayload` — opaque UTF-8 bytes with sample-owned media/schema labels.
 
-The sample's `HostPolicy` accepts only `confirm-order` and rejects `delete-order`, returning `SemanticFeedback` in both cases. It prints the decision. It does not invoke an order service, delete an order, or perform another domain side effect.
+The sample's `HostPolicy` accepts the human keyboard/voice `confirm-order` fixtures, rejects `delete-order`, and requests clarification for the agent proposal, returning `SemanticFeedback` for each. It prints the decision. It does not invoke an order service, delete an order, infer an AI proposal, authenticate a participant, or perform another domain side effect.
 
 The separate [Interaction Creator Starter](../../samples/InteractionCreatorStarter/README.md) demonstrates the default C# scaffold produced by the visitor workshop. It compiles against development source, but it is a starter, not a production adapter or policy implementation.
 
@@ -70,7 +73,7 @@ The development-source sample cannot be described as a consumer of the published
 - [Core CI](https://github.com/TrentBest/FSM_UserIO/actions/workflows/build.yml) builds and runs the source sample and verifies a packed CI package consumer.
 - [Domain completion criteria](../DOMAIN_COMPLETION_CRITERIA.md) records what exact-head CI proves and which release gates remain.
 
-The sample is deterministic fixture-driven host code. It does not capture a real keyboard device, record a microphone, call a speech recognizer, authenticate a participant, authorize a real operation, or execute a domain effect. The voice path is a transcript fixture, not microphone capture.
+The sample is deterministic fixture-driven host code. It does not capture a real keyboard device, record a microphone, call a speech recognizer, run a model, authenticate a participant, authorize a real operation, or execute a domain effect. The voice path is a transcript fixture, and the agent path is a synthetic proposal, not a live AI integration.
 
 ## 7. Apply it
 

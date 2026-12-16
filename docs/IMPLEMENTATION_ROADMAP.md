@@ -126,7 +126,7 @@ Prioritize real, small demonstrations. Mark each one implemented only when sourc
 - [x] Human-facing keyboard example: console key input becomes a semantic intent; host policy independently accepts or denies it. This is a runnable teaching sample, not a reusable OS-level adapter.
 - [ ] Accessibility example: alternate input produces the same semantic contract without device assumptions in core.
 - [ ] Software-process example: a service/event produces a semantic interaction without pretending to be a human.
-- [ ] AI-proposal example: untrusted proposed intent is parsed/resolved, structurally checked if applicable, then authorized by the host.
+- [ ] AI-proposal example: a synthetic planning-agent proposal now remains distinct from human input and receives host-owned clarification in the compiled development sample; live model output, protocol/grammar resolution, authenticated provenance, and final authorization remain unimplemented.
 - [ ] Simulated robot/agent example: capability is contextual and never implies permission.
 - [ ] Negative-path example: a well-formed, grammar-admitted intent is still denied by host policy.
 - [ ] Keep examples concise and executable; distinguish verified code from conceptual diagrams.
