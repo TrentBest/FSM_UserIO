@@ -132,7 +132,7 @@ Do not add a universal adapter, capability registry, transport, session manager,
 
 The repository search performed for this review found AnyApp as the concrete cross-repository code consumer of the package identifier. StoryBuilder is a separately evaluated non-consumer: its authoring command and semantic GUI boundaries already satisfy the traced use case, so no dependency was added. FSM_UserIO's own published-package and development-source samples remain important contract tests, but they are not independent Workshop consumers.
 
-The next useful consumer proof is therefore not another abstract API. It is an explicit AnyApp integration test that builds in both dependency modes, records the selected FSM_UserIO revision/package version, and verifies the same host-owned semantic exchange behavior in each mode. A second independent consumer should be added only when its real interaction requirements establish a shared contract.
+The next useful consumer proof is therefore not another abstract API or another duplicate fixture. AnyApp already provides a host-owned SemanticIntent exchange, and SimpleDemos provides an independent compiled keyboard/pointer fixture consumer pinned to FSM_UserIO revision `a0ae8cb`. The highest-value next step is to refresh SimpleDemos' consumer evidence against a current exact development source revision, then deepen AnyApp's integration test across its supported dependency modes while recording the selected source SHA/package version. Broader contracts—especially device lifecycle and adaptive capability discovery—must remain deferred until consumers demonstrate the same stable requirements and conformance behavior.
 
 ## 6. Release and ownership guardrails
 
