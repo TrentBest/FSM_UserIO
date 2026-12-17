@@ -5,7 +5,7 @@
 
 ## Decision status
 
-**Implemented prototype; hardware verification pending.** A Windows-targeted adapter and runnable sample exist on `development`. The latest exact-head evidence on `642207c3ed7d9f96f132769547d4d9e47edbd0b2` is Core Build/Test/Package [#877](https://github.com/TrentBest/FSM_UserIO/actions/runs/49964759262), Sith Policy [#480](https://github.com/TrentBest/FSM_UserIO/actions/runs/49964759162), and Windows audio adapter [#46](https://github.com/TrentBest/FSM_UserIO/actions/runs/49964759076), all successful. Adapter #46 verifies Windows-targeted compilation and deterministic fake-backed lifecycle behavior, not physical endpoint capture. Pages [#316](https://github.com/TrentBest/FSM_UserIO/actions/runs/...) deployed the documentation from `865b6be7a5c9577f1cabacfd665d14d202969c38`, not this later source-comment head.
+**Implemented prototype; hardware verification pending.** A Windows-targeted adapter and runnable sample exist on `development`. The latest exact-head evidence on `642207c3ed7d9f96f132769547d4d9e47edbd0b2` is Core Build/Test/Package [#877](https://github.com/TrentBest/FSM_UserIO/actions/runs/49964759262), Sith Policy [#480](https://github.com/TrentBest/FSM_UserIO/actions/runs/49964759162), and Windows audio adapter [#46](https://github.com/TrentBest/FSM_UserIO/actions/runs/49964759076), all successful. Adapter #46 verifies Windows-targeted compilation and deterministic fake-backed lifecycle behavior, not physical endpoint capture. Pages Pages deployment #316 deployed the documentation from `865b6be7a5c9577f1cabacfd665d14d202969c38`, not this later source-comment head.
 
 ## Decision
 
