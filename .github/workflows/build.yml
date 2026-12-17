@@ -194,7 +194,7 @@ jobs:
               expected = {
                   "id": "TheSingularityWorkshop.FSM_UserIO",
                   "authors": "Trent Best",
-                  "description": "Platform-neutral semantic interaction contracts for capabilities, observations, expressions, intent, context, and feedback without owning application policy or execution.",
+                  "description": "Platform-neutral semantic interaction and audio-capture lifecycle contracts for capabilities, observations, expressions, intent, context, and feedback without owning application policy or execution.",
               }
               for key, expected_value in expected.items():
                   actual = value(key)
