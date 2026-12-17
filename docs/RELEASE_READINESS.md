@@ -39,7 +39,7 @@ Audit **every** public type, constructor, property, enum, and method against sou
 - [x] Verify `SemanticPayload` is opaque; document that schema interpretation, serialization, size limits, and validation are not silently promised. Defensive-copy, empty-payload, equality, and invalid-input tests pass in exact-head Core CI #733.
 - [x] Verify `InteractionContext` correlation/participant/session labels do not imply identity authentication or lifecycle ownership; optional metadata and invalid identifiers are covered by direct tests in exact-head Core CI #733.
 - [x] Verify `SemanticFeedback` is descriptive/producer-reported and does not prove execution, success, or authorization; direct kind/message/correlation validation tests pass in exact-head Core CI #733.
-- [ ] Verify `AudioCaptureSourceStatus` is in scope for the core package; if it is adapter/demo-specific, move it to the appropriate boundary before release.
+- [x] Verify `AudioCaptureSourceStatus` is in scope for the core package. It is a platform-neutral, immutable source-lifecycle value contract consumed by the separate Windows adapter; browser documentation uses the same source-neutral vocabulary without claiming that browser JavaScript consumes the .NET assembly. Native capture, permissions, endpoint enumeration, and resource lifecycle remain adapter/host responsibilities.
 - [ ] Verify nullability annotations and argument exception types/parameter names are intentional and tested.
 - [ ] Verify public XML documentation is complete and accurate; no warning suppression hides missing contract documentation.
 - [ ] Verify no accidental public API, internal implementation detail, or sample-only type is included.
