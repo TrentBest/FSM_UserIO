@@ -1,3 +1,6 @@
+<!-- The Singularity Workshop moniker -->
+<p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop — animated workshop moniker" width="720" /></a></p>
+
 # GitHub Pages Consumer Guide: Semantic Interaction and AI-Assisted Experiences
 
 This guide helps Workshop repositories build interactive GitHub Pages experiences that use the FSM_UserIO semantic boundary without pretending that a static browser page is a trusted application host.
@@ -103,3 +106,6 @@ Do not add a dependency on FSM_UserIO just to wrap commands that are already sem
 A successful Pages build proves that a static site artifact was built and its configured checks passed. It does not prove physical-device compatibility, production AI connectivity, .NET runtime integration, or application authorization.
 
 The published NuGet package remains 0.1.0-alpha.1. Pages work, development-source samples, and successful CI do not authorize package publication or promotion of master.
+
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
