@@ -24,3 +24,6 @@ dotnet run --project samples/FirstPersonInteractionHostSample/FirstPersonInterac
 The JSON payload schema `fsm-userio.first-person-navigation.v1` is a consumer-owned sample contract, not a new FSM_UserIO core type or a universal device protocol. Source labels are descriptive, not authenticated identity. The host remains responsible for trust, authorization, rate limits, world bounds, collision, and applying state.
 
 The published NuGet Alpha 1 package does not contain the expanded development-source contracts used here. This sample builds against the repository's current development project reference.
+
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
