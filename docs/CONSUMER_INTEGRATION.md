@@ -76,7 +76,7 @@ The [First-person semantic navigation host sample](../samples/FirstPersonInterac
 - Each interaction carries source observation, expression, correlation context, and a consumer-owned versioned JSON payload.
 - The host validates finite bounded values, applies movement relative to its own yaw, wraps yaw through 360 degrees, and bounds pitch.
 - Recorded interactions replay deterministically; a zero-delta source-loss observation does not continue movement.
-- The host emits an explicit observer snapshot for the simulation.
+- Inspection is a distinct `workshop.navigation.inspect` intent; the host accepts or rejects it using its own proximity/policy decision.\n- The host emits an explicit observer snapshot for the simulation.
 
 The sample payload schema is consumer-owned, not a new UserIO public type. It does not claim to implement browser pointer lock, physical device discovery, collision/physics, or production authorization. The published Alpha 1 package remains SemanticIntent-only; the sample references the development project.
 
