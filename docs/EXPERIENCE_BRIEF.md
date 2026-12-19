@@ -12,7 +12,7 @@
 
 ## First-person navigation consumer — 2026-12-18
 
-Added [FirstPersonInteractionHostSample](../samples/FirstPersonInteractionHostSample/README.md), a compile-verified development-source consumer for keyboard/touch movement, pointer look, deterministic replay, invalid-value rejection, and source-loss stop behavior. The sample keeps native source conversion in the consumer adapter, carries source-neutral values in `SemanticInteraction`, and leaves player/camera state plus observer snapshots with the host. Its payload schema is consumer-owned; no new core API or NuGet release is implied. Exact-head CI is pending until the new build workflow completes. No FSM_UserIO Pages deployment is requested by this sample work.
+Added [FirstPersonInteractionHostSample](../samples/FirstPersonInteractionHostSample/README.md), a compile-verified development-source consumer for keyboard/touch movement, pointer look, and a separate host-gated station-inspection intent. Keyboard and touch movement converge on the same intent; movement and look apply independently; recorded interactions replay deterministically; invalid non-finite values are rejected; and source loss produces no continued movement. The consumer owns its payload schemas and the host owns player/camera state, proximity policy, and observer snapshots. Exact-head Build/Test/Package [#904](https://github.com/TrentBest/FSM_UserIO/actions/runs/50421452931) passed on commit `4bc08ca`, including the explicit inspection assertion. The later deployment-gate-only checkpoint [`972043e`](https://github.com/TrentBest/FSM_UserIO/commit/972043e57b2748d80476f4a257a180c36ba0e919) has its own Build/Test/Package #906 pending. No NuGet publication occurred.
 
 ## Current evidence refresh — 2026-12-17
 
