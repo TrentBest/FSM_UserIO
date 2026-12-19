@@ -19,6 +19,7 @@ dotnet run --project samples/FirstPersonInteractionHostSample/FirstPersonInterac
 - The host validates payload media type/schema and finite bounded values, then applies movement relative to the authoritative yaw and applies look separately.
 - Yaw wraps through a full 360-degree range; pitch is bounded to avoid camera inversion.
 - Recorded interactions replay deterministically.
+- Inspection is a separate semantic intent, and the host accepts or rejects it based on its own proximity/policy check.
 - The host emits an explicit observer snapshot for a world simulation; UserIO does not own player state, camera state, collision, physics, or simulation execution.
 
 The JSON payload schema `fsm-userio.first-person-navigation.v1` is a consumer-owned sample contract, not a new FSM_UserIO core type or a universal device protocol. Source labels are descriptive, not authenticated identity. The host remains responsible for trust, authorization, rate limits, world bounds, collision, and applying state.
