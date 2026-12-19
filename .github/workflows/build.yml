@@ -139,6 +139,7 @@ jobs:
           grep -Fxq "Verified: keyboard and touch movement converge on one source-neutral semantic intent." <<< "$actual"
           grep -Fxq "Verified: movement and look are independently applied and replayed from recorded observations." <<< "$actual"
           grep -Fxq "Verified: non-finite input is rejected and source loss produces no continued movement." <<< "$actual"
+          grep -Fxq "Verified: inspection is a distinct host-gated semantic intent." <<< "$actual"
           grep -Fxq "Boundary: the host owns player/camera state; the simulation receives an explicit observer snapshot." <<< "$actual"
           printf '%s\\n' "$actual"
 
