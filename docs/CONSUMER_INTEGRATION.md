@@ -67,6 +67,19 @@ Evidence:
 
 This is an intentional non-adoption decision, not a missing integration. StoryBuilder keeps its domain command vocabulary and review/acceptance lifecycle; GUI owns the semantic control tree; AnyApp owns host dispatch and persistence. Do not add a UserIO dependency solely to wrap already-semantic StoryBuilder commands.
 
+## First-person navigation — real consumer proof
+
+The [First-person semantic navigation host sample](../samples/FirstPersonInteractionHostSample/README.md) is a development-source consumer that demonstrates the movement/look distinction without adding device or camera APIs to the core.
+
+- Keyboard and touch movement adapters converge on `workshop.navigation.move`.
+- Relative pointer movement maps to a separate `workshop.navigation.look` intent.
+- Each interaction carries source observation, expression, correlation context, and a consumer-owned versioned JSON payload.
+- The host validates finite bounded values, applies movement relative to its own yaw, wraps yaw through 360 degrees, and bounds pitch.
+- Recorded interactions replay deterministically; a zero-delta source-loss observation does not continue movement.
+- The host emits an explicit observer snapshot for the simulation.
+
+The sample payload schema is consumer-owned, not a new UserIO public type. It does not claim to implement browser pointer lock, physical device discovery, collision/physics, or production authorization. The published Alpha 1 package remains SemanticIntent-only; the sample references the development project.
+
 ## 3. The consumer integration pattern
 
 Keep source-specific behavior in the consumer or its adapter. Keep the host decision in the consumer. Use FSM_UserIO to carry the semantic value across that boundary.
