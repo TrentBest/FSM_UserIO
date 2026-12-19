@@ -33,6 +33,7 @@ Keep routine changes on `development`. Promotion to `master`, package publicatio
 
 **[Source Convergence Lab](https://trentbest.github.io/FSM_UserIO/demos/source-convergence.html)** — emit keyboard, touch, voice-transcript, and accessibility-switch signals plus a planning-agent proposal; compare correlation IDs and see the host request clarification for the proposal.
 
+**[First-person semantic navigation consumer](samples/FirstPersonInteractionHostSample/README.md)** — compile-verified keyboard/touch movement and pointer-look mapping through FSM_UserIO, with host-owned player state and deterministic replay.  
 **[Compile-verified starter sample](samples/InteractionCreatorStarter/README.md)** — the default visitor-generated source compiled and ran against the development project in CI.
 
 **[StoryBuilder experience brief](docs/EXPERIENCE_BRIEF.md)** — the implemented Interaction Threshold destination, shared Workshop visitor journey, technical truth, and ownership boundaries
