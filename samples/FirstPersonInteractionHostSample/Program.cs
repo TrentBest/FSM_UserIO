@@ -10,7 +10,8 @@ if (args.Length > 0 && (args.Length != 1 || args[0] != "--self-test"))
 
 var keyboardMove = FromKeyboard("w", Guid.Parse("10000000-0000-0000-0000-000000000001"));
 var touchMove = FromTouch(1d, 0d, Guid.Parse("10000000-0000-0000-0000-000000000002"));
-var pointerLook = FromPointer(90d, -12d, Guid.Parse("10000000-0000-0000-0000-000000000003"));
+var pointerLook = FromPointer(270d, -12d, Guid.Parse("10000000-0000-0000-0000-000000000003"));
+var sourceLoss = FromTouch(0d, 0d, Guid.Parse("10000000-0000-0000-0000-000000000004"));
 
 Require(keyboardMove.Intent.Name == "workshop.navigation.move", "Keyboard movement did not map to the move intent.");
 Require(touchMove.Intent == keyboardMove.Intent, "Keyboard and touch did not converge on the same move intent.");
@@ -20,8 +21,19 @@ var start = new PlayerState(0d, 0d, 0d, 0d);
 var moved = ApplyMove(start, keyboardMove);
 var looked = ApplyLook(moved, pointerLook);
 Require(moved.Z < start.Z, "Forward movement did not move along the initial forward axis.");
-Require(looked.YawDegrees == 90d && looked.PitchDegrees == -12d, "Look deltas were not independently applied.");
+Require(looked.YawDegrees == -90d && looked.PitchDegrees == -12d, "Unrestricted yaw or bounded pitch was not applied.");
 Require(looked.X == moved.X && looked.Z == moved.Z, "Look unexpectedly changed player position.");
+var afterSourceLoss = ApplyMove(looked, sourceLoss);
+Require(afterSourceLoss.X == looked.X && afterSourceLoss.Z == looked.Z, "A lost/released source continued moving the player.");
+try
+{
+    _ = FromTouch(double.NaN, 0d, Guid.Parse("10000000-0000-0000-0000-000000000005"));
+    throw new InvalidOperationException("Non-finite input was not rejected.");
+}
+catch (ArgumentOutOfRangeException)
+{
+    // Invalid adapter values are rejected before they enter the semantic envelope.
+}
 
 var replayA = Replay([keyboardMove, pointerLook]);
 var replayB = Replay([keyboardMove, pointerLook]);
@@ -34,6 +46,7 @@ Console.WriteLine($"Look intent: {pointerLook.Intent.Name}; source={pointerLook.
 Console.WriteLine($"Observer snapshot: x={observer.X:F2}; z={observer.Z:F2}; yaw={observer.YawDegrees:F1}; pitch={observer.PitchDegrees:F1}");
 Console.WriteLine("Verified: keyboard and touch movement converge on one source-neutral semantic intent.");
 Console.WriteLine("Verified: movement and look are independently applied and replayed from recorded observations.");
+Console.WriteLine("Verified: non-finite input is rejected and source loss produces no continued movement.");
 Console.WriteLine("Boundary: the host owns player/camera state; the simulation receives an explicit observer snapshot.");
 
 static SemanticInteraction FromKeyboard(string key, Guid correlationId)
