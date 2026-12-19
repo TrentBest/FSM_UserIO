@@ -1,3 +1,6 @@
+<!-- The Singularity Workshop moniker -->
+<p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Renderer/development/docs/assets/moniker.svg" alt="The Singularity Workshop — animated workshop moniker" width="720" /></a></p>
+
 # First-person semantic interaction host sample
 
 This compile-verified development-source consumer demonstrates the UserIO boundary for a first-person visitor. It is deliberately a host sample, not a device driver or game engine.
