@@ -80,6 +80,20 @@ Movement and look are separate channels. A source adapter describes what happene
 
 See the [First-person semantic navigation host sample](../samples/FirstPersonInteractionHostSample/README.md) for the compile-verified .NET consumer example. Its JSON payload is a sample-owned schema, not a universal UserIO protocol.
 
+## VR consumer: MyVR
+
+[MyVR](https://github.com/TrentBest/TheSingularityWorkshop.MyVR) is a direct VR-host consumer candidate. Its [VR semantic-input work item](https://github.com/TrentBest/TheSingularityWorkshop.MyVR/issues/6) is the coordination point; the cross-platform first-person movement/look proof is tracked in [FSM_UserIO #15](https://github.com/TrentBest/FSM_UserIO/issues/15).
+
+Keep the integration split explicit:
+
+- MyVR owns OpenXR/Android/headset/controller/hand acquisition, device lifecycle, coordinate-frame conversion, tracking confidence/loss, and VR presentation.
+- FSM_UserIO owns the platform-neutral semantic interaction envelope. It must not acquire headset poses, poll controllers, own a camera, or reference MyVR.
+- MyVR maps a supported device observation to an application-owned semantic action only when the action has a real consumer meaning. For example, a deliberate controller select/confirm gesture may map to a consumer-owned selection intent; movement and look remain distinct channels.
+- MyVR's timestamped, named-frame spatial pose observations remain MyVR-owned device context. A raw pose is not automatically a domain intent, and a tracking-loss observation must not become a successful action.
+- The Experience/host validates, authorizes, and applies the intent, then returns an explicit outcome. Capability declaration and recognized intent are not permission.
+
+The current MyVR core has a portable spatial-pose observation contract and deterministic tests, while live native controller/hand acquisition and semantic mapping remain unimplemented. Its current core project has no FSM_UserIO reference. Do not add a package reference until the exact-commit dependency-policy gate in [CiAi #21](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/21) is implemented and passes with explicit approval. Until then, MyVR can develop and test a host-side adapter seam without adding the dependency.
+
 ## Pages deployment checklist
 
 - [ ] The page explains the repository's domain in its own vocabulary and gives the visitor a meaningful first interaction.
