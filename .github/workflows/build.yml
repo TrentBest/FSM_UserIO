@@ -128,6 +128,20 @@ jobs:
           grep -Fxq "Boundary: host feedback reports a decision; no operation was executed." <<< "$actual"
           printf '%s\n' "$actual"
 
+      - name: Build and exercise first-person semantic navigation consumer
+        shell: bash
+        run: |
+          set -euo pipefail
+          project="samples/FirstPersonInteractionHostSample/FirstPersonInteractionHostSample.csproj"
+          dotnet restore "$project"
+          dotnet build "$project" --configuration Release --no-restore
+          actual="$(dotnet run --project "$project" --configuration Release --no-build -- --self-test)"
+          grep -Fxq "Verified: keyboard and touch movement converge on one source-neutral semantic intent." <<< "$actual"
+          grep -Fxq "Verified: movement and look are independently applied and replayed from recorded observations." <<< "$actual"
+          grep -Fxq "Verified: non-finite input is rejected and source loss produces no continued movement." <<< "$actual"
+          grep -Fxq "Boundary: the host owns player/camera state; the simulation receives an explicit observer snapshot." <<< "$actual"
+          printf '%s\\n' "$actual"
+
       - name: Pack isolated CI package or explicitly versioned release package
         shell: bash
         env:
