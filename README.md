@@ -36,6 +36,7 @@ Keep routine changes on `development`. Promotion to `master`, package publicatio
 **[First-person semantic navigation consumer](samples/FirstPersonInteractionHostSample/README.md)** — compile-verified keyboard/touch movement and pointer-look mapping, deterministic replay, and host-owned release/cancellation/focus-loss checks through FSM_UserIO.  
 **[Compile-verified starter sample](samples/InteractionCreatorStarter/README.md)** — the default visitor-generated source compiled and ran against the development project in CI.
 
+**[Windows microphone capture guide](docs/WINDOWS_MICROPHONE_CAPTURE.md)** — manual real-device verification for the separate WASAPI input adapter.  
 **[Manifest-loaded host integration contract](docs/MANIFEST_HOST_INTEGRATION.md)** — shared semantic boundary and acceptance gates for AnyApp, WebApp, MyVR, ServerApp, and ConsoleApp
 **[Spatial interaction adapter guidance](docs/SPATIAL_INTERACTION_GUIDANCE.md)** — why orbit, pan, zoom, and reset-view stay host-local, with a safe Mine Keeper mapping
 
