@@ -450,11 +450,3 @@ public sealed class WindowsMicrophoneCapture : IDisposable
     }
 }
 
-/// <summary>A copied native-format audio buffer and its reported format metadata from the microphone source.</summary>
-/// <param name="Buffer">The copied capture bytes shared among subscribers for this event invocation; handlers should treat the array as read-only during dispatch.</param>
-/// <param name="SampleRate">Samples per second.</param>
-/// <param name="Channels">Number of interleaved channels.</param>
-/// <param name="BitsPerSample">Bits per sample reported by the capture format.</param>
-/// <param name="Encoding">Encoding reported by the capture format.</param>
-public sealed record AudioCaptureBufferEventArgs(
-    byte[] Buffer, int SampleRate, int Channels, int BitsPerSample, string Encoding);
