@@ -15,11 +15,32 @@ public sealed class WindowsMicrophoneCaptureTests
 
         var status = adapter.Start();
 
+        Assert.Equal(AudioCaptureSourceKind.Microphone, status.Source);
         Assert.Equal(AudioCaptureSourceState.Capturing, status.State);
         Assert.Equal(1, fake.StartCount);
         adapter.Stop();
         Assert.Equal(AudioCaptureSourceState.Ready, adapter.Status.State);
         Assert.Equal(1, fake.DisposeCount);
+    }
+
+    [Fact]
+    public void Data_event_preserves_native_microphone_format_metadata_and_copies_buffer()
+    {
+        var fake = new FakeCapture();
+        using var adapter = new WindowsMicrophoneCapture(null, _ => fake);
+        AudioCaptureBufferEventArgs? received = null;
+        adapter.AudioDataAvailable += (_, args) => received = args;
+
+        adapter.Start();
+        fake.RaiseData();
+
+        Assert.NotNull(received);
+        Assert.Equal(48_000, received.SampleRate);
+        Assert.Equal(2, received.Channels);
+        Assert.Equal(16, received.BitsPerSample);
+        Assert.Equal("Pcm", received.Encoding);
+        Assert.Equal(new byte[] { 1, 2, 3, 4 }, received.Buffer);
+        adapter.Stop();
     }
 
     [Fact]

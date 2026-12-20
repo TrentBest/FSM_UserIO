@@ -41,7 +41,7 @@ public sealed class WindowsMicrophoneCapture : IDisposable
             throw new ArgumentOutOfRangeException(nameof(stopTimeout), "The stop timeout must be positive.");
     }
 
-    /// <summary>Lists active Windows render endpoints without exposing NAudio types to callers.</summary>
+    /// <summary>Lists active Windows microphone input endpoints without exposing NAudio types to callers.</summary>
     /// <exception cref="PlatformNotSupportedException">The current operating system is not Windows.</exception>
     public static IReadOnlyList<WindowsAudioInputEndpoint> GetInputEndpoints()
     {
@@ -113,7 +113,7 @@ public sealed class WindowsMicrophoneCapture : IDisposable
             {
                 SetStatus(new AudioCaptureSourceStatus(AudioCaptureSourceKind.Microphone,
                     AudioCaptureSourceState.Unsupported, ErrorCode: "platform-unsupported",
-                    RecoveryGuidance: "Use a Windows host for native system-audio microphone capture."));
+                    RecoveryGuidance: "Use a Windows host with an available microphone input endpoint."));
                 throw new PlatformNotSupportedException("WASAPI microphone capture is supported only on Windows.");
             }
 
