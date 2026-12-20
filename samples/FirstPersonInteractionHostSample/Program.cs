@@ -15,7 +15,6 @@ var inspect = FromInspect("define", Guid.Parse("10000000-0000-0000-0000-00000000
 var moveCapability = new InteractionCapability("navigation.move", InteractionMode.Express);
 var lookCapability = new InteractionCapability("navigation.look", InteractionMode.Express);
 var inspectCapability = new InteractionCapability("station.inspect", InteractionMode.Act);
-var sourceLoss = FromTouch(0d, 0d, Guid.Parse("10000000-0000-0000-0000-000000000004"));
 
 Require(keyboardMove.Intent.Name == "workshop.navigation.move", "Keyboard movement did not map to the move intent.");
 Require(touchMove.Intent == keyboardMove.Intent, "Keyboard and touch did not converge on the same move intent.");
@@ -31,8 +30,25 @@ Require(looked.X == moved.X && looked.Z == moved.Z, "Look unexpectedly changed p
 var inspectAccepted = HostInspectPolicy(inspect, withinRange: true);
 var inspectRejected = HostInspectPolicy(inspect, withinRange: false);
 Require(inspectAccepted.Kind == FeedbackKind.Accepted && inspectRejected.Kind == FeedbackKind.Rejected, "Inspection was not gated by host proximity policy.");
-var afterSourceLoss = ApplyMove(looked, sourceLoss);
-Require(afterSourceLoss.X == looked.X && afterSourceLoss.Z == looked.Z, "A lost/released source continued moving the player.");
+var inputLifecycle = new HostInputLifecycle();
+var keyboardLease = inputLifecycle.Acquire("keyboard");
+var activeKeyboardMove = ApplyWhenActive(start, keyboardMove, inputLifecycle, "keyboard", keyboardLease);
+Require(activeKeyboardMove.Z < start.Z, "An active keyboard source did not move the player.");
+Require(inputLifecycle.Release("keyboard", keyboardLease), "Keyboard key-up did not release its active source.");
+var afterKeyUp = ApplyWhenActive(activeKeyboardMove, keyboardMove, inputLifecycle, "keyboard", keyboardLease);
+Require(afterKeyUp == activeKeyboardMove, "Keyboard movement continued after key-up.");
+
+var touchLease = inputLifecycle.Acquire("touch");
+Require(inputLifecycle.Cancel("touch", touchLease), "Touch cancellation did not release its active source.");
+Require(!inputLifecycle.IsActive("touch", touchLease), "A cancelled touch source remained active.");
+
+var focusLease = inputLifecycle.Acquire("keyboard");
+inputLifecycle.LoseFocus();
+Require(!inputLifecycle.IsActive("keyboard", focusLease), "Focus loss left a keyboard source active.");
+inputLifecycle.RegainFocus();
+var replacementLease = inputLifecycle.Acquire("keyboard");
+Require(!inputLifecycle.IsActive("keyboard", focusLease), "A stale pre-focus-loss lease was accepted.");
+Require(inputLifecycle.IsActive("keyboard", replacementLease), "A newly acquired post-focus lease was rejected.");
 try
 {
     _ = FromTouch(double.NaN, 0d, Guid.Parse("10000000-0000-0000-0000-000000000005"));
@@ -56,7 +72,8 @@ Console.WriteLine($"Inspect intent: {inspect.Intent.Name}; host feedback={inspec
 Console.WriteLine($"Observer snapshot: x={observer.X:F2}; z={observer.Z:F2}; yaw={observer.YawDegrees:F1}; pitch={observer.PitchDegrees:F1}");
 Console.WriteLine("Verified: keyboard and touch movement converge on one source-neutral semantic intent.");
 Console.WriteLine("Verified: movement and look are independently applied and replayed from recorded observations.");
-Console.WriteLine("Verified: non-finite input is rejected and source loss produces no continued movement.");
+Console.WriteLine("Verified: non-finite input is rejected; key-up, touch-cancel, and focus loss release active sources.");
+Console.WriteLine("Verified: released input cannot move the player and stale pre-focus-loss leases are rejected.");
 Console.WriteLine("Verified: inspection is a distinct host-gated semantic intent.");
 Console.WriteLine("Boundary: the host owns player/camera state; the simulation receives an explicit observer snapshot.");
 
@@ -115,6 +132,9 @@ static PlayerState ApplyMove(PlayerState state, SemanticInteraction interaction)
         Z = state.Z + (forwardZ * delta.Forward + rightZ * delta.Strafe) * 0.35d
     };
 }
+
+static PlayerState ApplyWhenActive(PlayerState state, SemanticInteraction interaction, HostInputLifecycle lifecycle, string source, long lease) =>
+    lifecycle.IsActive(source, lease) ? ApplyMove(state, interaction) : state;
 
 static SemanticInteraction FromInspect(string stationId, Guid correlationId) =>
     new(
@@ -196,6 +216,41 @@ static void Require(bool condition, string message)
     {
         throw new InvalidOperationException(message);
     }
+}
+
+internal sealed class HostInputLifecycle
+{
+    private readonly Dictionary<string, long> _activeSources = new(StringComparer.Ordinal);
+    private long _nextLease;
+    private bool _focused = true;
+
+    public long Acquire(string source)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(source);
+        if (!_focused) throw new InvalidOperationException("Input cannot be acquired while the host is unfocused.");
+        var lease = checked(++_nextLease);
+        _activeSources[source] = lease;
+        return lease;
+    }
+
+    public bool IsActive(string source, long lease) =>
+        _focused && _activeSources.TryGetValue(source, out var activeLease) && activeLease == lease;
+
+    public bool Release(string source, long lease)
+    {
+        if (!IsActive(source, lease)) return false;
+        return _activeSources.Remove(source);
+    }
+
+    public bool Cancel(string source, long lease) => Release(source, lease);
+
+    public void LoseFocus()
+    {
+        _focused = false;
+        _activeSources.Clear();
+    }
+
+    public void RegainFocus() => _focused = true;
 }
 
 internal sealed record NavigationDelta(double Forward, double Strafe, double YawDegrees, double PitchDegrees);
