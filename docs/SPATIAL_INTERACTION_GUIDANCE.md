@@ -40,6 +40,19 @@ The camera may move while the board's authoritative state remains unchanged. Hit
 - Cell hit testing remains aligned at representative orbit/zoom angles; only a separately authorized cell action changes game state.
 - If the application elects to record semantic view actions, its intent names and payload schema remain application-owned and are not promoted into a universal FSM_UserIO vocabulary.
 
+## First-person source lifecycle
+
+A real first-person adapter must treat input as a lifecycle, not a stream of unrelated deltas. The consumer host should retain an active-source lease (or equivalent identity) and invalidate it when the source ends. At minimum, verify:
+
+- Keyboard key-up releases the corresponding held movement source.
+- Touch cancellation and lost pointer capture release the corresponding contact.
+- Window blur, document visibility loss, host pause, and adapter disposal clear all active movement/look sources.
+- A delayed event from a released or superseded source cannot reactivate movement.
+- A new source session receives a fresh identity; stale events from an earlier session are rejected.
+- No movement is applied while the source is inactive, even if the last nonzero delta remains in memory.
+
+The [first-person consumer sample](../samples/FirstPersonInteractionHostSample/README.md) exercises key-up, touch cancellation, focus loss, and stale-lease rejection with a host-owned lifecycle fixture. This verifies the host boundary deterministically; it does not claim browser pointer-capture or physical-device acceptance. Those must be tested by the actual browser/VR adapter.
+
 ## Consumer and release boundary
 
 GitHackforFun owns Mine Keeper's camera, board presentation, hit testing, game rules, and authorization. FSM_UserIO owns the reusable semantic value carriers only. This is adapter guidance, not a new package API.
