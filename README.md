@@ -33,7 +33,7 @@ Keep routine changes on `development`. Promotion to `master`, package publicatio
 
 **[Source Convergence Lab](https://trentbest.github.io/FSM_UserIO/demos/source-convergence.html)** — emit keyboard, touch, voice-transcript, and accessibility-switch signals plus a planning-agent proposal; compare correlation IDs and see the host request clarification for the proposal.
 
-**[First-person semantic navigation consumer](samples/FirstPersonInteractionHostSample/README.md)** — compile-verified keyboard/touch movement and pointer-look mapping through FSM_UserIO, with host-owned player state and deterministic replay.  
+**[First-person semantic navigation consumer](samples/FirstPersonInteractionHostSample/README.md)** — compile-verified keyboard/touch movement and pointer-look mapping, deterministic replay, and host-owned release/cancellation/focus-loss checks through FSM_UserIO.  
 **[Compile-verified starter sample](samples/InteractionCreatorStarter/README.md)** — the default visitor-generated source compiled and ran against the development project in CI.
 
 **[Manifest-loaded host integration contract](docs/MANIFEST_HOST_INTEGRATION.md)** — shared semantic boundary and acceptance gates for AnyApp, WebApp, MyVR, ServerApp, and ConsoleApp
