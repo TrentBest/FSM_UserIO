@@ -36,6 +36,8 @@ Keep routine changes on `development`. Promotion to `master`, package publicatio
 **[First-person semantic navigation consumer](samples/FirstPersonInteractionHostSample/README.md)** — compile-verified keyboard/touch movement and pointer-look mapping through FSM_UserIO, with host-owned player state and deterministic replay.  
 **[Compile-verified starter sample](samples/InteractionCreatorStarter/README.md)** — the default visitor-generated source compiled and ran against the development project in CI.
 
+**[Manifest-loaded host integration contract](docs/MANIFEST_HOST_INTEGRATION.md)** — shared semantic boundary and acceptance gates for AnyApp, WebApp, MyVR, ServerApp, and ConsoleApp
+
 **[GitHub Pages consumer guide: semantic input and AI-assisted experiences](docs/PAGES_CONSUMER_GUIDE.md)** — safe patterns for browser adapters, trusted hosts, assistant proposals, and cross-repository Pages integration  
 
 **[StoryBuilder experience brief](docs/EXPERIENCE_BRIEF.md)** — the implemented Interaction Threshold destination, shared Workshop visitor journey, technical truth, and ownership boundaries
