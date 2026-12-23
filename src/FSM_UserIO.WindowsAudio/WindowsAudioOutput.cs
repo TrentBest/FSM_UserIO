@@ -81,7 +81,7 @@ public sealed class WindowsAudioOutputSession : IAsyncDisposable
 
             _sampleStream = new MemoryStream(buffer.Samples.ToArray(), writable: false);
             _source = new RawSourceWaveStream(_sampleStream, waveFormat);
-            _output = new WasapiOut(_device, AudioClientShareMode.Shared, useEventSync: true, audioBufferMilliseconds: 100);
+            _output = new WasapiOut(_device, AudioClientShareMode.Shared, useEventSync: true, latency: 100);
             _output.PlaybackStopped += OnPlaybackStopped;
             try
             {
