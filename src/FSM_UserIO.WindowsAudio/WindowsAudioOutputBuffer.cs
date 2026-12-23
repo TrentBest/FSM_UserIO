@@ -3,7 +3,9 @@ namespace TheSingularityWorkshop.FSM_UserIO.WindowsAudio;
 /// <summary>Sample encoding accepted by the native Windows playback boundary.</summary>
 public enum WindowsAudioSampleEncoding
 {
+    /// <summary>Integer pulse-code modulation samples.</summary>
     PcmInteger,
+    /// <summary>IEEE 754 floating-point samples.</summary>
     IeeeFloat
 }
 
@@ -13,10 +15,19 @@ public enum WindowsAudioSampleEncoding
 /// </summary>
 public sealed record WindowsAudioOutputFormat
 {
+    /// <summary>Lowest supported sample rate, in hertz.</summary>
     public const int MinimumSampleRateHz = 8_000;
+    /// <summary>Highest supported sample rate, in hertz.</summary>
     public const int MaximumSampleRateHz = 192_000;
+    /// <summary>Maximum number of interleaved audio channels.</summary>
     public const int MaximumChannels = 8;
 
+    /// <summary>Creates and validates an explicit PCM or IEEE-float playback format.</summary>
+    /// <param name="sampleRateHz">Samples per second for each channel.</param>
+    /// <param name="channels">Number of interleaved channels.</param>
+    /// <param name="bitsPerSample">Bits in each individual sample.</param>
+    /// <param name="encoding">Integer PCM or IEEE floating-point encoding.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A format value is outside the supported range.</exception>
     public WindowsAudioOutputFormat(
         int sampleRateHz,
         int channels,
@@ -48,14 +59,24 @@ public sealed record WindowsAudioOutputFormat
         Encoding = encoding;
     }
 
+    /// <summary>Gets the sample rate in hertz.</summary>
     public int SampleRateHz { get; }
+    /// <summary>Gets the number of interleaved channels.</summary>
     public int Channels { get; }
+    /// <summary>Gets the number of bits in each sample.</summary>
     public int BitsPerSample { get; }
+    /// <summary>Gets the sample encoding.</summary>
     public WindowsAudioSampleEncoding Encoding { get; }
+    /// <summary>Gets the number of bytes in one complete interleaved frame.</summary>
     public int BlockAlign => checked(Channels * (BitsPerSample / 8));
+    /// <summary>Gets the byte rate for the complete interleaved stream.</summary>
     public int BytesPerSecond => checked(SampleRateHz * BlockAlign);
 
     /// <summary>Rejects empty, partial-frame, or over-limit interleaved buffers.</summary>
+    /// <param name="interleavedSamples">The interleaved sample bytes to validate.</param>
+    /// <param name="maximumBytes">Maximum accepted buffer size in bytes.</param>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="maximumBytes"/> is not positive.</exception>
+    /// <exception cref="ArgumentException">The buffer is empty, oversized, or does not contain complete frames.</exception>
     public void ValidateBuffer(ReadOnlySpan<byte> interleavedSamples, int maximumBytes = 16 * 1024 * 1024)
     {
         if (maximumBytes <= 0)
@@ -74,6 +95,11 @@ public sealed class WindowsAudioOutputBuffer
 {
     private readonly byte[] _samples;
 
+    /// <summary>Copies and validates one finite interleaved playback buffer.</summary>
+    /// <param name="format">The explicit format describing the samples.</param>
+    /// <param name="interleavedSamples">The interleaved sample bytes to copy.</param>
+    /// <exception cref="ArgumentNullException"><paramref name="format"/> is null.</exception>
+    /// <exception cref="ArgumentException">The sample buffer is invalid for <paramref name="format"/>.</exception>
     public WindowsAudioOutputBuffer(WindowsAudioOutputFormat format, ReadOnlySpan<byte> interleavedSamples)
     {
         Format = format ?? throw new ArgumentNullException(nameof(format));
@@ -81,7 +107,10 @@ public sealed class WindowsAudioOutputBuffer
         _samples = interleavedSamples.ToArray();
     }
 
+    /// <summary>Gets the validated format associated with this buffer.</summary>
     public WindowsAudioOutputFormat Format { get; }
+    /// <summary>Gets the number of complete interleaved sample frames.</summary>
     public int FrameCount => _samples.Length / Format.BlockAlign;
+    /// <summary>Gets read-only access to the copied interleaved sample bytes.</summary>
     public ReadOnlyMemory<byte> Samples => _samples;
 }
