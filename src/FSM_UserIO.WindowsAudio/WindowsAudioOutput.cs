@@ -99,14 +99,36 @@ public sealed class WindowsAudioOutputSession : IAsyncDisposable
         }
         catch
         {
-            if (output is not null)
+            // Roll back every acquired native resource even if an earlier Dispose
+            // itself fails. Preserve the initialization exception as the primary
+            // failure while making best-effort cleanup of the remaining handles.
+            try
             {
-                output.PlaybackStopped -= OnPlaybackStopped;
-                output.Dispose();
+                if (output is not null)
+                {
+                    output.PlaybackStopped -= OnPlaybackStopped;
+                    output.Dispose();
+                }
             }
-            source?.Dispose();
-            sampleStream?.Dispose();
-            device?.Dispose();
+            finally
+            {
+                try
+                {
+                    source?.Dispose();
+                }
+                finally
+                {
+                    try
+                    {
+                        sampleStream?.Dispose();
+                    }
+                    finally
+                    {
+                        device?.Dispose();
+                    }
+                }
+            }
+
             throw;
         }
     }
