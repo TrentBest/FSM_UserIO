@@ -5,7 +5,7 @@ public enum WindowsAudioSampleEncoding
 {
     /// <summary>Signed or unsigned integer PCM sample encoding.</summary>
     PcmInteger,
-    /// <summary>IEEE 754 floating-point sample encoding.</summary>
+    /// <summary>IEEE 754 32-bit floating-point sample encoding.</summary>
     IeeeFloat
 }
 
@@ -46,12 +46,12 @@ public sealed record WindowsAudioOutputFormat
         var supportedDepth = encoding switch
         {
             WindowsAudioSampleEncoding.PcmInteger => bitsPerSample is 8 or 16 or 24 or 32,
-            WindowsAudioSampleEncoding.IeeeFloat => bitsPerSample is 32 or 64,
+            WindowsAudioSampleEncoding.IeeeFloat => bitsPerSample == 32,
             _ => false
         };
         if (!supportedDepth)
             throw new ArgumentOutOfRangeException(nameof(bitsPerSample),
-                "PCM supports 8/16/24/32-bit samples; IEEE float supports 32/64-bit samples.");
+                "Windows output supports PCM 8/16/24/32-bit samples and IEEE float 32-bit samples.");
 
         SampleRateHz = sampleRateHz;
         Channels = channels;
