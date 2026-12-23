@@ -70,36 +70,43 @@ public sealed class WindowsAudioOutputSession : IAsyncDisposable
         ArgumentNullException.ThrowIfNull(buffer);
 
         using var enumerator = new MMDeviceEnumerator();
-        _device = enumerator.GetDevice(endpointId);
+        MMDevice? device = null;
+        MemoryStream? sampleStream = null;
+        RawSourceWaveStream? source = null;
+        WasapiOut? output = null;
         try
         {
-            if (_device.State != DeviceState.Active)
+            device = enumerator.GetDevice(endpointId);
+            if (device.State != DeviceState.Active)
                 throw new InvalidOperationException("The selected Windows audio output endpoint is not active.");
 
             var waveFormat = CreateWaveFormat(buffer.Format);
-            if (!_device.AudioClient.IsFormatSupported(AudioClientShareMode.Shared, waveFormat))
+            if (!device.AudioClient.IsFormatSupported(AudioClientShareMode.Shared, waveFormat))
                 throw new NotSupportedException("The selected endpoint does not support the exact requested audio format.");
 
-            _sampleStream = new MemoryStream(buffer.Samples.ToArray(), writable: false);
-            _source = new RawSourceWaveStream(_sampleStream, waveFormat);
-            _output = new WasapiOut(_device, AudioClientShareMode.Shared, useEventSync: true, latency: 100);
-            _output.PlaybackStopped += OnPlaybackStopped;
-            try
-            {
-                _output.Init(_source);
-            }
-            catch
-            {
-                _output.PlaybackStopped -= OnPlaybackStopped;
-                _output.Dispose();
-                _source.Dispose();
-                _sampleStream.Dispose();
-                throw;
-            }
+            sampleStream = new MemoryStream(buffer.Samples.ToArray(), writable: false);
+            source = new RawSourceWaveStream(sampleStream, waveFormat);
+            output = new WasapiOut(device, AudioClientShareMode.Shared, useEventSync: true, latency: 100);
+            output.PlaybackStopped += OnPlaybackStopped;
+            output.Init(source);
+
+            // Publish ownership to the session only after every native initialization
+            // step succeeds. The catch path below owns rollback for partial startup.
+            _device = device;
+            _sampleStream = sampleStream;
+            _source = source;
+            _output = output;
         }
         catch
         {
-            _device.Dispose();
+            if (output is not null)
+            {
+                output.PlaybackStopped -= OnPlaybackStopped;
+                output.Dispose();
+            }
+            source?.Dispose();
+            sampleStream?.Dispose();
+            device?.Dispose();
             throw;
         }
     }
