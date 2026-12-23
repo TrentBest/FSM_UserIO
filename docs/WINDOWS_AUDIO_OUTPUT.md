@@ -1,3 +1,6 @@
+<!-- The Singularity Workshop moniker -->
+<p align="center"><a href="https://github.com/TrentBest"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Renderer/development/docs/assets/moniker.svg" alt="The Singularity Workshop — animated workshop moniker" width="720" /></a></p>
+
 # Windows audio output adapter
 
 The Windows-only `FSM_UserIO.WindowsAudio` project now has a first endpoint-bound finite-playback implementation on `development`.
@@ -50,3 +53,9 @@ The adapter checks the selected endpoint for the exact requested format before o
 The existing Windows adapter CI compiles the Windows-targeted project and runs deterministic tests for format validation and defensive buffer snapshots. This first endpoint/session slice still needs fake-backed lifecycle tests for endpoint disappearance, partial-start rollback, stop/cancellation races, and cleanup, followed by a physical-device checklist on Windows. CI cannot prove that a real speaker/headphone endpoint produces audible output.
 
 AnyApp must continue to verify a complete `.take` package before extracting a channel and passing its samples to this adapter. The temporary WPF/default-device playback path remains interim until AnyApp consumes this endpoint-bound session and its lifecycle evidence.
+
+
+---
+
+<!-- THE SINGULARITY WORKSHOP FOOTER -->
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop avatar" width="200" /></p>
