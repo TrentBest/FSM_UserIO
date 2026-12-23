@@ -58,6 +58,8 @@ Keep routine changes on `development`. Promotion to `master`, package publicatio
 
 **[Windows loopback sample](samples/WindowsLoopbackSample/README.md)** — runnable .NET 10 sample and real-device verification checklist.
 
+**[Windows audio output adapter](docs/WINDOWS_AUDIO_OUTPUT.md)** — explicit endpoint selection, exact-format finite playback, and lifecycle limits on `development`.  
+
 **[Audio Capture Lab verification guide](docs/demos/AUDIO_CAPTURE_TESTING.md)** — manual test matrix for normal capture, denial/cancellation, missing tracks, source loss, retries, and repeated sessions.
 
 **[Runnable SemanticIntent host sample](samples/SemanticIntentHostSample/README.md)** — published Alpha 1 package, keyboard-to-intent mapping, and host-owned denial path.
