@@ -121,15 +121,16 @@ public sealed class WindowsAudioOutputSession : IAsyncDisposable
             return;
         }
 
-        _cancellation = cancellationToken.Register(static state =>
-        {
-            var session = (WindowsAudioOutputSession)state!;
-            session.Stop(cancelled: true);
-        }, this);
-
         try
         {
             _output.Play();
+            // Register after Play so an already-cancelled token cannot stop the device
+            // before the native stream has actually entered its playing state.
+            _cancellation = cancellationToken.Register(static state =>
+            {
+                var session = (WindowsAudioOutputSession)state!;
+                session.Stop(cancelled: true);
+            }, this);
         }
         catch (Exception exception)
         {
