@@ -33,11 +33,6 @@ public sealed record WindowsAudioOutputFormat
     /// <param name="bitsPerSample">Bits in each individual sample.</param>
     /// <param name="encoding">Integer PCM or IEEE floating-point encoding.</param>
     /// <exception cref="ArgumentOutOfRangeException">A format value is outside the supported range.</exception>
-    /// <summary>Creates an explicitly validated output sample format.</summary>
-    /// <param name="sampleRateHz">Samples per second per channel.</param>
-    /// <param name="channels">Interleaved channel count.</param>
-    /// <param name="bitsPerSample">Bit depth of each sample.</param>
-    /// <param name="encoding">Integer PCM or IEEE floating-point encoding.</param>
     public WindowsAudioOutputFormat(
         int sampleRateHz,
         int channels,
@@ -116,9 +111,6 @@ public sealed class WindowsAudioOutputBuffer
     /// <param name="interleavedSamples">The interleaved sample bytes to copy.</param>
     /// <exception cref="ArgumentNullException"><paramref name="format"/> is null.</exception>
     /// <exception cref="ArgumentException">The sample buffer is invalid for <paramref name="format"/>.</exception>
-    /// <summary>Copies and validates a finite interleaved output buffer.</summary>
-    /// <param name="format">The exact sample format for the buffer.</param>
-    /// <param name="interleavedSamples">Interleaved sample bytes to snapshot.</param>
     public WindowsAudioOutputBuffer(WindowsAudioOutputFormat format, ReadOnlySpan<byte> interleavedSamples)
     {
         Format = format ?? throw new ArgumentNullException(nameof(format));
