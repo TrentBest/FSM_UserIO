@@ -100,8 +100,8 @@ public sealed class WindowsAudioOutputSession : IAsyncDisposable
         catch
         {
             // Roll back every acquired native resource even if an earlier Dispose
-            // itself fails. Preserve the initialization exception as the primary
-            // failure while making best-effort cleanup of the remaining handles.
+            // itself fails. The nested finally blocks still attempt cleanup of every
+            // remaining handle before the initialization failure is rethrown.
             try
             {
                 if (output is not null)
