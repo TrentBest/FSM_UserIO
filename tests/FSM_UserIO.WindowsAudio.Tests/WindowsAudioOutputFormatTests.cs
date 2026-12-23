@@ -24,6 +24,7 @@ public sealed class WindowsAudioOutputFormatTests
     [InlineData(48_000, 9, 16, WindowsAudioSampleEncoding.PcmInteger)]
     [InlineData(48_000, 2, 20, WindowsAudioSampleEncoding.PcmInteger)]
     [InlineData(48_000, 2, 16, WindowsAudioSampleEncoding.IeeeFloat)]
+    [InlineData(48_000, 2, 64, WindowsAudioSampleEncoding.IeeeFloat)]
     public void Rejects_unsupported_formats(
         int rate, int channels, int bits, WindowsAudioSampleEncoding encoding)
     {
