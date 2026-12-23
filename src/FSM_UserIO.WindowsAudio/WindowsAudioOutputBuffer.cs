@@ -4,8 +4,10 @@ namespace TheSingularityWorkshop.FSM_UserIO.WindowsAudio;
 public enum WindowsAudioSampleEncoding
 {
     /// <summary>Integer pulse-code modulation samples.</summary>
+    /// <summary>Signed or unsigned integer PCM sample encoding.</summary>
     PcmInteger,
     /// <summary>IEEE 754 floating-point samples.</summary>
+    /// <summary>IEEE 754 floating-point sample encoding.</summary>
     IeeeFloat
 }
 
@@ -16,10 +18,13 @@ public enum WindowsAudioSampleEncoding
 public sealed record WindowsAudioOutputFormat
 {
     /// <summary>Lowest supported sample rate, in hertz.</summary>
+    /// <summary>Lowest accepted sample rate in hertz.</summary>
     public const int MinimumSampleRateHz = 8_000;
     /// <summary>Highest supported sample rate, in hertz.</summary>
+    /// <summary>Highest accepted sample rate in hertz.</summary>
     public const int MaximumSampleRateHz = 192_000;
     /// <summary>Maximum number of interleaved audio channels.</summary>
+    /// <summary>Highest accepted interleaved channel count.</summary>
     public const int MaximumChannels = 8;
 
     /// <summary>Creates and validates an explicit PCM or IEEE-float playback format.</summary>
@@ -28,6 +33,11 @@ public sealed record WindowsAudioOutputFormat
     /// <param name="bitsPerSample">Bits in each individual sample.</param>
     /// <param name="encoding">Integer PCM or IEEE floating-point encoding.</param>
     /// <exception cref="ArgumentOutOfRangeException">A format value is outside the supported range.</exception>
+    /// <summary>Creates an explicitly validated output sample format.</summary>
+    /// <param name="sampleRateHz">Samples per second per channel.</param>
+    /// <param name="channels">Interleaved channel count.</param>
+    /// <param name="bitsPerSample">Bit depth of each sample.</param>
+    /// <param name="encoding">Integer PCM or IEEE floating-point encoding.</param>
     public WindowsAudioOutputFormat(
         int sampleRateHz,
         int channels,
@@ -60,16 +70,22 @@ public sealed record WindowsAudioOutputFormat
     }
 
     /// <summary>Gets the sample rate in hertz.</summary>
+    /// <summary>Gets the sample rate in hertz.</summary>
     public int SampleRateHz { get; }
+    /// <summary>Gets the number of interleaved channels.</summary>
     /// <summary>Gets the number of interleaved channels.</summary>
     public int Channels { get; }
     /// <summary>Gets the number of bits in each sample.</summary>
+    /// <summary>Gets the number of bits per individual sample.</summary>
     public int BitsPerSample { get; }
     /// <summary>Gets the sample encoding.</summary>
+    /// <summary>Gets the explicit sample encoding.</summary>
     public WindowsAudioSampleEncoding Encoding { get; }
     /// <summary>Gets the number of bytes in one complete interleaved frame.</summary>
+    /// <summary>Gets the byte count in one complete interleaved frame.</summary>
     public int BlockAlign => checked(Channels * (BitsPerSample / 8));
     /// <summary>Gets the byte rate for the complete interleaved stream.</summary>
+    /// <summary>Gets the byte rate of the complete interleaved stream.</summary>
     public int BytesPerSecond => checked(SampleRateHz * BlockAlign);
 
     /// <summary>Rejects empty, partial-frame, or over-limit interleaved buffers.</summary>
@@ -100,6 +116,9 @@ public sealed class WindowsAudioOutputBuffer
     /// <param name="interleavedSamples">The interleaved sample bytes to copy.</param>
     /// <exception cref="ArgumentNullException"><paramref name="format"/> is null.</exception>
     /// <exception cref="ArgumentException">The sample buffer is invalid for <paramref name="format"/>.</exception>
+    /// <summary>Copies and validates a finite interleaved output buffer.</summary>
+    /// <param name="format">The exact sample format for the buffer.</param>
+    /// <param name="interleavedSamples">Interleaved sample bytes to snapshot.</param>
     public WindowsAudioOutputBuffer(WindowsAudioOutputFormat format, ReadOnlySpan<byte> interleavedSamples)
     {
         Format = format ?? throw new ArgumentNullException(nameof(format));
@@ -108,9 +127,12 @@ public sealed class WindowsAudioOutputBuffer
     }
 
     /// <summary>Gets the validated format associated with this buffer.</summary>
+    /// <summary>Gets the exact validated output format.</summary>
     public WindowsAudioOutputFormat Format { get; }
     /// <summary>Gets the number of complete interleaved sample frames.</summary>
+    /// <summary>Gets the number of complete interleaved frames.</summary>
     public int FrameCount => _samples.Length / Format.BlockAlign;
     /// <summary>Gets read-only access to the copied interleaved sample bytes.</summary>
+    /// <summary>Gets read-only access to the defensive sample snapshot.</summary>
     public ReadOnlyMemory<byte> Samples => _samples;
 }
