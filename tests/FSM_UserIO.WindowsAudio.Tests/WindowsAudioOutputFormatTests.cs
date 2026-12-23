@@ -48,7 +48,7 @@ public sealed class WindowsAudioOutputFormatTests
     public void Rejects_empty_partial_frame_and_oversized_buffers()
     {
         var format = new WindowsAudioOutputFormat(48_000, 2, 16, WindowsAudioSampleEncoding.PcmInteger);
-        Assert.Throws<ArgumentException>(() => format.ValidateBuffer(ReadOnlySpan<byte>.Empty));
+        Assert.Throws<ArgumentException>(() => format.ValidateBuffer(Array.Empty<byte>()));
         Assert.Throws<ArgumentException>(() => format.ValidateBuffer(new byte[3]));
         Assert.Throws<ArgumentException>(() => format.ValidateBuffer(new byte[8], maximumBytes: 4));
     }
