@@ -135,7 +135,7 @@ public sealed class WindowsAudioOutputSession : IAsyncDisposable
         catch (Exception exception)
         {
             _completion.TrySetResult(WindowsAudioPlaybackResult.Failed(exception));
-            Dispose();
+            _ = DisposeAsync();
             throw;
         }
     }
