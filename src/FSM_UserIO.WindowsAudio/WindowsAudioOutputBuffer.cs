@@ -3,10 +3,8 @@ namespace TheSingularityWorkshop.FSM_UserIO.WindowsAudio;
 /// <summary>Sample encoding accepted by the native Windows playback boundary.</summary>
 public enum WindowsAudioSampleEncoding
 {
-    /// <summary>Integer pulse-code modulation samples.</summary>
     /// <summary>Signed or unsigned integer PCM sample encoding.</summary>
     PcmInteger,
-    /// <summary>IEEE 754 floating-point samples.</summary>
     /// <summary>IEEE 754 floating-point sample encoding.</summary>
     IeeeFloat
 }
@@ -17,13 +15,10 @@ public enum WindowsAudioSampleEncoding
 /// </summary>
 public sealed record WindowsAudioOutputFormat
 {
-    /// <summary>Lowest supported sample rate, in hertz.</summary>
     /// <summary>Lowest accepted sample rate in hertz.</summary>
     public const int MinimumSampleRateHz = 8_000;
-    /// <summary>Highest supported sample rate, in hertz.</summary>
     /// <summary>Highest accepted sample rate in hertz.</summary>
     public const int MaximumSampleRateHz = 192_000;
-    /// <summary>Maximum number of interleaved audio channels.</summary>
     /// <summary>Highest accepted interleaved channel count.</summary>
     public const int MaximumChannels = 8;
 
@@ -65,21 +60,15 @@ public sealed record WindowsAudioOutputFormat
     }
 
     /// <summary>Gets the sample rate in hertz.</summary>
-    /// <summary>Gets the sample rate in hertz.</summary>
     public int SampleRateHz { get; }
     /// <summary>Gets the number of interleaved channels.</summary>
-    /// <summary>Gets the number of interleaved channels.</summary>
     public int Channels { get; }
-    /// <summary>Gets the number of bits in each sample.</summary>
     /// <summary>Gets the number of bits per individual sample.</summary>
     public int BitsPerSample { get; }
-    /// <summary>Gets the sample encoding.</summary>
     /// <summary>Gets the explicit sample encoding.</summary>
     public WindowsAudioSampleEncoding Encoding { get; }
-    /// <summary>Gets the number of bytes in one complete interleaved frame.</summary>
     /// <summary>Gets the byte count in one complete interleaved frame.</summary>
     public int BlockAlign => checked(Channels * (BitsPerSample / 8));
-    /// <summary>Gets the byte rate for the complete interleaved stream.</summary>
     /// <summary>Gets the byte rate of the complete interleaved stream.</summary>
     public int BytesPerSecond => checked(SampleRateHz * BlockAlign);
 
@@ -118,13 +107,10 @@ public sealed class WindowsAudioOutputBuffer
         _samples = interleavedSamples.ToArray();
     }
 
-    /// <summary>Gets the validated format associated with this buffer.</summary>
     /// <summary>Gets the exact validated output format.</summary>
     public WindowsAudioOutputFormat Format { get; }
-    /// <summary>Gets the number of complete interleaved sample frames.</summary>
     /// <summary>Gets the number of complete interleaved frames.</summary>
     public int FrameCount => _samples.Length / Format.BlockAlign;
-    /// <summary>Gets read-only access to the copied interleaved sample bytes.</summary>
     /// <summary>Gets read-only access to the defensive sample snapshot.</summary>
     public ReadOnlyMemory<byte> Samples => _samples;
 }
