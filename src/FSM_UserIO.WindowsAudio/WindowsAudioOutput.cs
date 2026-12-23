@@ -62,6 +62,7 @@ public sealed class WindowsAudioOutputSession : IAsyncDisposable
     private CancellationTokenRegistration _cancellation;
     private bool _started;
     private bool _disposed;
+    private int _terminalStopStatus;
 
     internal WindowsAudioOutputSession(string endpointId, WindowsAudioOutputBuffer buffer)
     {
@@ -154,9 +155,11 @@ public sealed class WindowsAudioOutputSession : IAsyncDisposable
 
         try
         {
+            Interlocked.Exchange(ref _terminalStopStatus, cancelled ? 2 : 1);
             _output.Stop();
-            if (cancelled)
-                _completion.TrySetResult(WindowsAudioPlaybackResult.Cancelled);
+            _completion.TrySetResult(cancelled
+                ? WindowsAudioPlaybackResult.Cancelled
+                : WindowsAudioPlaybackResult.Stopped);
         }
         catch (Exception exception)
         {
@@ -167,9 +170,17 @@ public sealed class WindowsAudioOutputSession : IAsyncDisposable
     private void OnPlaybackStopped(object? sender, StoppedEventArgs args)
     {
         if (args.Exception is not null)
+        {
             _completion.TrySetResult(WindowsAudioPlaybackResult.Failed(args.Exception));
-        else
-            _completion.TrySetResult(WindowsAudioPlaybackResult.Completed);
+            return;
+        }
+
+        _completion.TrySetResult(Volatile.Read(ref _terminalStopStatus) switch
+        {
+            1 => WindowsAudioPlaybackResult.Stopped,
+            2 => WindowsAudioPlaybackResult.Cancelled,
+            _ => WindowsAudioPlaybackResult.Completed
+        });
     }
 
     private static WaveFormat CreateWaveFormat(WindowsAudioOutputFormat format)
