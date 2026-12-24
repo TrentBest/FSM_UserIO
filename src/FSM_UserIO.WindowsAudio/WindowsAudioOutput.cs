@@ -299,32 +299,40 @@ public sealed class WindowsAudioOutputSession : IAsyncDisposable
             return ValueTask.CompletedTask;
         }
 
-        _output.PlaybackStopped -= OnPlaybackStopped;
         try
         {
-            _output.Dispose();
-        }
-        finally
-        {
+            _output.PlaybackStopped -= OnPlaybackStopped;
             try
             {
-                _source.Dispose();
+                _output.Dispose();
             }
             finally
             {
                 try
                 {
-                    _sampleStream.Dispose();
+                    _source.Dispose();
                 }
                 finally
                 {
-                    _device.Dispose();
+                    try
+                    {
+                        _sampleStream.Dispose();
+                    }
+                    finally
+                    {
+                        _device.Dispose();
+                    }
                 }
             }
         }
+        finally
+        {
+            // Terminal state must be observable even when one of the native
+            // cleanup operations throws. Cleanup exceptions still propagate.
+            if (!_completion.Task.IsCompleted)
+                _completion.TrySetResult(WindowsAudioPlaybackResult.Stopped);
+        }
 
-        if (!_completion.Task.IsCompleted)
-            _completion.TrySetResult(WindowsAudioPlaybackResult.Stopped);
         return ValueTask.CompletedTask;
     }
 }
