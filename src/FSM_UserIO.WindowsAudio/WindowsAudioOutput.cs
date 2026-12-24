@@ -279,9 +279,16 @@ public sealed class WindowsAudioOutputSession : IAsyncDisposable
         if (_testHandle is not null)
         {
             _testHandle.PlaybackStopped -= OnTestPlaybackStopped;
-            _testHandle.Dispose();
-            if (!_completion.Task.IsCompleted)
-                _completion.TrySetResult(WindowsAudioPlaybackResult.Stopped);
+            try
+            {
+                _testHandle.Dispose();
+            }
+            finally
+            {
+                if (!_completion.Task.IsCompleted)
+                    _completion.TrySetResult(WindowsAudioPlaybackResult.Stopped);
+            }
+
             return ValueTask.CompletedTask;
         }
 
@@ -295,11 +302,17 @@ public sealed class WindowsAudioOutputSession : IAsyncDisposable
             try
             {
                 _source.Dispose();
-                _sampleStream.Dispose();
             }
             finally
             {
-                _device.Dispose();
+                try
+                {
+                    _sampleStream.Dispose();
+                }
+                finally
+                {
+                    _device.Dispose();
+                }
             }
         }
 
