@@ -1,4 +1,5 @@
 using System.Runtime.ExceptionServices;
+using System.Runtime.InteropServices;
 using NAudio.CoreAudioApi;
 using NAudio.Wave;
 
@@ -15,7 +16,19 @@ public sealed class WindowsAudioOutput : IDisposable
     {
         ObjectDisposedException.ThrowIf(_disposed, this);
         using var enumerator = new MMDeviceEnumerator();
-        using var defaultDevice = enumerator.GetDefaultAudioEndpoint(DataFlow.Render, Role.Multimedia);
+        string? defaultEndpointId = null;
+        try
+        {
+            using var defaultDevice = enumerator.GetDefaultAudioEndpoint(DataFlow.Render, Role.Multimedia);
+            defaultEndpointId = defaultDevice.ID;
+        }
+        catch (COMException)
+        {
+            // Windows can have active render endpoints without a default multimedia
+            // endpoint (for example, after device removal or policy changes). Keep
+            // those selectable; IsDefault remains false until Windows reports one.
+        }
+
         var endpoints = new List<WindowsAudioOutputEndpoint>();
         foreach (var device in enumerator.EnumerateAudioEndPoints(DataFlow.Render, DeviceState.Active))
         {
@@ -24,7 +37,8 @@ public sealed class WindowsAudioOutput : IDisposable
                 endpoints.Add(new WindowsAudioOutputEndpoint(
                     device.ID,
                     device.FriendlyName,
-                    string.Equals(device.ID, defaultDevice.ID, StringComparison.OrdinalIgnoreCase)));
+                    defaultEndpointId is not null &&
+                    string.Equals(device.ID, defaultEndpointId, StringComparison.OrdinalIgnoreCase)));
             }
             finally
             {
