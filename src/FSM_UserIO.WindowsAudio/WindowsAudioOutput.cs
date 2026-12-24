@@ -196,9 +196,17 @@ public sealed class WindowsAudioOutputSession : IAsyncDisposable
             return;
         }
 
+        if (_completion.Task.IsCompleted)
+            return;
+
+        var requestedStatus = cancelled ? 2 : 1;
+        if (Interlocked.CompareExchange(ref _terminalStopStatus, requestedStatus, 0) != 0)
+            return;
+        if (_completion.Task.IsCompleted)
+            return;
+
         try
         {
-            Interlocked.Exchange(ref _terminalStopStatus, cancelled ? 2 : 1);
             if (_testHandle is not null)
                 _testHandle.Stop();
             else
