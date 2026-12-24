@@ -33,7 +33,7 @@ session.Start(cancellationToken);
 var result = await session.Completion;
 ```
 
-Construction and endpoint enumeration never start playback. The session is one-shot and binds to the selected Windows endpoint ID, not the current default device. The finite buffer is copied and capped by the existing 16 MiB contract.
+Construction and endpoint enumeration never start playback. Enumeration retains active render endpoints even when Windows cannot currently report a default multimedia endpoint; in that case all returned endpoints have `IsDefault = false`. The session is one-shot and binds to the selected Windows endpoint ID, not the current default device. The finite buffer is copied and capped by the existing 16 MiB contract.
 
 ## Format policy
 
