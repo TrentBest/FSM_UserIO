@@ -1,3 +1,4 @@
+using System.Runtime.ExceptionServices;
 using NAudio.CoreAudioApi;
 using NAudio.Wave;
 
@@ -108,39 +109,45 @@ public sealed class WindowsAudioOutputSession : IAsyncDisposable
             _source = source;
             _output = output;
         }
-        catch
+        catch (Exception initializationException)
         {
-            // Roll back every acquired native resource even if an earlier Dispose
-            // itself fails. The nested finally blocks still attempt cleanup of every
-            // remaining handle before the initialization failure is rethrown.
-            try
+            // Cleanup must never replace the initialization failure. Attempt every
+            // acquired resource independently and attach any cleanup failures to
+            // the original exception for diagnostics.
+            var cleanupFailures = new List<Exception>();
+            if (output is not null)
             {
-                if (output is not null)
-                {
-                    output.PlaybackStopped -= OnPlaybackStopped;
-                    output.Dispose();
-                }
-            }
-            finally
-            {
-                try
-                {
-                    source?.Dispose();
-                }
-                finally
-                {
-                    try
-                    {
-                        sampleStream?.Dispose();
-                    }
-                    finally
-                    {
-                        device?.Dispose();
-                    }
-                }
+                TryCleanup(() => output.PlaybackStopped -= OnPlaybackStopped, cleanupFailures);
+                TryCleanup(output.Dispose, cleanupFailures);
             }
 
+            if (source is not null)
+                TryCleanup(source.Dispose, cleanupFailures);
+            if (sampleStream is not null)
+                TryCleanup(sampleStream.Dispose, cleanupFailures);
+            if (device is not null)
+                TryCleanup(device.Dispose, cleanupFailures);
+
+            if (cleanupFailures.Count > 0)
+            {
+                initializationException.Data["WindowsAudioOutputCleanupFailures"] =
+                    new AggregateException("One or more native resources failed during rollback.", cleanupFailures);
+            }
+
+            ExceptionDispatchInfo.Capture(initializationException).Throw();
             throw;
+        }
+    }
+
+    private static void TryCleanup(Action cleanup, ICollection<Exception> failures)
+    {
+        try
+        {
+            cleanup();
+        }
+        catch (Exception exception)
+        {
+            failures.Add(exception);
         }
     }
 
