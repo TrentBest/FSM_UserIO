@@ -91,6 +91,20 @@ public sealed class WindowsAudioOutputSessionLifecycleTests
     }
 
     [Fact]
+    public async Task Dispose_failure_is_propagated_after_terminal_completion_is_recorded()
+    {
+        var failure = new IOException("native dispose failed");
+        var handle = new FakeHandle { DisposeException = failure };
+        var session = new WindowsAudioOutputSession(handle);
+
+        var thrown = await Assert.ThrowsAsync<IOException>(async () => await session.DisposeAsync());
+
+        Assert.Same(failure, thrown);
+        Assert.Equal(WindowsAudioPlaybackStatus.Stopped, (await session.Completion).Status);
+        Assert.Equal(1, handle.DisposeCount);
+    }
+
+    [Fact]
     public async Task Dispose_is_idempotent_and_stops_active_playback()
     {
         var handle = new FakeHandle();
@@ -110,6 +124,7 @@ public sealed class WindowsAudioOutputSessionLifecycleTests
         public event EventHandler<WindowsAudioOutputTestStoppedEventArgs>? PlaybackStopped;
         public Exception? PlayException { get; init; }
         public Exception? StopException { get; init; }
+        public Exception? DisposeException { get; init; }
         public int StopCount { get; private set; }
         public int DisposeCount { get; private set; }
 
@@ -133,6 +148,11 @@ public sealed class WindowsAudioOutputSessionLifecycleTests
         public void Fail(Exception exception) =>
             PlaybackStopped?.Invoke(this, new WindowsAudioOutputTestStoppedEventArgs(exception));
 
-        public void Dispose() => DisposeCount++;
+        public void Dispose()
+        {
+            DisposeCount++;
+            if (DisposeException is not null)
+                throw DisposeException;
+        }
     }
 }
