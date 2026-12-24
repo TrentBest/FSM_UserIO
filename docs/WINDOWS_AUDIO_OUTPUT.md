@@ -50,7 +50,7 @@ The adapter checks the selected endpoint for the exact requested format before o
 
 ## Verification boundary
 
-The Windows adapter now has an internal fake-handle seam for deterministic session-lifecycle tests. The test suite exercises natural completion, explicit stop, cancellation, start failure, callback failure, and idempotent disposal without requiring a physical device. These tests validate the session state machine and its handle ownership; they do not yet inject failures into native NAudio/WASAPI construction, prove endpoint disappearance during native initialization, or replace a physical-device checklist on Windows. CI cannot prove that a real speaker/headphone endpoint produces audible output.
+The Windows adapter now has an internal fake-handle seam for deterministic session-lifecycle tests. The test suite exercises natural completion, explicit stop, stop failure, cancellation, start failure, callback failure, and idempotent disposal without requiring a physical device. These tests validate the session state machine and its handle ownership; they do not yet inject failures into native NAudio/WASAPI construction, prove endpoint disappearance during native initialization, or replace a physical-device checklist on Windows. CI cannot prove that a real speaker/headphone endpoint produces audible output.
 
 AnyApp must continue to verify a complete `.take` package before extracting a channel and passing its samples to this adapter. The temporary WPF/default-device playback path remains interim until AnyApp consumes this endpoint-bound session and its lifecycle evidence.
 
