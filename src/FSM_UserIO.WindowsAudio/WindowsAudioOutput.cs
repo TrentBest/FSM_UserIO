@@ -63,6 +63,17 @@ public sealed class WindowsAudioOutputSession : IAsyncDisposable
     private bool _started;
     private bool _disposed;
     private int _terminalStopStatus;
+    private readonly IWindowsAudioOutputTestHandle? _testHandle;
+
+    internal WindowsAudioOutputSession(IWindowsAudioOutputTestHandle testHandle)
+    {
+        _testHandle = testHandle ?? throw new ArgumentNullException(nameof(testHandle));
+        _device = null!;
+        _output = null!;
+        _sampleStream = null!;
+        _source = null!;
+        _testHandle.PlaybackStopped += OnTestPlaybackStopped;
+    }
 
     internal WindowsAudioOutputSession(string endpointId, WindowsAudioOutputBuffer buffer)
     {
@@ -153,7 +164,10 @@ public sealed class WindowsAudioOutputSession : IAsyncDisposable
 
         try
         {
-            _output.Play();
+            if (_testHandle is not null)
+                _testHandle.Play();
+            else
+                _output.Play();
             // Register after Play so an already-cancelled token cannot stop the device
             // before the native stream has actually entered its playing state.
             _cancellation = cancellationToken.Register(static state =>
@@ -185,7 +199,10 @@ public sealed class WindowsAudioOutputSession : IAsyncDisposable
         try
         {
             Interlocked.Exchange(ref _terminalStopStatus, cancelled ? 2 : 1);
-            _output.Stop();
+            if (_testHandle is not null)
+                _testHandle.Stop();
+            else
+                _output.Stop();
             _completion.TrySetResult(cancelled
                 ? WindowsAudioPlaybackResult.Cancelled
                 : WindowsAudioPlaybackResult.Stopped);
@@ -194,6 +211,22 @@ public sealed class WindowsAudioOutputSession : IAsyncDisposable
         {
             _completion.TrySetResult(WindowsAudioPlaybackResult.Failed(exception));
         }
+    }
+
+    private void OnTestPlaybackStopped(object? sender, WindowsAudioOutputTestStoppedEventArgs args)
+    {
+        if (args.Exception is not null)
+        {
+            _completion.TrySetResult(WindowsAudioPlaybackResult.Failed(args.Exception));
+            return;
+        }
+
+        _completion.TrySetResult(Volatile.Read(ref _terminalStopStatus) switch
+        {
+            1 => WindowsAudioPlaybackResult.Stopped,
+            2 => WindowsAudioPlaybackResult.Cancelled,
+            _ => WindowsAudioPlaybackResult.Completed
+        });
     }
 
     private void OnPlaybackStopped(object? sender, StoppedEventArgs args)
@@ -235,6 +268,15 @@ public sealed class WindowsAudioOutputSession : IAsyncDisposable
 
         _disposed = true;
         _cancellation.Dispose();
+        if (_testHandle is not null)
+        {
+            _testHandle.PlaybackStopped -= OnTestPlaybackStopped;
+            _testHandle.Dispose();
+            if (!_completion.Task.IsCompleted)
+                _completion.TrySetResult(WindowsAudioPlaybackResult.Stopped);
+            return ValueTask.CompletedTask;
+        }
+
         _output.PlaybackStopped -= OnPlaybackStopped;
         try
         {
