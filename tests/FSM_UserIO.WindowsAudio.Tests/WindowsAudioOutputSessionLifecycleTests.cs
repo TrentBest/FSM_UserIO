@@ -34,6 +34,23 @@ public sealed class WindowsAudioOutputSessionLifecycleTests
     }
 
     [Fact]
+    public async Task Stop_failure_is_reported_and_not_retried_by_repeated_stop()
+    {
+        var failure = new IOException("native stop failed");
+        var handle = new FakeHandle { StopException = failure };
+        await using var session = new WindowsAudioOutputSession(handle);
+
+        session.Start();
+        session.Stop();
+        session.Stop();
+
+        var result = await session.Completion;
+        Assert.Equal(WindowsAudioPlaybackStatus.Failed, result.Status);
+        Assert.Same(failure, result.Exception);
+        Assert.Equal(1, handle.StopCount);
+    }
+
+    [Fact]
     public async Task Cancellation_stops_the_handle_and_reports_cancelled()
     {
         var handle = new FakeHandle();
@@ -92,6 +109,7 @@ public sealed class WindowsAudioOutputSessionLifecycleTests
     {
         public event EventHandler<WindowsAudioOutputTestStoppedEventArgs>? PlaybackStopped;
         public Exception? PlayException { get; init; }
+        public Exception? StopException { get; init; }
         public int StopCount { get; private set; }
         public int DisposeCount { get; private set; }
 
@@ -104,6 +122,8 @@ public sealed class WindowsAudioOutputSessionLifecycleTests
         public void Stop()
         {
             StopCount++;
+            if (StopException is not null)
+                throw StopException;
             Complete();
         }
 
